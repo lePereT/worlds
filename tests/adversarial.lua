@@ -281,4 +281,4 @@ do
   eq(decided(W.solve(world,pat(true))),'no')
 end
 
-print('PASS 0.6.6 adversarial',n,'assertions')
+print('PASS 0.6.7 adversarial',n,'assertions')

@@ -1,4 +1,4 @@
--- Worlds 0.6.6 Geometry core.
+-- Worlds 0.6.7 Geometry core.
 local W={}
 local PRIVATE={}
 local STATE=setmetatable({}, {__mode='k'})

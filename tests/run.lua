@@ -710,4 +710,4 @@ do
       'sparse advance equations must be rejected before a local fast path can accept them')
 end
 
-print('PASS 0.6.6',n,'assertions')
+print('PASS 0.6.7',n,'assertions')

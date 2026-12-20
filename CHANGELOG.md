@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.6.7 — 0.6.6 regression fixes and multi-Lua CI
+
+- Fixes `W.boundary()` to iterate persistent `egress` sequences with `I()` instead of `ipairs()`, ensuring `sset` is populated on results from the local `frame_match_join` fast path.
+- Fixes `W.advance()` locality check to use `Persistent.length()` rather than `#bw:egress()`, preventing `O(N log N)` rope materialisation on consecutive multi-Face local advances.
+- Unifies DSU classes anchored to the same external rigid carrier in `prepare_join`, preserves external rigid anchors across `Construction:correspondence():compose()` and `:mate()`, and optimises `same_source_partition()` / `mate()` to linear time.
+- Adds regression tests covering persistent `W.boundary`, unobserved consecutive multi-Face `W.advance`, and external-anchor correspondence.
+- Adds `tools/matrix.sh` (with `--jobs` parallel execution), `make matrix` / `make matrix-full`, and a single-VM GitHub Actions CI matrix verified across LuaJIT 2.1, Lua 5.1–5.5, and TeXLua.
+
 ## 0.6.6 — Construction correspondence and Lua 5.1 compatibility
 
 ### Construction evidence
