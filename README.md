@@ -1,10 +1,10 @@
-# Worlds 0.6.6 — Construction correspondence and Lua 5.1 compatibility
+# Worlds 0.6.7 — Construction correspondence and Lua 5.1 compatibility
 
 Worlds is a small operational geometry in which exact identity, scarce
 authority, causal transformation and locality arise from incidence and open
 boundary.
 
-Worlds 0.6.6 keeps the Membrane / Point / Strand / Face ontology and the
+Worlds 0.6.7 keeps the Membrane / Point / Strand / Face ontology and the
 existing `boundary`, `join` and `advance` laws unchanged. The release adds one
 piece of immutable evidence around ordinary Construction and repairs the
 persistent boundary representation so the public API works under Lua 5.1 and
@@ -147,6 +147,7 @@ make relay-check
 ## Validation
 
 `make full-check` is the release semantic/differential/work gate.
+`make matrix` (or `tools/matrix.sh --full`) runs the suite across all installed Lua flavours (`luajit`, `lua5.1`–`lua5.5`, `texlua`).
 `make speculation-check` runs the historical/general speculation corpus.
 `make relay-check` runs the promoted Relay Theory and computation research.
 `CHECKS.md` records the release verification shape.

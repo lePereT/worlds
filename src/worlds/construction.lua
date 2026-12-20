@@ -276,6 +276,22 @@ function CMT:compose(next_corr)
   D:add(mid[x]) end
   for _,x in ipairs(carriers(B.target)) do final[x]={}
   D:add(final[x]) end
+  local extra={}
+  for _,g in ipairs(extras) do
+    for _,x in ipairs(carriers(g)) do extra[x]=true end
+  end
+  for x in pairs(A.target_class) do
+    if not mid[x] and not extra[x] and not final[x] then
+      final[x]={}
+      D:add(final[x])
+    end
+  end
+  for x in pairs(B.target_class) do
+    if not final[x] then
+      final[x]={}
+      D:add(final[x])
+    end
+  end
 
   local function import(c,map_source,map_target)
     for _,cl in pairs(class_members(c)) do
@@ -290,11 +306,8 @@ function CMT:compose(next_corr)
       end
     end
   end
-  import(self,function(x) return visible[x] end,function(x) return mid[x] end)
-  local extra={}
-  for _,g in ipairs(extras) do
-    for _,x in ipairs(carriers(g)) do extra[x]=true end
-  end
+  import(self,function(x) return visible[x] end,
+      function(x) return mid[x] or (extra[x] and visible[x]) or final[x] end)
   import(next_corr,function(x) return mid[x] or (extra[x] and visible[x]) end,
       function(x) return final[x] end)
 
@@ -312,13 +325,18 @@ local function source_order(c)
   return out
 end
 
-local function signature(c,raw)
-  local st=assert(cstate(c),'Worlds Construction correspondence required')
-  local out={}
-  for i,x in ipairs(source_order(c)) do
-    if st.source[x]==raw then out[#out+1]=tostring(i) end
+local function signatures(st,order)
+  local by={}
+  for i,x in ipairs(order) do
+    local raw=st.source[x]
+    local xs=by[raw]
+    if not xs then xs={}
+    by[raw]=xs end
+    xs[#xs+1]=tostring(i)
   end
-  return table.concat(out,',')
+  local out={}
+  for raw,xs in pairs(by) do out[raw]=table.concat(xs,',') end
+  return out
 end
 
 function CMT:same_source_partition(other)
@@ -327,11 +345,14 @@ function CMT:same_source_partition(other)
   local as,bs=source_order(self),source_order(other)
   if #as~=#bs then return false end
   for i=1,#as do if as[i]~=bs[i] then return false end end
-  for i=1,#as do for j=1,#as do
-    if (A.source[as[i]]==A.source[as[j]])~=(B.source[as[i]]==B.source[as[j]]) then
-      return false
-    end
-  end end
+  local ab,ba={},{}
+  for i=1,#as do
+    local x=as[i]
+    local ra,rb=A.source[x],B.source[x]
+    if (ab[ra]~=nil and ab[ra]~=rb) or (ba[rb]~=nil and ba[rb]~=ra) then return false end
+    ab[ra]=rb
+    ba[rb]=ra
+  end
   return true
 end
 
@@ -342,10 +363,16 @@ function CMT:mate(other,x)
   assert(#as==#bs,'mate requires the same marked source')
   for i=1,#as do assert(as[i]==bs[i],'mate source marking differs') end
   local raw=assert(A.target_class[x],'mate source carrier is outside this target')
-  local wanted=W.kind(x)..'|'..signature(self,raw)
+  local sa,sb=signatures(A,as),signatures(B,bs)
+  local sig=sa[raw] or ''
+  if sig=='' then
+    local r=B.target_class[x]
+    return (r~=nil and (sb[r] or '')=='') and x or nil
+  end
+  local wanted=W.kind(x)..'|'..sig
   local found=nil
   for y,r in pairs(B.target_class) do
-    if W.kind(y)..'|'..signature(other,r)==wanted then
+    if W.kind(y)..'|'..(sb[r] or '')==wanted then
       assert(found==nil,'mate is ambiguous for a source-relative quotient class')
       found=y
     end

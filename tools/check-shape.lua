@@ -33,8 +33,8 @@ local image = compact(read('src/worlds/_image.lua'))
 local construction = compact(read('src/worlds/construction.lua'))
 local presentation = compact(read('src/worlds/presentation.lua'))
 
-local core_budget = 23150
-local centre_budget = 23850
+local core_budget = 23300
+local centre_budget = 24000
 assert(#core <= core_budget,
     'verified centre exceeded compact-source budget: ' .. #core .. ' characters')
 assert(#core + #image <= centre_budget,

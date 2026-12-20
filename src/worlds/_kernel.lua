@@ -1,4 +1,4 @@
--- Worlds 0.6.6 Geometry core.
+-- Worlds 0.6.7 Geometry core.
 local W={}
 local PRIVATE={}
 local STATE=setmetatable({}, {__mode='k'})
@@ -306,7 +306,7 @@ function W.boundary(g)
   for _,p in I(s.points) do if keepp[p] then points_[#points_+1]=p
   pset[p]=true end end
   local strands_=s.egress
-  for _,x in ipairs(strands_) do sset[x]=true end
+  for _,x in I(strands_) do sset[x]=true end
   local data={membranes=membranes,points=points_,strands=strands_,faces=EMPTY,mset=mset,
       pset=pset,sset=sset,fset=EMPTY,producer=EMPTY,consumer=EMPTY,ingress=strands_,
           egress=strands_,developable=true,boundary={},boundary_normal=true}
@@ -397,7 +397,13 @@ local function prepare_join(parts,equations,soft,trusted_arrays)
   local function set_anchor(which,D,x,a) local r=D:find(x)
   local old=which[r]
   if old and old~=a then return false end
+  local prev=which[a]
+  if prev then local rp=D:find(prev)
+  which[r]=nil
+  which[rp]=nil
+  r=D:union(r,rp) end
   which[r]=a
+  which[a]=r
   return true end
   local function union_anchor(which,D,a,b) local ra,rb=D:find(a),D:find(b)
   if ra==rb then return ra end
@@ -406,7 +412,9 @@ local function prepare_join(parts,equations,soft,trusted_arrays)
   local r=D:union(ra,rb)
   which[ra]=nil
   which[rb]=nil
-  which[r]=aa or ab
+  local an=aa or ab
+  which[r]=an
+  if an then which[an]=r end
   return r end
   local function eq_mem(source,target)
     while true do local so,to=owner.membrane[source],owner.membrane[target]

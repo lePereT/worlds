@@ -250,4 +250,71 @@ do
   fails(function() Construction.try_join({}, {}) end,'join expects Geometry parts')
 end
 
+
+-- External rigid anchors shared across parts unify in the quotient and compose
+-- cleanly through correspondence:compose() and correspondence:mate().
+do
+  local ub=W.builder()
+  local em1=ub:membrane(nil,'ext.m1')
+  local em1c=ub:membrane(em1,'ext.m1c')
+  local ep1=ub:point(em1c,'ext.p1')
+  local em2=ub:membrane(nil,'ext.m2')
+  local em2c=ub:membrane(em2,'ext.m2c')
+  local ep2=ub:point(em2c,'ext.p2')
+  ub:finish()
+
+  local b1=W.builder()
+  local m1=b1:membrane(nil,'ea.m1')
+  local s1a=b1:strand(m1,{ep1},'ea.s1a')
+  local s1b=b1:strand(m1,{ep1},'ea.s1b')
+  local P1=b1:finish()
+
+  local b2=W.builder()
+  local m2=b2:membrane(nil,'ea.m2')
+  local p2=b2:point(m2,'ea.p2')
+  local s2i=b2:strand(m2,{p2},'ea.s2i')
+  local s2o=b2:strand(m2,{p2},'ea.s2o')
+  b2:face(m2,{s2i},{s2o},'ea.f2')
+  local P2=b2:finish()
+
+  local b3=W.builder()
+  local m3=b3:membrane(nil,'ea.m3')
+  local p3=b3:point(m3,'ea.p3')
+  local s3=b3:strand(m3,{p3},'ea.s3')
+  local P3=b3:finish()
+
+  local c=Construction.join({P1,P2,P3},{{from=s1a,to=s2i},{from=s1b,to=s3}})
+  local corr=c:correspondence()
+  ok(corr:source_equivalent(p2,p3),'parts anchored to the same external Point must unify')
+  ok(corr:source_equivalent(m2,m3),'Membranes anchored to the same external Membrane must unify')
+  eq(corr:survivor(p2),ep1,'external Point anchor survivor mismatch')
+  eq(corr:survivor(p3),ep1,'unified external Point anchor survivor mismatch')
+
+  local c1=Construction.join({P1,P2},{{from=s1a,to=s2i}})
+  local c2=Construction.join({c1:result(),P3},{{from=assert(c1:image(s2o)),to=s3}})
+  local comp=c1:correspondence():compose(c2:correspondence())
+  eq(comp:target(),c2:result(),'composed correspondence target mismatch')
+  ok(comp:source_equivalent(p2,p3),'staged external anchor unification lost in compose')
+  eq(comp:survivor(p2),ep1,'composed external anchor survivor lost')
+  eq(comp:survivor(p3),ep1,'fresh composed external anchor survivor lost')
+
+  local mb1=W.builder()
+  local mm1=mb1:membrane(nil,'mate.m1')
+  local ms1=mb1:strand(mm1,{ep1,ep2},'mate.s1')
+  local M1=mb1:finish()
+  local mb2=W.builder()
+  local mm2a=mb2:membrane(nil,'mate.m2a')
+  local mp2a=mb2:point(mm2a,'mate.p2a')
+  local mm2b=mb2:membrane(nil,'mate.m2b')
+  local mp2b=mb2:point(mm2b,'mate.p2b')
+  local ms2=mb2:strand(mm2a,{mp2a,mp2b},'mate.s2')
+  local M2=mb2:finish()
+  local mc1=Construction.join({M1,M2},{{from=ms1,to=ms2}})
+  local mc2=Construction.join({M1,M2},{{from=ms1,to=ms2}})
+  eq(mc1:correspondence():mate(mc2:correspondence(),em1),em1,
+      'external ancestor Membrane mate must resolve uniquely to itself')
+  eq(mc1:correspondence():mate(mc2:correspondence(),em2),em2,
+      'second external ancestor Membrane mate must resolve uniquely to itself')
+end
+
 print('PASS construction',n,'assertions')

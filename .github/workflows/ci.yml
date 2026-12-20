@@ -1,0 +1,60 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+    paths-ignore:
+      - '**.md'
+      - 'SHA256SUMS'
+      - '.devcontainer/**'
+  pull_request:
+    branches: [main]
+    paths-ignore:
+      - '**.md'
+      - 'SHA256SUMS'
+      - '.devcontainer/**'
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  lua-matrix:
+    name: Lua matrix (7 flavours)
+    runs-on: ubuntu-24.04
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install LuaJIT, Lua 5.1-5.4, and TeXLua
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq --no-install-recommends \
+            luajit lua5.1 lua5.2 lua5.3 lua5.4 texlive-binaries
+
+      - name: Cache Lua 5.5.1 binary
+        id: cache-lua55
+        uses: actions/cache@v4
+        with:
+          path: ~/.local/bin/lua5.5
+          key: lua-5.5.1-${{ runner.os }}-${{ runner.arch }}
+
+      - name: Build Lua 5.5.1 (on cache miss)
+        if: steps.cache-lua55.outputs.cache-hit != 'true'
+        run: |
+          mkdir -p "$HOME/.local/bin"
+          curl -fsSLO https://www.lua.org/ftp/lua-5.5.1.tar.gz
+          tar -xzf lua-5.5.1.tar.gz
+          make -C lua-5.5.1 -j"$(nproc)" posix
+          install -m 0755 lua-5.5.1/src/lua "$HOME/.local/bin/lua5.5"
+          rm -rf lua-5.5.1 lua-5.5.1.tar.gz
+
+      - name: Expose ~/.local/bin on PATH
+        run: echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+
+      - name: Run full-check and relay-check across all 7 flavours
+        run: |
+          sh tools/matrix.sh --strict --full --jobs auto \
+            --lua "lua5.4 lua5.1 lua5.5 lua5.2 texlua lua5.3 luajit"

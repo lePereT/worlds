@@ -13,7 +13,7 @@ endif
 .PHONY: advance-differential construction presentation history trust adversarial
 .PHONY: work mechanical-work centre differential restricted partial nested branching
 .PHONY: historical shape check full-check bench close-bench stress live trust-bench
-.PHONY: speculation-check relay-check
+.PHONY: speculation-check relay-check matrix matrix-full
 
 style:
 	$(LUA) tools/check-style.lua
@@ -125,3 +125,9 @@ relay-check:
 
 trust-bench:
 	LUA_PATH='./src/?.lua;./src/?/init.lua;;' $(LUA) bench/trust.lua
+
+matrix:
+	sh tools/matrix.sh
+
+matrix-full:
+	sh tools/matrix.sh --full
