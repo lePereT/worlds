@@ -1,12 +1,12 @@
 local scalar=require 'tests.scalar'
 local T,W=require 'tests.check',require 'worlds'
-local G,R,L=W.geometry,W.relation,W.logic
+local G,R,L=W.geometry,W.relation,require 'tests.finite'
 local M,S,P,F=G.M,G.S,G.P,G.F
-local memo,stats=W.memo()
+local memo,stats=require('worlds.data').memo()
 local function agreement(w,observe)
-  local warm=W.form(w,observe,{memo=memo})
-  T.eq(warm,(W.form(w,observe)))
-  T.eq(warm,(W.form(w,observe,{reference=true})))
+  local warm=require('worlds.geometry').observe(w,observe,{memo=memo})
+  T.eq(warm,(require('worlds.geometry').observe(w,observe)))
+  T.eq(warm,(require('worlds.geometry').observe(w,observe,{reference=true})))
   return warm
 end
 local w={rows={r=M(),i=S('r'),o=S('r'),f=F('r',{'i'},{'o'})},
@@ -27,7 +27,7 @@ T.eq(agreement(v,{}),R.new({},{{}}))
 v.guard.p=false
 T.eq(agreement(v,{}),R.new({},{}))
 v.guard.p='missing'
-T.rejects(function() W.form(v,{}) end)
+T.rejects(function() require('worlds.geometry').observe(v,{}) end)
 local a={rows={r=M(),a=M('r'),b=M('r'),p=P('b'),s=S('b',{{'s','p'}}),
   f=F('a',{'s'},{})},before={known={r=true,b=true},old={s=2}},active={f=true}}
 T.eq(T.count(agreement(a,{}).rows),0)
@@ -37,7 +37,7 @@ T.eq(T.count(agreement(a,{}).rows),1)
 T.ok(stats.hits>0)
 local rows={r=M(),observer=P('r'),q=P('r')}
 rows.observer.refs={'q'}; rows.q.refs={'observer'}
-local result,ports=W.form({rows=rows,before={},read={x={'declared','observer'}}},{'x'})
+local result,ports=require('worlds.geometry').observe({rows=rows,before={},read={x={'declared','observer'}}},{'x'})
 T.eq(ports,{r=true,observer=true,q=true})
 T.eq(result,R.new({x='boolean'},{{x=true}}))
 rows.a=M('b'); rows.b=M('a')
@@ -46,9 +46,9 @@ T.rejects(function() G.react({r=M(),s=S('r',{{'s','r'}})},{},{}) end)
 T.rejects(function() G.react({r=M()},{old={r=2}},{}) end)
 local alias={r=M(),s=S('r'),t=S('r'),f=F('r',{'s','t'},{})}
 local at={r='r',s='i',t='i',f='f'}
-T.ok(not G.react(G.bind(alias,at),{old={i=2},known={r=true}},{f=true}))
+T.ok(not G.react(require('worlds.geometry').bind(alias,at),{old={i=2},known={r=true}},{f=true}))
 alias.s.scope={{'r','r'}}
-T.rejects(function() G.bind(alias,at) end)
+T.rejects(function() require('worlds.geometry').bind(alias,at) end)
 T.group('Guard, edit, scope, validation and exact correspondence')
 
 local function compare(r,b,active)
@@ -168,7 +168,7 @@ local fire=R.new({a='boolean'},{{a=true}})
 local accept=R.new({b='boolean'},{{b=true}})
 local function prefer(receiver,order)
   local start={known={r=true},old={send=2,recv=receiver and 2 or 1}}
-  local coalition=W.form({rows=channels,before=start,active={f='a',g='b'},factors=order},{})
+  local coalition=require('worlds.geometry').observe({rows=channels,before=start,active={f='a',g='b'},factors=order},{})
   local U={joint=true,rival=true}
   local fact=next(coalition.rows) and {joint=true} or {}
   local p,n=L.evidence(U,L.either(L.atom(fact),L.pre({rival={joint=true}},L.var('no'))),'no')
@@ -181,16 +181,20 @@ local g={r=M(),i=S('r'),o=S('r'),f=F('r',{'i'},{'o'})}
 local y=assert(G.react(g,{known={r=true},old={i=2}},{f=true}))
 g.i.scope={{'r','r'}}
 T.rejects(function() G.react(g,y,{}) end)
-T.rejects(function() G.bind(g,{r='m',i='i',o='o',f='f'},{r=true}) end)
-T.rejects(function() W.form({rows=g,before={old={r=2}},factors={R.new({},{})}},{}) end)
+T.rejects(function() require('worlds.geometry').bind(g,{r='m',i='i',o='o',f='f'},{r=true}) end)
+T.rejects(function() require('worlds.geometry').observe({rows=g,before={old={r=2}},factors={R.new({},{})}},{}) end)
 -- Lift only actual responses into the continuing judgement. Without the
 -- private constraint the false return edge would make a spurious loop.
 local choices=R.new({from='string',to='string',fire='boolean'},
   {{from='x',to='y',fire=true},{from='y',to='x',fire=false}})
 local spec={rows=g,before={old={i=2},known={r=true}},active={f='fire'},
   read={o={'old','o'}},factors={choices,R.new({o='integer'},{{o=2}})}}
-local visible=W.form(spec,{'from','to'})
-local edges=R.edges(visible,'from','to')
+local visible=require('worlds.geometry').observe(spec,{'from','to'})
+local edges={}
+for row in R.rows(visible) do
+  edges[row.from]=edges[row.from] or {}
+  edges[row.from][row.to]=true
+end
 T.eq(edges,{x={y=true}})
 T.eq(L.solve({x=true,y=true},L.nu('service',L.pre(edges,L.var('service')))),{})
 T.group('Rigid history and joint native transitions')

@@ -25,7 +25,7 @@ local scope=R.new(h,env)
 local need=R.new({context='integer',index='integer'},demand)
 local law=C.all(scope,need,V('proof'))
 local at={term=law,inputs={proof=R.new(o,all)}}
-local use=assert(Q.establish(at,R.new(h,expected)))
+local use=assert(require("tests.equality")(at,R.new(h,expected)))
 T.eq(use(at),R.new(h,expected))
 at.inputs.proof=R.new(o,chosen)
 T.ok(not use(at))

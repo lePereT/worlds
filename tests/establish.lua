@@ -33,7 +33,7 @@ end
 b[65]=yes
 local last=R.new({x1='boolean'},{{x1=false}})
 a[65]=last
-local memo,stats=W.memo()
+local memo,stats=require('worlds.data').memo()
 local new=assert(R.replace(a,1,64,b,memo))
 T.ok(new[1]==b[1] and new[66]==last)
 T.eq(R.cut(a,{'x1','x64'}),R.cut(new,{'x1','x64'},memo))

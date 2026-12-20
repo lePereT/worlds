@@ -16,22 +16,31 @@ function D.names(t,compare)
   table.sort(xs,compare)
   return xs
 end
-function D.copy(x)
+-- With a host-supplied correspondence, references are atoms. Only
+-- the issuing host can supply their targets. No marker is read from data.
+function D.copy(x,anchors)
   if type(x)~='table' then return x end
+  if anchors and anchors[x] then return x end
+  assert(getmetatable(x)==nil,'unbound or foreign reference')
   local out={}
-  for k,v in pairs(x) do out[k]=D.copy(v) end
+  for k,v in pairs(x) do out[k]=D.copy(v,anchors) end
   return out
 end
-function D.key(x)
+function D.key(x,anchors,path)
+  if anchors and anchors[x] then return "@"..D.key(anchors[x]) end
   if type(x)=='string' then return #x..':'..x end
   if type(x)=='boolean' then return x and 'T' or 'F' end
   if math.type(x)=='integer' then return 'i'..x..';' end
   assert(type(x)=='table' and nil==getmetatable(x),'plain data required')
+  path=path or {}
+  assert(not path[x],'cyclic data')
+  path[x]=true
   local fields={}
   for k,v in pairs(x) do
     assert(type(k)~='table','scalar key required')
-    fields[#fields+1]=D.key(k)..D.key(v)
+    fields[#fields+1]=D.key(k)..D.key(v,anchors,path)
   end
+  path[x]=nil
   table.sort(fields)
   return '{'..table.concat(fields)..'}'
 end

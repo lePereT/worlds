@@ -29,10 +29,10 @@ local a,b=Q.var('a'),Q.var('b')
 local subjects={}
 for i,t in ipairs{Q.cut({a,b},{'b'}),Q.cut({Q.minus(a,b)},{'b'}),
                   Q.cut({Q.union(a,b)},{'b'}),Q.var('same')} do
-  subjects[i]=W.form(owner,t)
+  subjects[i]=W.form{t}:at(owner,{kind='bounds'})
 end
 local function check(i,lo,hi)
-  local r=W.continue(assert(W.establish(subjects[i],'bounds')),owner)
+  local r=W.continue(subjects[i].ref,assert(W.establish(subjects[i])))
   assert(mask(r.lower)==lo and mask(r.upper)==hi)
 end
 local total,spurious,conflicts=0,0,0
@@ -48,9 +48,9 @@ for _,x in ipairs(states) do for _,y in ipairs(states) do
   for i=1,3 do check(i,lo[i],hi[i]) end
   if project(x.u)&project(y.u)~=hi[1] then spurious=spurious+1 end
   local l,u=x.l|y.l,x.u&y.u
-  local proof,why=W.establish(subjects[4],'bounds')
+  local proof,why=W.establish(subjects[4])
   if l&u==l then
-    local pair=W.continue(assert(proof),owner)
+    local pair=W.continue(subjects[4].ref,assert(proof))
     for _,v in ipairs{{pair.lower,l},{pair.upper,u}} do
       assert(not R.missing(v[1],sets[v[2]]) and not R.missing(sets[v[2]],v[1]))
     end

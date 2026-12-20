@@ -1,6 +1,6 @@
 local W,T,D=require 'worlds',require 'tests.check',require 'worlds.data'
-local C,Q,R,G,N=W.cover,W.equation,W.relation,W.geometry,W.native
-local J,A=require 'worlds.junction',require 'worlds.graph'
+local C,Q,R,G,N=W.cover,W.equation,W.relation,W.geometry,require('worlds.geometry').surface
+local J,A=require 'worlds.support',require('worlds.support').graph
 local direct=require 'tests.scalar'
 local V=Q.var
 local yes,no=R.new({},{{}}),R.new({},{})

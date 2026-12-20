@@ -1,5 +1,5 @@
 local T,W=require 'tests.check',require 'worlds'
-local L,R=W.logic,W.relation
+local L,R=require 'tests.finite',W.relation
 local V,B,A,N,O,E=L.var,L.both,L.atom,L.neg,L.either,L.pre
 local U={x=true,y=true}
 local X,Y={x=true},{y=true}
@@ -85,10 +85,10 @@ T.eq(R.cut({factor{{h=true}},factor{{h=false}}},{}),R.new({},{}))
 T.rejects(function() R.cut({left},{'missing'}) end)
 T.rejects(function() R.cut({left,R.new({x='integer'},{{x=1}})}, {}) end)
 local alt=R.cut({left,factor{{aux=true}}},{'x','h'})
-local plan=assert(R.install({left,right},1,alt))
+local plan=assert(R.replace({left,right},1,1,{alt}))
 T.ok(plan[1]==alt and alt~=left)
 T.eq(s,R.cut(plan,{'x','y'}))
-T.ok(not R.install(plan,1,factor{{x=true,h=true}}))
+T.ok(not R.replace(plan,1,1,{factor{{x=true,h=true}}}))
 -- Compare elimination with all witnesses retained then projected.
 local f=factor{{x=true,y=false},{x=false,y=true}}
 T.eq(R.cut({left,right,f},{}),R.cut({R.cut({left,right,f},{'x','y','h'})},{}))
@@ -115,22 +115,22 @@ for i=1,128 do
   plan[i+128]=factor{{[y]=false,[h]=false},{[y]=true,[h]=true}}
   names[#names+1]=x; names[#names+1]=y
 end
-local memo,counts=W.memo()
-local surface=R.publish(plan,names,memo)
+local memo,counts=require('worlds.data').memo()
+local surface=R.project(plan,names,memo)
 T.eq(#surface,128)
 local stored=0
 for _,r in ipairs(surface) do stored=stored+T.count(r.rows) end
 T.eq(stored,256)
 local initial=counts.builds
 plan[1]=factor{{x1=false,h1=true},{x1=true,h1=false}}
-local updated=R.publish(plan,names,memo)
-T.eq(updated,R.publish(plan,names))
+local updated=R.project(plan,names,memo)
+T.eq(updated,R.project(plan,names))
 T.eq(counts.builds-initial,2)
 T.eq(counts.hits,254)
-local brief=R.publish(updated,{'x1','y1'})
+local brief=R.project(updated,{'x1','y1'})
 local detail=R.cut(brief,{'x1','y1'})
 T.eq(detail,factor{{x1=true,y1=false},{x1=false,y1=true}})
-local impossible=R.publish({left,right,f},{})
+local impossible=R.project({left,right,f},{})
 T.eq(R.cut(impossible,{}),R.new({},{}))
 local bound={x='only',y='only'}
 local term=A(X)

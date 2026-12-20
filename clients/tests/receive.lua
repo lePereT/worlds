@@ -16,7 +16,7 @@ local bias,two,revised,affine=read('make_biased_add'),read('make_offsets'),read(
 assert(affine.authority==1 and bias.authority==0)
 assert(not package.loaded['relay.front'] and not package.loaded['relay.meaning'])
 local function expect(reason,v,e) assert(v==nil and e==reason,tostring(e)..' expected '..reason) end
-local memo,stats=W.memo()
+local memo,stats=require('worlds.data').memo()
 local count=0
 local function run(hex,x,env)
   assert(runner:match('^[%w%./_-]+$') and hex:match('^%x+$'))

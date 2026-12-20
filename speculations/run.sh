@@ -1,5 +1,5 @@
 #!/bin/sh
-# Deliberately outside check.sh. Exercise only an installed native library.
+# Exercise only an installed copy of the six library files.
 set -eu
 case "$#" in
   0) ;;
@@ -12,8 +12,8 @@ trap 'rm -rf "$work"' EXIT
 sh tools/native.sh "$work"
 export LUA_PATH="$work/?.lua"
 lua=${LUA:-texlua}
-echo 'Worlds native speculations'
-for casefile in rendezvous feedback choice retry return elimination capture; do
+echo 'Worlds 0.7.0 speculations'
+for casefile in rendezvous feedback choice retry return elimination discovery wrapper progress continuing ring capture; do
   "$lua" "speculations/$casefile.lua" "$@"
 done
-echo 'All controls passed. LIMIT, BOUND and COST are open observations.'
+echo 'All controls passed. BOUND records the distinction between partial and complete evidence.'

@@ -1,7 +1,7 @@
 local T,W,D=require 'tests.check',require 'worlds',require 'worlds.data'
-local R,Q,G,N=W.relation,W.equation,W.geometry,W.native
+local R,Q,G,N=W.relation,W.equation,W.geometry,require('worlds.geometry').surface
 local scalar=require 'tests.scalar'
-local J,I=require 'worlds.junction',require 'worlds.incidence'
+local J,I=require 'worlds.support',require('worlds.support').incidence
 
 -- A dormant body can escape its domain without affecting the initial iterate.
 local yes,no=R.new({},{{}}),R.new({},{})
@@ -20,7 +20,7 @@ T.eq(Q.solve(Q.mu('p',yes,Q.cut({v,Q.nu('p',no,Q.var('p'))},{}))),no)
 T.rejects(function() Q.solve(Q.rename(a,{x=false})) end)
 T.rejects(function() D.key({[{}]=true}) end)
 T.rejects(function() G.react({m=G.M(),s=G.S('m',false)},{},{}) end)
-local H=require('worlds.host')()
+local H=require('worlds').host()
 local k=H.step(function(t) return t.issue('body',{},42,{}) end)
 T.rejects(function() H.withdraw(k,false) end)
 T.ok(H.select(k))
@@ -29,7 +29,7 @@ T.rejects(function() H.step(function(t) escaped=t; error('abandon') end) end)
 T.rejects(escaped.wire)
 T.ok(H.select(k))
 T.rejects(function() G.react({},{},{},nil,{flat=true}) end)
-T.rejects(function() Q.establish({term=yes},a) end)
+T.rejects(function() require("tests.equality")({term=yes},a) end)
 T.group('Dormant domain escapes, shadowing and abandoned encounters')
 
 -- All finite binary Boolean relations, including empty and duplicate rows.
@@ -86,7 +86,7 @@ local function test(n,arcs,mask,offers,input,wide)
     local plan=assert(I.plan(r,act,r,children))
     local facts=J.build(plan,r,act,children)
     local at=J.query(facts)
-    return R.multiplicity(Q.solve(at.term,at.inputs),'m')
+    return require('worlds.relation').multiplicity(Q.solve(at.term,at.inputs),'m')
   end
   T.eq(signature(rows,on,{}),signature(b.rows,{},{again}))
   for mode=1,6 do

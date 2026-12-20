@@ -4,7 +4,7 @@ local function i32(x)
   assert(math.type(x)=='integer' and x>=-2147483648 and x<=2147483647,'Int outside target domain')
 end
 return function(run,memo,catalogue,partner)
-  local H=require('worlds.host')()
+  local H=require('worlds').host()
   local S={forward=H.forward}
   function S.form(package,args,role)
     assert(not package.order and #D.array(args)==package.arity,'factory arity')

@@ -30,14 +30,14 @@ local function run(n,centre)
     peak=math.max(peak,largest({result}))
     return result
   end
-  local answer=R.publish(plan,{'out'},measure)
+  local answer=R.project(plan,{'out'},measure)
   local expected={R.new({out='boolean'},{{out=true}})}
   assert(R.subset(answer,expected) and R.subset(expected,answer))
   -- Reproduce the intermediate cut using only the public interface.
-  -- The current implementation eliminates private names alphabetically.
+  -- Force the two extreme orders for comparison with automatic planning.
   local first=centre=='a' and leaves or {'out',centre}
-  local cut=R.publish(plan,first)
-  local again=R.publish(cut,{'out'})
+  local cut=R.project(plan,first)
+  local again=R.project(cut,{'out'})
   assert(R.subset(again,expected) and R.subset(expected,again))
   return peak,largest(cut)
 end
@@ -46,5 +46,5 @@ for _,n in ipairs{4,8,12} do
   local z,last=run(n,'z')
   assert(first==2^n+1 and last==2)
   print('Elimination passed',n,'leaves. Peak rows built',a,z,'staged factors',first,last)
-  if a~=z then print('COST  Private renaming changed work at width '..n) end
+  assert(a==z and a<=3,"star expanded under renaming")
 end

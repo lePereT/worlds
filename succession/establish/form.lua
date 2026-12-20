@@ -1,8 +1,8 @@
 -- The local interpretations end here. Only the common headings meet.
 local number=require 'number'
 local permission=require 'permission'
-local R,Q,C=require 'worlds.relation',require 'worlds.equation',require 'worlds.cover'
-local J=require "worlds.judgement"
+local W=require 'worlds'
+local R,Q,C=W.relation,W.equation,W.cover
 local function form(mode,n,proof,graph,cert,grant)
   local late=mode:sub(1,1)=='~'
   if late then mode=mode:sub(2) end
@@ -21,11 +21,11 @@ local function form(mode,n,proof,graph,cert,grant)
     if slots[i] then policy[#policy+1]=row end
     if grant:sub(i,i)=='1' then available[#available+1]=row end
   end
-  local receiver=J.receiver({protocol=1,mode=mode},{
+  local receiver=W.receiver({protocol=1,mode=mode},{
     arithmetic=needs,permission=R.new(heading,policy),grant=R.new(heading,available)})
-  local subject=J.form(receiver,Q.cut({Q.var('arithmetic'),Q.var('permission'),
-    Q.var('grant')},{'route','slot'}))
-  local joint=assert(J.continue(assert(J.establish(subject)),receiver))
+  local combined=W.form{Q.var('arithmetic'),Q.var('permission'),Q.var('grant')}
+  local request=combined:at(receiver,{observe={'route','slot'}})
+  local joint=assert(W.continue(request.ref,assert(W.establish(request))))
   if next(Q.solve(C.gap(needs,joint)).rows) then return '-' end
   -- When selection is deferred, keep all feasible decisions. Otherwise
   -- retain one witness now. The receiver sees only the resulting rights.

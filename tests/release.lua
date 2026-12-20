@@ -1,5 +1,5 @@
 local W,T,call=require 'worlds',require 'tests.check',require 'tests.client'
-local P,L=require 'clients.process',W.logic
+local P,L=require 'clients.process',require 'tests.finite'
 local dir=assert(arg[1])
 local function read(name,sort)
   local f=assert(io.open(dir..'/'..name))
@@ -7,7 +7,7 @@ local function read(name,sort)
   return P.receive(text,sort or 'integer')
 end
 local finite,renew=read('one'),read('two')
-local memo,stats=W.memo()
+local memo,stats=require('worlds.data').memo()
 -- Universal proofs. Neither width nor a concrete counter enters this call.
 local function verify(p,law)
   local warm=assert(P.prove(p,law,memo))

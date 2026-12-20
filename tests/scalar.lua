@@ -1,6 +1,6 @@
 -- Direct §2 oracle on valid, fully declared, expanded fixtures.
 -- No call to the incidence planner, junction equations or state update.
-local D,A=require 'worlds.data',require 'worlds.graph'
+local D,A=require 'worlds.data',require('worlds.support').graph
 local function add(to,from) for x in pairs(from) do to[x]=true end end
 return function(rows,before,active)
   local old,K=before.old or {},before.known or {}

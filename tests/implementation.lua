@@ -1,5 +1,5 @@
 local W,T=require 'worlds',require 'tests.check'
-local G,N,R,Q=W.geometry,W.native,W.relation,W.equation
+local G,N,R,Q=W.geometry,require('worlds.geometry').surface,W.relation,W.equation
 local M,P,S,F=G.M,G.P,G.S,G.F
 local rows={m=M(),i=S('m'),n=M('m'),o=S('n'),f=F('m',{'i'},{'o'})}
 local before={known={m=true},old={i=2}}
@@ -21,14 +21,9 @@ T.rejects(function() G.react(b.rows,before,{},nil,{children={b}}) end)
 before.known.n=true; check(false)
 rows.j=S('n'); before.old.j=2; rows.f.inputs[2]='j'
 check(true)
-T.ok(not package.loaded['worlds.legacy'])
-T.ok(not require('worlds.core').profiles.structural)
-local builder=W.builder()
-local home=builder:membrane()
-local o=builder:strand(home,{})
-builder:face(home,{},{o})
-local w=W.describe(builder:finish())
-T.ok(not G.react(w.rows,w.before,w.active))
+T.ok(not W.profiles and not W.builder and not W.describe and not W.logic)
+T.ok(not pcall(require,'worlds.legacy'))
+T.ok(not G.react({m=M(),o=S('m'),f=F('m',{}, {'o'})},{},{f=true}))
 local a={m=M(),n=M(),p=P('m'),q=P('n'),x=S('m',{{'s','p'}}),y=S('n',{{'s','q'}})}
 local _,at=G.identify(a,{{'x','y'}},{n=true})
 T.eq(at.m,'n'); T.eq(at.p,at.q)
@@ -50,37 +45,41 @@ local fixed=window(0)
 local receiver,edit=W.receiver({interpretation='meeting',owner='p',version=1},
   {a=fixed,b=window(1),other=zero})
 local term=Q.cut({Q.var('a'),Q.var('b')},{})
-local subject=W.form(receiver,term)
+local base=W.form{term}
+local subject=base:at(receiver)
+local include=base:at(receiver,{kind='include',target=one})
+local exclude=base:at(receiver,{kind='exclude',target=one})
 term[2][2]=Q.var('a')
 fixed.rows={}
 local exact=assert(W.establish(subject))
-T.eq(W.continue(exact,receiver),zero)
+T.eq(W.continue(subject.ref,exact),zero)
 local function reason(expected,x,why) T.eq(x,nil); T.eq(why,expected) end
-reason('refuted',W.establish(subject,'include',one))
-reason('binding',W.continue(exact,W.receiver({interpretation='meeting'},{})))
-reason('binding',W.continue({},receiver))
+reason('refuted',W.establish(include))
+reason('binding',W.continue(base:at((W.receiver('meeting'))).ref,exact))
+reason('binding',W.continue(subject.ref,{}))
 edit{other=one}
-T.eq(W.continue(exact,receiver),zero)
+T.eq(W.continue(subject.ref,exact),zero)
 T.rejects(function() edit{b=window(0),other=window(1)} end)
-T.eq(W.continue(exact,receiver),zero)
+T.eq(W.continue(subject.ref,exact),zero)
 edit{b=time(3,{{1,2}},false)}
-reason('stale',W.continue(exact,receiver))
-reason('unresolved',W.establish(subject,'exclude',one))
+reason('stale',W.continue(subject.ref,exact))
+reason('unresolved',W.establish(exclude))
 edit{b=time(3,{{0,2}},false)}
-T.eq(W.continue(assert(W.establish(subject,'include',one)),receiver),one)
-reason('refuted',W.establish(subject,'exclude',one))
+T.eq(W.continue(include.ref,assert(W.establish(include))),one)
+reason('refuted',W.establish(exclude))
 T.rejects(function() time(3,{{0,4}},true) end)
 T.rejects(function() edit{b={domain=window(0),evidence={x={yes=window(2)}}}} end)
-T.rejects(function() W.form(receiver,{test=function() return true end}) end)
+T.rejects(function() W.form{{test=function() return true end}} end)
 local forged=window(0); forged.rows.madeup={time=0}
 T.rejects(function() edit{a=forged} end)
 edit{a={domain=window(0),evidence={x={yes=window(0)},y={no=window(0)}}}}
 reason('conflict',W.establish(subject))
-T.ok(W.establish(W.form(receiver,Q.var('other'))))
+T.ok(W.establish(W.form{Q.var('other')}:at(receiver)))
 edit{a={domain=window(0)}}
 reason('unresolved',W.establish(subject))
 local function bounds(t)
-  return W.continue(assert(W.establish(W.form(receiver,t),'bounds')),receiver)
+  local req=W.form{t}:at(receiver,{kind='bounds'})
+  return W.continue(req.ref,assert(W.establish(req)))
 end
 local v=Q.var('a')
 local u=window(0)
@@ -96,7 +95,7 @@ local weak=setmetatable({},{__mode='v'})
 local function detached()
   local owner=W.receiver('transient',{answer=one})
   weak[1]=owner
-  return assert(W.establish(W.form(owner,Q.var('answer'))))
+  return assert(W.establish(W.form{Q.var('answer')}:at(owner)))
 end
 local issued=detached()
 collectgarbage(); collectgarbage()

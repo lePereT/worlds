@@ -1,7 +1,7 @@
 -- Two separately published arms each demand a Point. A return path
 -- can put both demands in a single mutual reaction.
 local W=require 'worlds'
-local G,N=W.geometry,W.native
+local G=W.geometry
 local function encounter(supply,known,shared)
   local rows,on,parts,ports={root=G.M()},{},{},{}
   local before={old={},known={root=true}}
@@ -18,16 +18,16 @@ local function encounter(supply,known,shared)
     local expose={id('feed'),id('in'),id('out')}
     for _,k in ipairs(expose) do ports[#ports+1]=k end
     if shared then expose[4]=p end
-    local part=assert(N.publish(r,{[id('arm')]=true},expose))
+    local part=assert(W.publish(W.form{{rows=r,active={[id('arm')]=true}}},expose))
     local at={}
     for k in pairs(part.rows) do at[k]=k end
-    parts[i]={surface=part,at=at}
+    parts[i]=W.bind(part,at)
     before.old[id('feed')]=2
     if known then before.known[p]=true end
   end
   -- Keep independently addressable older support through the second cut.
   if known and shared then ports[#ports+1]='joint' end
-  local cut=assert(N.compose(parts,ports))
+  local cut=assert(W.publish(W.form(parts),ports))
   local function trial(mask,open)
     local r,act,old={},{},{}
     for k,v in pairs(open and cut.rows or rows) do r[k]=v end

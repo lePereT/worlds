@@ -1,8 +1,9 @@
-local E=require 'worlds.residual'
+local Check=require 'clients.check'
 -- A portable family of guarded equations, parameterised by an arbitrary
 -- nonempty tuple and a natural. No code evaluation, host calls or body list.
-local L,D=require 'worlds.logic',require 'worlds.data'
-local C,Q,R=require 'worlds.cover',require 'worlds.equation',require 'worlds.relation'
+local D=require 'worlds.data'
+local W=require 'worlds'
+local C,Q,R=W.cover,W.equation,W.relation
 local P={}
 local regions={'zero','positive'}
 local definitions=setmetatable({},{__mode='k'})
@@ -124,7 +125,7 @@ function P.install(package,candidate)
       end
     end
   end end
-  if L.invariant(U,good,E)[pair(a.entry,b.entry)] then return candidate end
+  if Check.invariant(U,good,E)[pair(a.entry,b.entry)] then return candidate end
   return nil,'unproved replacement'
 end
 
@@ -182,7 +183,7 @@ function P.check(package,law,certificate)
   if law~='rank' and law~='productive' then return nil,'law' end
   if type(certificate)~='table' or type(certificate.invariant)~='table' then return nil,'evidence' end
   local set=certificate.invariant
-  return E.establish(context,certificate,function(c)
+  return Check.establish(context,certificate,function(c)
     if not set[p.entry] then return nil,'entry' end
     for x,member in pairs(set) do
       if member~=true or not p.controls[x] then return nil,'control' end
@@ -198,7 +199,7 @@ function P.check(package,law,certificate)
 end
 
 function P.session()
-  local H=require('worlds.host')()
+  local H=require('worlds').host()
   local S={forward=H.forward}
   local function issue(t,h,ins)
     return t.issue(h.p,{width=h.m,sort=h.p.sort},h,{'s'},ins)

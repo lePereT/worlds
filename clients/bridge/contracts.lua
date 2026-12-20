@@ -1,6 +1,6 @@
 -- Receiver-side equations. No instruction Faces or private machine names.
 local W,D,X=require 'worlds',require 'worlds.data',require 'bridge.x86'
-local E,G,N=W.residual,W.geometry,W.native
+local E,G=require 'clients.check',W.geometry
 local C={}
 
 -- An instruction chain of length >= 2 has a common private demand.
@@ -29,7 +29,7 @@ local function expected(kind)
     need['@1']['@1']=true; need['@2']=need['@1']
     g['@2']=g['@1']; g['@1']={['@2']=basic}
   end
-  b.facts=require('worlds.junction').facts(g,need)
+  b.facts=require('worlds.support').facts(g,need)
   return b
 end
 
@@ -57,8 +57,8 @@ function C.machine(body,proof,catalogue,memo)
 end
 function C.link(t,child,partner,start)
   local done,loop,receipt=t.wire(),t.wire(),t.wire()
-  t.child(N.bind(child,{home='home',start=start,loop=loop,done=done},{home=true}))
-  t.child(N.bind(partner,{home='home',done=done,loop=loop,receipt=receipt},{home=true}))
+  t.child(W.bind(child,{home='home',start=start,loop=loop,done=done},{home=true}))
+  t.child(W.bind(partner,{home='home',done=done,loop=loop,receipt=receipt},{home=true}))
   return receipt
 end
 -- Fresh physical observations belong to this encounter only. The slot
@@ -69,9 +69,9 @@ function C.receipts(want,got)
   local need=W.relation.new(sig,want)
   local supplied=W.relation.new(sig,got)
   local receiver=W.receiver({law='sysv64-add-v1',observer='return-v4'},{receipt=supplied})
-  local actual=W.form(receiver,W.equation.var('receipt'))
-  local proof=W.establish(actual,'equal',need)
-  if not proof or not W.continue(proof,receiver) then return nil,'bad receipt' end
+  local actual=W.form{W.equation.var('receipt')}:at(receiver,{kind='equal',target=need})
+  local proof=W.establish(actual)
+  if not proof or not W.continue(actual.ref,proof) then return nil,'bad receipt' end
   return true
 end
 function C.observe(actual,want)

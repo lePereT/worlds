@@ -1,17 +1,27 @@
-Worlds native speculations
+Worlds 0.7.0 speculations
 Rendezvous passed	256	schedules	64	spurious matchings after early erasure
 Feedback passed	20	shared cases	3	false admissions if the Point is split
 BOUND  Opposite signs of one unknown do not establish occupancy coverage
 Choice passed. Both completions covered, no uniform lane
 Retry passed	1536	starting cases	87	productive	948	failures despite no dead ends
 Return passed	64	catalogues	8	require deferred selection
-Elimination passed	4	leaves. Peak rows built	17	3	staged factors	17	2
-COST  Private renaming changed work at width 4
-Elimination passed	8	leaves. Peak rows built	257	3	staged factors	257	2
-COST  Private renaming changed work at width 8
-Elimination passed	12	leaves. Peak rows built	4097	3	staged factors	4097	2
-COST  Private renaming changed work at width 12
-LIMIT  A copied callee is foreign to its issuing host
-LIMIT  Shape comparison cannot distinguish two opaque handles
+Elimination passed	4	leaves. Peak rows built	3	3	staged factors	17	2
+Elimination passed	8	leaves. Peak rows built	3	3	staged factors	257	2
+Elimination passed	12	leaves. Peak rows built	3	3	staged factors	4097	2
+Four sites passed. Minimum cost	5	obstruction A and D both omitted
+Dependent edit and eight-port parity passed. Necessary literals	8
+64 pairs passed. Alternative and simultaneous costs	3	64	maximum boundary	3
+Wrapper passed	call	retained distinctions	3
+Wrapper passed	toggle	retained distinctions	3
+Wrapper passed	reset	retained distinctions	5
+Progress passed. Strategy, representation and cost revised separately
+Level	2	minimum slots	2	partition	3	matched rows	1599
+Level	4	minimum slots	2	partition	5	matched rows	5968
+Level	8	minimum slots	2	partition	9	matched rows	11237
+Maximal-cell example passed. Two controller slots suffice
+Hidden direction excluded for every state budget by greatest fixed point
+Restriction to maximal cells requires	3	slots, unrestricted minimum	2
+Ring passed	3	pieces. Only the final prefix reacts. Erased to one Strand port
+Ring passed	64	pieces. Only the final prefix reacts. Erased to one Strand port
 Capture control passed. Exact alias spent once, sibling untouched
-All controls passed. LIMIT, BOUND and COST are open observations.
+All controls passed. BOUND records the distinction between partial and complete evidence.

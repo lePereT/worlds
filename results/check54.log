@@ -1,4 +1,18 @@
 Lua 5.4
+Forward references, closing, placement and scoped impossibility     15 assertions
+Exactly five distinguishable residuals for a new Strand     37 assertions
+Every pair of named five-piece ring fragments           1025 assertions
+Proof substitution, unresolved evidence, erasure and revision      9 assertions
+Complementary offers, correlated constraints and publication     13 assertions
+Ten thousand open extensions without recursive traversal      1 assertions
+Offer dependency, partial absence and conflict             7 assertions
+One common decision versus a decision after disclosure      4 assertions
+Lua 5.4
+Optimal extension against every Boolean triangle        4096 assertions
+Partial bindings, exact budget, overflow and malformed costs     16 assertions
+Controller existence against enumerated strategy tables    324 assertions
+Exact forwarding across a value boundary and revocation     11 assertions
+Lua 5.4
 Locality, structural sources, induction and temporal cuts     22 assertions
 Signed premises, scope, atomic revision and rendezvous     33 assertions
 Uncertain completion, both resolutions and alias exclusion     16 assertions
@@ -121,7 +135,7 @@ quota	128	cases	28	lawful
 chain	128	cases	11	lawful
 reference: 2706 checked obligations
 Total: 1 scripts; 82 satisfiable and 2624 unsatisfiable obligations; all agreed
-Elapsed: 0.22s (solver, including script parsing)
+Elapsed: 0.30s (solver, including script parsing)
 PASS
 and_then	2657
 make_biased_add	2435
@@ -165,15 +179,15 @@ Combined native returns	375
 Native returns checked	428
 PASS
 Receiver lua54
-establish imports verified: form, number, permission, worlds.cover, worlds.data, worlds.equation, worlds.judgement, worlds.relation
+establish imports verified: form, number, permission, worlds, worlds.data, worlds.relation
 Private formations 1452 admitted 445 incomplete coverage 1007 corruptions rejected 11
 Distinct successful publications 12 maximum bytes 3
 Contributors and checker exited. All three temporary directories removed.
-receiver imports verified: extent, service, worlds.data, worlds.equation, worlds.geometry, worlds.graph, worlds.incidence, worlds.junction, worlds.relation
+receiver imports verified: extent, service, worlds.data, worlds.geometry, worlds.relation, worlds.support
 Exact agreement on 10438 receiver events
 0=4 10=1024 absent=1039 binding=72 commit=2444 failed=72 installed=2011 refused=98 send=2516 spent=490 stale=457 unresolved=97 withdrawn=114
 One-shot final rows 0. Renewing live rows 10 after each of 1024 calls.
-receiver imports verified: extent, service, worlds.data, worlds.equation, worlds.geometry, worlds.graph, worlds.incidence, worlds.junction, worlds.relation
+receiver imports verified: extent, service, worlds.data, worlds.geometry, worlds.relation, worlds.support
 Pair collapses exposed 66 of 66. First call 54 second call 12
 Merge rejected L00 ('L0', 'R0') R00 ('R0', 'L0')
 Merge rejected L00 ('L0', 'R0') L10 ('L1', 'R0')
@@ -182,20 +196,47 @@ Merge rejected L00 ('L0', 'R0') L0 ('L0', 'spent')
 One-class strategy impossible. Incomparable two-class choices [(0, 0, 1), (0, 1, 1)]
 Wider contract fails as expected. Substitute after withdrawal: [False, True]
 Reopening private choice until an offer is known
-establish imports verified: form, number, permission, worlds.cover, worlds.data, worlds.equation, worlds.judgement, worlds.relation
+establish imports verified: form, number, permission, worlds, worlds.data, worlds.relation
 Private formations 1452 admitted 445 incomplete coverage 1007 corruptions rejected 11
 Distinct successful publications 24 maximum bytes 3
 Contributors and checker exited. All three temporary directories removed.
-receiver imports verified: extent, service, worlds.data, worlds.equation, worlds.geometry, worlds.graph, worlds.incidence, worlds.junction, worlds.relation
+receiver imports verified: extent, service, worlds.data, worlds.geometry, worlds.relation, worlds.support
 Exact agreement on 13884 receiver events
 0=6 10=1024 absent=1055 binding=144 commit=3316 failed=144 installed=2565 refused=162 send=3460 spent=692 stale=913 unresolved=161 withdrawn=242
 One-shot final rows 0. Renewing live rows 10 after each of 1024 calls.
-receiver imports verified: extent, service, worlds.data, worlds.equation, worlds.geometry, worlds.graph, worlds.incidence, worlds.junction, worlds.relation
+receiver imports verified: extent, service, worlds.data, worlds.geometry, worlds.relation, worlds.support
 Delayed pair collapses exposed 276 of 276. First call 240 second call 36
-receiver imports verified: extent, service, worlds.data, worlds.equation, worlds.geometry, worlds.graph, worlds.incidence, worlds.junction, worlds.relation
+receiver imports verified: extent, service, worlds.data, worlds.geometry, worlds.relation, worlds.support
 Partner now offers L1 only. Delayed selection False outcomes ['refused', 'refused']
-receiver imports verified: extent, service, worlds.data, worlds.equation, worlds.geometry, worlds.graph, worlds.incidence, worlds.junction, worlds.relation
+receiver imports verified: extent, service, worlds.data, worlds.geometry, worlds.relation, worlds.support
 Partner now offers L1 only. Delayed selection True outcomes ['refused', 'send A L1 2']
-history imports verified: extent, history, worlds.data, worlds.equation, worlds.geometry, worlds.graph, worlds.incidence, worlds.junction, worlds.relation
+history imports verified: extent, history, worlds.data, worlds.geometry, worlds.relation, worlds.support
 Native replay matched 282 reactions. Largest retained history 113 rows vs 10 live. Erasing prior support changed admission.
 PASS
+Worlds 0.7.0 speculations
+Rendezvous passed	256	schedules	64	spurious matchings after early erasure
+Feedback passed	20	shared cases	3	false admissions if the Point is split
+BOUND  Opposite signs of one unknown do not establish occupancy coverage
+Choice passed. Both completions covered, no uniform lane
+Retry passed	1536	starting cases	87	productive	948	failures despite no dead ends
+Return passed	64	catalogues	8	require deferred selection
+Elimination passed	4	leaves. Peak rows built	3	3	staged factors	17	2
+Elimination passed	8	leaves. Peak rows built	3	3	staged factors	257	2
+Elimination passed	12	leaves. Peak rows built	3	3	staged factors	4097	2
+Four sites passed. Minimum cost	5	obstruction A and D both omitted
+Dependent edit and eight-port parity passed. Necessary literals	8
+64 pairs passed. Alternative and simultaneous costs	3	64	maximum boundary	3
+Wrapper passed	call	retained distinctions	3
+Wrapper passed	toggle	retained distinctions	3
+Wrapper passed	reset	retained distinctions	5
+Progress passed. Strategy, representation and cost revised separately
+Level	2	minimum slots	2	partition	3	matched rows	1599
+Level	4	minimum slots	2	partition	5	matched rows	5968
+Level	8	minimum slots	2	partition	9	matched rows	11237
+Maximal-cell example passed. Two controller slots suffice
+Hidden direction excluded for every state budget by greatest fixed point
+Restriction to maximal cells requires	3	slots, unrestricted minimum	2
+Ring passed	3	pieces. Only the final prefix reacts. Erased to one Strand port
+Ring passed	64	pieces. Only the final prefix reacts. Erased to one Strand port
+Capture control passed. Exact alias spent once, sibling untouched
+All controls passed. BOUND records the distinction between partial and complete evidence.

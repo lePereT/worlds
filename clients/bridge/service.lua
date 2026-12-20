@@ -3,7 +3,6 @@
 -- authorises the factory to issue exactly one fresh bundle on completion.
 local W,D,P=require 'worlds',require 'worlds.data',require 'clients.process'
 local X,C,B=require 'bridge.x86',require 'bridge.contracts',require 'bridge.package'
-local N=W.native
 
 local function gate(lane,m,claim)
   local plan,ports={},{}
@@ -12,9 +11,13 @@ local function gate(lane,m,claim)
     plan[i]={surface=lane,at={home='home',p='shared',x=x,y=y},rigid={home=true}}
     ports[#ports+1]=x; ports[#ports+1]=y
   end
-  if not claim then return N.compose(plan,ports) end
+  if not claim then
+    local pieces={}
+    for i,p in ipairs(plan) do pieces[i]=W.bind(p.surface,p.at,p.rigid) end
+    return W.publish(W.form(pieces),ports)
+  end
   local at={version=4,plan=plan,expose=ports}
-  local use,why=N.establish(at,claim)
+  local use,why=require('clients.check').surface(at,claim)
   if not use then return nil,why end
   return use(at)
 end
@@ -43,7 +46,7 @@ return function(run,memo,factory,wire,catalogue,partner,unit,specialisations)
     if not b then return nil,e end
     choices[spill]={hex=hex,child=b}
   end
-  local H,byWidth=require('worlds.host')(),{}
+  local H,byWidth=require('worlds').host(),{}
   for width,proposal in pairs(specialisations or {}) do
     assert(math.type(width)=='integer' and width>0)
     local verified,reason=gate(lane,width,proposal)
@@ -98,7 +101,7 @@ return function(run,memo,factory,wire,catalogue,partner,unit,specialisations)
         at['x'..i]=t.wire(); at['y'..i]=t.wire()
       end
       t.face({h.rights[1]},initial)
-      t.child(N.bind(byWidth[m],at,{home=true}))
+      t.child(W.bind(byWidth[m],at,{home=true}))
       for i=1,m do
         local pc=t.wire()
         t.face({initial[i],h.rights[2*i+1],h.rights[2*i+2]},{pc})

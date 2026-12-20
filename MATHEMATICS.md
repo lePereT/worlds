@@ -1,7 +1,7 @@
 # Worlds
-## A mathematical constitution for the revised library
+## A mathematical account of the four carriers and their surfaces
 
-**Release candidate specification / 20 December 2026**
+**Worlds 0.7.0 / 20 December 2026**
 
 Worlds describes which occurrences can participate together, what they can produce and what may be concluded about a subsequent encounter. A membrane delimits a circumstance. Its surface states what an exterior may learn or use.
 
@@ -11,7 +11,7 @@ Consider a subject that chooses a private Boolean once. Its first answer can be 
 
 This example determines the form of the mathematics. Bind the whole encounter together. Hide a witness only after its last relevant use. Where a selected subject must survive, retain the distinctions needed by its future questions.
 
-The [implementation contract](docs/Worlds-implementation-contract.md) specifies signed contributions, the temporal cut, host authority and the distinction between open formation and establishment. A root concealed during publication cannot be supplied through the exterior because the public identities are reference-closed. Keep an unsatisfiable ground demand if a hidden root is required.
+The [public contract](API.md) specifies signed contributions, the temporal cut, host authority and the distinction between open formation and establishment. A root concealed during publication cannot be supplied through the exterior because the public identities are reference-closed. Keep an unsatisfiable ground demand if a hidden root is required.
 
 ### What is primitive?
 
@@ -28,7 +28,9 @@ The four logical forms are a sufficient basis given typed substitution and atoms
 
 Sections 1 to 5 define the geometry and its surfaces. Sections 6 to 8 establish recursive substitution, minimality and refusal. Sections 9 to 12 apply the construction to received subjects, continuing participation, revision and cost. Sections 13 and 14 give the implementation and acceptance criteria.
 
-This revision supersedes the earlier discussion drafts where they differ. It specifies the mathematics. The [release review](REVIEW.md) records the finite implementation, verification and limits.
+This revision supersedes the earlier discussion drafts where they differ. It specifies the mathematics. Part II derives the laws of open composition. The [verification record](VERIFICATION.md) states the finite limits of this implementation.
+
+## Part I. Geometry, equations and succession
 
 ## 1. Occurrences and readings
 
@@ -234,7 +236,7 @@ Every flat witness restricts to these contributions. Conversely assemble joint w
 
 One bound vertex per active Face suffices initially. Record the arcs, the demands at each vertex and the conditional offers on consumption arcs. For a hidden consumed Strand with sole producer *u* and consumer *v*, replace the two arcs by one arc from *u* to *v* carrying the same offers. Walks contract and expand. A return from *v* to the Strand must pass through *u* and a return to *u* extends to that Strand. Hence an offer enters exactly the same final class after the replacement. Parallel offers combine by union after incidence has been checked.
 
-The [release review](docs/Worlds-RC-review.md) proves a further sufficient reduction to at most three junctions when all inputs enter at one junction, all outputs leave at one junction and every junction is on a walk between them. It preserves observable results under every admitted exterior. Synthetic arcs encode obligations and have no physical incidence of their own.
+The implementation also uses a reduction to at most three junctions when all inputs enter at one junction, all outputs leave at one junction and every junction is on a walk between them. It preserves observable results under every admitted exterior. Synthetic arcs encode obligations and have no physical incidence of their own.
 
 ## 6. One recursive surface theorem
 
@@ -534,3 +536,381 @@ At a given width one refusal therefore covers the countdown family for the close
 Require a proof for arbitrary width and countdown length. A finite catalogue of runs cannot establish this result.
 
 The partial interpretation of refusal is a design choice. The arguments assume valid bindings, interpreted atoms and complete declared domains. They supply neither general proof discovery nor host commitment. The implementation evidence and its scope are recorded separately in the release review.
+
+## Part II. Open composition and outstanding obligations
+
+> Keep the judgement of the whole relative to the contribution still to come.
+
+An open subject can be assembled from pieces none of which can participate alone. The same subject may admit an encounter today, lose it when a further Face is made active, and admit a different encounter after a later contribution. A Boolean attached to the subject cannot describe this behaviour.
+
+The proposed construction is **the inverse image of a judgement under insertion of a subject**. It uses the same substitution already required for a relative surface. What changes is which argument we leave free. An exterior contribution can itself be a mathematical parameter.
+
+These are semantic laws. The release checks the stated finite examples in tests/open.lua and speculations. The general argument allows contributions beyond the decidable fragment of the library.
+
+## 1. A Strand, two integers and the whole difficulty
+
+Take a newly declared Strand with a fixed identity. Its support, grounding and all other conditions are adequately supplied for the choices considered. Faces are distinct, fixed and active. Let $p,c$ count local producers and consumers, and $u,v$ count those still supplied by the exterior. Write $P=p+u$ and $C=c+v$.
+
+The complete admissible counts are
+
+$$
+V=\{(0,0),(1,0),(1,1)\}.
+$$
+
+Scarcity bounds each count by one. Consumption of a new Strand requires joint production. Unconsumed output may survive. The outstanding condition is
+
+$$
+O_{p,c}=\{(u,v)\in\mathbb N^2\mid (p+u,c+v)\in V\}.
+$$
+
+| Already present | Permitted remaining counts | Close now |
+|---|---|---|
+| Nothing | $(0,0),(1,0),(1,1)$ | Yes |
+| Consumer | $(1,0)$ | No |
+| Producer | $(0,0),(0,1)$ | Yes |
+| Both | $(0,0)$ | Yes |
+| Two consumers | None | No |
+
+The consumer's outstanding obligation includes both **supply one producer** and **supply no further consumer**. The completed pair has no outstanding demand for production, yet still imposes a restriction on every future use of this Strand.
+
+There are three different objects here. An empty set of permitted contributions expresses impossibility. A singleton containing the empty contribution permits exactly that remaining incidence. The full exterior domain imposes no restriction. Replacing any two of these by the same representation loses an observable distinction.
+
+Intersecting the consumer's and the producer's outstanding conditions gives the empty set. Their actual composition succeeds. Each condition was written relative to *everything outside its own piece*. The other piece changes that argument. After inserting the producer in the consumer's remainder, the condition on the *new* exterior is $(1+u,v)=(1,0)$. This has the single solution $(0,0)$, just as the combined row requires.
+
+## 2. One construction
+
+Fix the interpretation, antecedent, actual rigid bindings, permitted additions, question and observation. Collect these assumptions in $\Gamma$. Keep a distinction between a permitted **attempt** and a successful one. For example, trying to consume twice is a well-typed attempt with a negative judgement. Excluding failing attempts when defining the question would make refusal circular.
+
+Let $A\oplus B$ assemble descriptions at an agreed correspondence. Assume the empty description $0$ and associative assembly up to consistent renaming of private binders. Where order carries no meaning, assume exchange as well. These assumptions concern assembly. The operation need not produce a successful encounter.
+
+A description may contain unresolved references with typed requirements. It must retain all the information needed to check those requirements later. Use common names for intended identifications, separate names for independent occurrences and explicit binders for private ones. A repeated reference to one Face denotes one occurrence. Two fresh applications of the same template may contribute two. Repetition in an input bag counts.
+
+Let $J$ be the judgement of a completed description. It may itself be a relation on an observation $b$, an implementation decision $d$ or a dependent family of both. For an exterior $E$ define
+
+$$
+\boxed{\quad (\partial_A J)(E,b,d)=J(A\oplus E,b,d).\quad} \tag{1}
+$$
+
+Suppress any unused arguments. The symbol $\partial_A$ denotes substitution of the existing part. In a typed setting, use the map which inserts $A$ into an admitted context, transporting its readings and correspondence. The formula is just inverse image along that map.
+
+This leaves the **whole remaining exterior** free. It can include geometry, evidence, requests, later bindings, observations and changes that the undertaking explicitly permits. It need not be presented as a list of missing objects. In particular, it can describe relationships among future choices.
+
+### The composition theorem
+
+For a final exterior $E$,
+
+$$
+\begin{aligned}
+(\partial_B(\partial_A J))(E)
+&=(\partial_A J)(B\oplus E)\\
+&=J(A\oplus(B\oplus E))\\
+&=J((A\oplus B)\oplus E).
+\end{aligned}
+$$
+
+Thus
+
+$$
+\partial_0 J=J,\qquad
+\partial_{A\oplus B}J=\partial_B(\partial_A J). \tag{2}
+$$
+
+Every grouping of the same assembly yields the same answer. Independent reorderings do too under exchange. In a dependent assembly each grouping must describe the same legal substitutions, with earlier indices still available where later types use them. An ordered protocol retains its order in the description. Exchange of declarations does not exchange the physical events they describe.
+
+No step in this proof invokes $J(A)$ or $J(B)$. A fold over a thousand pieces need never close any prefix. The empty assembly contributes no conditions of its own. Its residual is the original question, which need not be true on the empty encounter.
+
+### Why this construction is forced
+
+Suppose a representation $r(A)$ supports an update $u(r(A),B)=r(A\oplus B)$ and a closing observation $c(r(A))=J(A)$, with the same placement conventions. Then
+
+$$
+(\partial_A J)(E)=c(u(r(A),E)).
+$$
+
+So every adequate representation already determines (1). Conversely the residual itself supports update by substitution and closure by evaluation at $0$. For an explicit seal, $J(A)$ here means the specified sealed judgement of $A$. The same proof applies componentwise to many promised questions. This gives a minimality argument independent of any particular storage format.
+
+### The exact obligation
+
+For an ordinary settled proposition write $O_A=\{E\mid J(A\oplus E)\}$. Suppose another party promises that its contribution will belong to $P$. Then
+
+$$
+\big(\forall E\in P\;\; J(A\oplus E)\big)
+\quad\Longleftrightarrow\quad P\subseteq O_A. \tag{3}
+$$
+
+Consequently $O_A$ is the **weakest sufficient assumption on the exterior**, in the sense of admitting the largest set of exteriors. It is also necessary for every successful completion. The result follows in both directions by reading (1). In this statement the permitted range is fixed and each assessment is relative to it. A narrower offer can be easier to establish. An empty promise authorises no actual call.
+
+This gives a precise role to a user-supplied theorem. It can establish an inclusion in (3) without exhibiting every member of either side. The receiver must still accept its interpretation, scope and grounds.
+
+## 3. Closing, possibility and impossibility
+
+Let $D_A$ be the declared set of exterior attempts for the question. Let $E_0$ denote a specified closing contribution, often $0$. It may include an explicit decision to seal an offer set or to make a final occupancy observation. Asking the following questions changes the quantifier over one relation.
+
+| Question | Settled test |
+|---|---|
+| Does this closing work? | $E_0\in O_A$ |
+| Can an admitted exterior work? | $D_A\cap O_A\ne\varnothing$ |
+| Is this closing unsuccessful but repairable by addition? | $E_0\notin O_A$ and $D_A\cap O_A\ne\varnothing$ |
+| Is success impossible throughout this scope? | $D_A\cap O_A=\varnothing$ |
+| Is success guaranteed throughout this scope? | $D_A\subseteq O_A$ |
+| Can a later addition spoil success? | $E_0\in O_A$ and $D_A\setminus O_A\ne\varnothing$ |
+
+An empty $D_A$ yields no possible success and makes universal statements vacuous. Report that there is no admitted exterior if relevant. Do not turn this into either a live witness or evidence of a contradiction in the geometry.
+
+**Outstanding** is best reserved for the remaining condition itself. A current success may still impose an outstanding prohibition. A current failure may admit alternatives that share no single missing object. A solver which has yet to settle the condition is in a different situation again.
+
+### Persistence of established impossibility
+
+A permitted extension $B$ must satisfy the following condition if an earlier exclusion is to survive automatically.
+
+$$
+\{B\oplus E\mid E\in D_{A\oplus B}\}\subseteq D_A. \tag{4}
+$$
+
+Under (4), impossibility for $A$ implies impossibility for $A\oplus B$. Otherwise a successful $E$ at the latter boundary would give a successful $B\oplus E$ at the former by (2). A universal guarantee persists for precisely the same reason. For arbitrary tests the inclusion is also necessary for this general transfer rule. A newly available exterior outside the former domain can be singled out as the sole success by a sufficiently expressive test.
+
+The fact that validity *now* is non-monotone is compatible with persistence of these scoped theorems. Closure now tests a different point after every addition. The universal statements quantify over the entire previously admitted range.
+
+A claim established for a sealed catalogue cannot automatically exclude a new supplier. Changing an interpretation, withdrawing an assumption, replacing a fixed Face or admitting a new authority may change the range or the judgement itself. Such changes require transport or re-establishment. They are ordinary additions only when their effects were already parameters of the old undertaking.
+
+## 4. Evidence is a separate axis
+
+For the same question take $J^+$ and $J^-$ to be the positive and negative regions justified under the chosen interpretation. Apply (1) to each. Write $P_A$ and $N_A$ for their residual regions, restricted to $D_A$. In consistent evidence they are disjoint. A gap is allowed.
+
+For an exterior existence question, the inherited evidence rule is
+
+$$
+\text{positive if }P_A\ne\varnothing,\qquad
+\text{negative if }D_A\subseteq N_A. \tag{5}
+$$
+
+For a universal guarantee, require all of $D_A$ positive, or one refuted member for a negative answer. A checked general argument can establish coverage without a finite search. These are the direct rules for lifting the signs. A stronger joint argument can also establish a quantified statement when the separate local bounds lose correlations.
+
+The following cases differ.
+
+- One closing is refuted and a different exterior is established. Repair by addition is demonstrated.
+- One closing is refuted and no other exterior has been examined. Only the closing has been refuted.
+- Every admitted exterior is refuted by a joint argument. Impossibility is established.
+- There is no admitted derivation of either sign, as can happen with mutual veto. Preserve the gap.
+- A search was interrupted. Its resource limit identifies a computational boundary.
+- The same premise is established and refuted on an overlapping binding. Report conflict in the affected scope. No arbitrary claim follows from it.
+
+For example, failure to find any positive reply under an unknown permission is insufficient for fallback. A closed set of replies and a refutation covering each reply can justify fallback. A complete proof that the response law is unsatisfiable can do so even with an open catalogue if it quantifies over every allowed future supplier.
+
+The distinction matters twice. There may be uncertainty about which exterior will arrive, and uncertainty in our evidence about a fully specified exterior. An unresolved proposition alone carries no promise that any later party will resolve it.
+
+## 5. How open pieces meet using ordinary relations
+
+Equation (1) gives a semantics. It would be uneconomical to tabulate all exteriors. There are two useful ways to present the same calculation.
+
+### A common completed assignment
+
+Let $w$ describe a whole attempted assembly. Record the occurrences, their placements, all incidence, any unused exterior positions and the relevant mathematical readings. Include exact provenance where it distinguishes sharing from independent use. A fragment contributes a predicate $H_i(w)$ requiring its share of this *same* assembly. Include the chosen embeddings in $w$ and require their joint consistency. No unaccounted producer, permission, decision or proof may appear at closure.
+
+For an existential observation $b$ the answer can be written
+
+$$
+\exists w.\;
+T_\Gamma(w,E,b)
+\land L_\Gamma(w,b)
+\land \bigwedge_i H_i(w). \tag{6}
+$$
+
+$T_\Gamma$ accounts for the complete domain and correspondence, including the exact exterior $E$. $L_\Gamma$ states the completed law. Other orders of choice or evidence use their prescribed quantifiers. The existential form only describes the possibility question.
+
+Now conjunction is sound. The predicates concern a common completed assignment. The earlier error intersected two predicates on **different remainders**. This explains why ordinary relational factors are adequate even though pointwise intersection of outstanding conditions fails.
+
+Take several parties supplying possible replies. Each contributes a relation of offers with its provenance. For a sealed assembly, form the union of all those offers. Other parties constrain the same reply by conjunction. A coverage question is
+
+$$
+\forall x\in X\;\exists a.\quad
+\left(\bigvee_i \mathrm{Offer}_i(x,a)\right)
+\land\bigwedge_j \mathrm{Law}_j(x,a).
+$$
+
+An open catalogue retains an exterior offer relation in the disjunction. Sealing it to empty is an observation at a declared boundary. A requirement that two requests share a decision adds a common decision coordinate. Neither the order of arrival nor the common spelling of a Lua field can determine these operations.
+
+### A factored account of contribution
+
+Often $w$ need contain only a summary for each part. Suppose part $A$ contributes a relation $F_A(x,a)$ on shared readings $x$ and a contribution $a$. If the summary operation $\diamond$ accounts exactly for joint contributions, form
+
+$$
+F_{A\oplus B}(x,t)
+\iff
+\exists a,b.\;
+F_A(x,a)\land F_B(x,b)\land(t=a\diamond b). \tag{7}
+$$
+
+Then apply the common final law to $t$ and the exterior summary. The operation is associative when $\diamond$ is associative on the admitted bindings, including its definedness, and private choices are fresh apart. Both bracketings expand to the same joint assignment. Retain every correlated choice in $x$ until its last use.
+
+Counts add for distinct active incidences, sets of offers unite, and identities are reconciled by exact correspondence. Use counts saturated at two where the only relevant distinction is zero, one or excess. A complete labelled fragment with explicit bindings always provides the uncompressed description in this model. Any reduction requires a substitution argument. No universal compact summary follows just from (1).
+
+### Finite exclusion and discovery
+
+Let $p$ fix some of the exterior's coordinates. Write $[p]$ for the exteriors agreeing with those readings. One exclusion is the proof
+
+$$
+D_A\cap[p]\cap O_A=\varnothing. \tag{8}
+$$
+
+A failure involving every compatible implementation choice discharges this obligation. One failed implementation generally does not. With finitely many fixed literals and an exact decision procedure, remove a literal while the failure persists. Once its removal admits a witness, that witness survives all subsequent weakening. The result is inclusion-minimal. A signed proof requires negative coverage of the restricted region.
+
+In particular (8) with the empty partial assignment is established impossibility of the whole design space. This is the same calculation used for discovering retained bindings. An optimal completion additionally needs a witness and exclusion of all cheaper completions under the same cost law.
+
+## 6. What a membrane may forget
+
+### The exact criterion
+
+At a common typed interface let $\mathcal T$ contain all future experiments the undertaking permits. Include completion, questions at both signs, observations of dependent results and any later re-entry that the promise allows. Include definedness of the placement if it is observable. Define
+
+$$
+A\equiv B\quad\Longleftrightarrow\quad
+\forall T\in\mathcal T,\quad T[A]=T[B].
+\tag{9}
+$$
+
+For simple exterior tests this is equality of residuals for every promised question. For services a test can include a strategy, a sequence of uses, inspection of a surviving alias or an observable physical effect. Use the same rigid exterior in both trials, allowing renaming only of genuinely private identities.
+
+**Substitution and minimality.** Suppose the tests are closed under prefixing each permitted assembly operation. If $A\equiv B$, then $A\oplus C\equiv B\oplus C$ since each test of the latter is a permitted prefixed test of the former. The same argument applies in any allowed position. Composition on equivalence classes is therefore well-defined. If only some positions are permitted, require this closure precisely there.
+
+Every sufficient deterministic publication assigns different readings to distinguishable subjects. Otherwise an exterior distinguishing them would need two answers from the same reading. Consequently any such publication determines the class (9) on represented values. Publishing the class itself is semantically sufficient because all permitted observations agree there.
+
+This is the least distinction required by the specified tests. It does not yield a computable classification in general, a smallest byte encoding or a minimum-state controller with history. For an interface with a disclosure restriction the full residual might itself reveal too much. Restrict the undertaking, provide an authorised means of acting or decline the cut.
+
+### The one-Strand quotient
+
+In §1 allow all additional non-negative counts, observing only final validity. The four non-empty residuals in the table differ, and every already excessive count has the same empty residual. There are exactly **five** distinguishable classes. Each pair of different sets has a separating exterior. This proves the lower bound and supplies a representation attaining it.
+
+The three presently successful rows alone need three distinct meanings. The two presently unsuccessful rows also differ. No labelling by *valid*, *pending* and *impossible* can support even this very small composition on its own.
+
+### A usable local rule
+
+For a relation $F(x,h)$ and an outside condition $G(x,e)$,
+
+$$
+\exists h.\big(F(x,h)\land G(x,e)\big)
+\iff
+(\exists h.F(x,h))\land G(x,e).
+$$
+
+This justifies local elimination once $h$ is outside every remaining use and the quantifier order permits it. A private contradiction still eliminates the corresponding boundary row. If a later observer can use $h$ through an alias, history, cost, strategy or proof check, it is still a dependency. If both the shape and the value depend on it, project their joint relation.
+
+There is an important consequence for open formation. **Last use cannot be inferred solely from the prefix.** Either a scope has already ruled out future reference, or a sufficient representation has to preserve what that reference could distinguish. An unqualified promise to accept arbitrary later references to old private names prevents general erasure.
+
+## 7. Retained decisions and continuing use
+
+Suppose an exterior $e$ is to be encountered after a decision. At that point the party sees only $q(e)$. Let $A(e,d)$ stand for the completed success relation, including interpretation of exact retained references. The permitted decisions on reading $v$ are
+
+$$
+K(v,d)\iff \forall e\in D,\quad q(e)=v\Longrightarrow A(e,d).
+\tag{10}
+$$
+
+An implementable choice from each required fibre gives a service. Conversely, any deterministic service using those readings must make a choice in that intersection. With distributed decisions, constrain each component to depend only on its own observation and test all components together.
+
+For a caller's bit $t$ and a required lane $d=t$, both complete caller cases are satisfiable. An early single lane is impossible. A retained rule with access to $t$ on invocation works. Thus the same open subject can be universally covered, impossible to serve by an early selection, and implementable by a deferred selection. The promise decides which question to ask.
+
+For a continuing service include a relation between detailed circumstances and retained bindings, along with admissible actions and updates, in the same joint assignment. Require each allowed outcome to preserve that relation. If rounds may contain silent steps, include the relevant progress condition. A finite strictly descending rank on every possible silent step and absence of reachable dead ends suffice for repeated response without fairness in the finite adversarial graph model. A bare cycle is insufficient.
+
+The tests in (9) must then preserve continuing behaviour. A representation using overlapping sets of possible circumstances can exploit history. Distinct deterministic residuals for a state alone do not supply a lower bound for that more permissive representation unless a unique label for each current detailed state is required.
+
+### Recursion and negative dependence
+
+Insertion may occur inside an equation. Keep the recursive parameters open until the declared binder is interpreted. For positive least fixed points one may establish a result by a well-founded derivation. For greatest fixed points exhibit a post-fixed relation with the promised genuine steps. A least self-dependency without a base gives no positive result. A new base can change that result if the rule set remained open.
+
+For the admitted mutual-veto interpretation of Worlds, two negative dependencies without further grounds can remain unresolved. Closing the syntax does not make their signs complete. Residuation applies to each resulting sign. It supplies no rule for changing the recursion discipline.
+
+For replacement within recursive bodies, require equivalence for the relevant valuations of the free recursion variables, with domains and polarity preserved. Pointwise equality of the resulting operators on the same domain gives equality of their fixed points. A match at the final solution of one surrounding equation is weaker.
+
+## 8. Hostile examples
+
+### A. A ring which needs its last piece
+
+Let $n\ge2$. Declare a root Membrane $m$, a fresh Point $p$, a live seed Strand and new Strands $x_1,\ldots,x_n$ with home $m$. The seed carries the root support and does not support $p$. The seed is the only initially live Strand. Each $F_i$ consumes $x_{i-1}$ and produces $x_i$, with $x_0=x_n$. Face $F_1$ also consumes the seed. Faces $F_1,F_2$ each produce a separate private Strand supporting the same $p$. All other relevant scopes are empty. The root is known. No other producers, prior link occupancies or sources of support are allowed.
+
+Any non-empty proper subset of active Faces has an active Face with inactive predecessor. Its incoming link is new and has no joint producer. The encounter fails. With all Faces present, every link has exactly one producer and one consumer. The circuit forms one mutual reaction class. The seed enters from outside it, supplying grounding and root support. The class introduces $p$ once. The completed reaction succeeds and consumes the seed.
+
+For a more demanding variation remove the seed incidence itself, leaving the root known. Scarcity and joint production on the ring still hold. The class now has no entering Strand to supply grounding. The reaction fails. Knownness alone cannot supply this obligation. This is stronger than leaving a mandatory seed input unfilled.
+
+### B. Exactly how much must an open ring remember?
+
+Fix the preceding geometry and live seed. Let each contribution activate a set of *named, already declared* Faces. Activation of the same occurrence is idempotent in this experiment. Assembly is union. Require success **and consumption of the seed**, ruling out an idle empty encounter. For $I=\{1,\ldots,n\}$,
+
+$$
+O_S=\{T\subseteq I\mid S\cup T=I\}.
+$$
+
+There are exactly $2^n$ distinct residuals. Given $i\in S\setminus S'$, choose $T=I\setminus S$. This completes $S$ and leaves $i$ missing from $S'$. Exchange the sets if necessary. An $n$-bit mask attains the information bound for fixed-length binary representations. In particular a count of the missing Faces loses necessary information even though it gives the right answer about closure now.
+
+Adding a set $B$ removes exactly those names from the missing set. Storing a list of all successful exteriors could require exponentially many rows for a single prefix. The mask and the substitution law give the whole behaviour without that list.
+
+This is a precise example of why the number of distinct meanings, the size of one representation and the effort of discovery are different quantities. The lower bound uses arbitrary named future activations. An interface promising only a restricted continuation may admit a smaller representation.
+
+### C. The last piece can repair support without supplying the Point
+
+Consider two arms, each with a separately live feed and an input Strand. Each arm requires the same Point on a new supporting output. The Point is already known. One feed carries its support and the other does not. Neither ordinary input carries it. Both feeds carry the root.
+
+With no return links and live ordinary inputs, the two arm classes are separate. One cannot inherit the required Point and cannot introduce an already known Point. Use two cross returns to connect each arm's output to the other's input, now supplied jointly in place of the live ordinary inputs. Both arms are in one class and the supporting feed enters that class. Both demands are met. No new source of the Point was added.
+
+These are two exteriors with the indicated input conditions. Changing an authenticated live input to a newly produced one by simple addition would violate scarcity. A valid open description keeps the relevant occupancy and routing choices correlated until the exterior is fixed.
+
+An obligation list saying “obtain a second supporting feed” would be too strong. The actual condition permits a change in which demands have to be met together.
+
+### D. Adding one fragment can rule out every further completion
+
+Return to the ring. Add a distinct, unconditionally active Face consuming the same seed as $F_1$, with both consumers fixed. Any extension preserving those incidences has at least two consumers. The empty residual follows from a local inequality, with no inspection of possible future paths.
+
+If a guard can still deactivate one of the consumers, the same inequality excludes only the region in which both guards hold. If the promised question changes to a different possible use, transfer of the earlier impossibility requires a new argument.
+
+### E. Two individually affordable promises may have no joint implementation
+
+Four sites in a path agree on adjacent answers when a private bit is zero and disagree when it is one. Write $d_i$ for whether the answer of site $i$ changes between the two circumstances. Then
+
+$$
+d_A=d_C,\qquad d_B=d_D,\qquad d_A\ne d_D.
+$$
+
+Forgetting at a site forces its $d_i$ to zero. Either endpoint can forget alone. Having both forget is impossible. A direct negative proof needs no enumeration of the remaining choices. With unit costs at the middle and cost four at each end, the cheapest sufficient choices cost five. The two possible orientations attain the bound.
+
+Crucially a remaining contribution can still add a **permitted observation** only if the original vocabulary allowed it. Adding private communication to the game changes the earlier impossibility theorem.
+
+### F. Repeated use after erasure
+
+A factory returns a width and a selected service. With a private finite countdown $k$, immediate service is possible exactly when $k>0$, while indefinite service is impossible for every finite $k$. Induct on $k$ using the mandated decrease after each response. A renewable service has a post-fixed relation supplying another genuine response for every permitted request, under the stated authority assumptions.
+
+If the only remaining question is refusal of indefinite service, all finite countdowns can share the negative answer. If repeated requests are allowed, two different counts are distinguished by one more call than the smaller count. A promise of new refuelling would change the exterior domain. A sibling owner with the same definition is outside the admitted correspondence for the selected capture.
+
+Thus the same construction accounts for the earlier combined criterion. A published proof of impossibility can be much smaller than a usable successor. Neither creates a live right.
+
+## 9. Establishment, revision and the release boundary
+
+An established answer should identify the scoped question, its binding, the admitted exterior family, the quantifiers, the promised conclusion and the premises actually used. These logical requirements can be shared by reference. There is no need to retain the entire original term when a smaller checked remainder suffices.
+
+Three important forms of reuse follow.
+
+1. **A chosen witness** survives where that very witness still satisfies the common law.
+2. **Existence** survives where some witness is available. A new witness may be required.
+3. **Exclusion** survives under (4) with the same interpretation, or under a separate proof covering the revised circumstances. A former optimum additionally requires the cheaper region still to be excluded.
+
+An edit of the actual authority or evidence must be reported even if no surface syntax changes. A successful earlier encounter does not license replay. An inconclusive physical result needs host reconciliation.
+
+### What I would require of the release
+
+- **Formation** accumulates an immutable typed description. Forward references can carry outstanding sort requirements. Invalid arity and malformed syntax are construction errors. A well-formed contradictory branch has a mathematical answer and may be guarded away.
+- **Publication** preserves all the tests promised at its boundary. If the proposed compact form is inadequate, retain sufficient detail where permitted or decline that cut. An internally open description and a separately usable erased publication have different burdens of proof.
+- **Establishment** states how the exterior is closed or quantified. It may use any accepted proof of the residual condition. Existence, coverage, uniform selection and continuing service have different quantifiers.
+- **Continuation** checks the expected bound question and the continued validity of its evidence. Commitment additionally checks current actual authority.
+
+For finite validation, compare all exterior answers on small models, including both signs, all groupings, shared aliases and different placements of cuts. Check the five Strand classes and the named-ring lower bound. Retain the concealed-direction service, distributed obstruction, dense parity, stale proof, silent retry and physical return pressures. Measure the cost of assembling a long open prefix separately from the cost of answering a question. The implementation evidence is recorded separately.
+
+## Conclusion
+
+The new argument needs no fifth carrier, primitive obligation object or special truth value for an unfinished assembly. The indispensable change is to leave the **exterior of a judgement** available for substitution.
+
+- Further composition substitutes part of that exterior.
+- A particular closing supplies the rest.
+- A proof of impossibility excludes every admitted remainder.
+- A sufficient publication preserves the relevant residuals.
+- Economical forgetting identifies exactly the distinctions no permitted future experiment can recover, subject to the promised mode of use.
+
+The generality of the result is semantic. It gives neither a decision procedure for arbitrary contributed mathematics nor a bound on how compactly every residual can be represented. The finite relational implementation can exploit the law wherever it has a justified account of the boundary.

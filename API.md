@@ -1,68 +1,121 @@
 # Worlds 0.7.0 API
 
-A standalone reference implementation of the December 2026 mathematical constitution. Copy the contents of src, keeping `worlds.lua` and the `worlds/` directory together. The library uses standard Lua 5.3 or 5.4. There are no runtime dependencies.
+Use `local W = require 'worlds'`. This document defines the public surface. Only src is installed. The individual modules are implementation details. The example in [README.md](README.md) is executable.
 
-From the unpacked directory run
+Use standard Lua 5.3 or 5.4 with 64-bit integers. Input descriptions are acyclic plain data with scalar keys. Arrays are dense and one-based. Names are strings. Sets map members to true. Treat returned data as immutable. The host, local checker, interpreter and initial authority are trusted. Do not pass untrusted publications directly to low-level operations. No description can install an evaluator callback.
 
-```sh
-LUA_PATH='./src/?.lua;./?.lua;;' lua example.lua
-./run.sh
-```
+## Assemble and ask
 
-Set `LUA=lua5.4` or `LUA=texlua` to select another interpreter for the test script. The script uses a shell and creates a disposable subdirectory. To include the independent historical oracle, supply the path to an extracted membranes-01 library containing `oracle/flow.lua`, `ladder/fixtures.lua` and `solve.py`. Only this optional check needs Python 3 and the Z3 shared library.
-
-```sh
-LUA=lua5.4 ./run.sh /path/to/membranes-01/worlds-library
-```
-
-Read the [release assessment](REVIEW.md) for the verification limits, the [constitution](CONSTITUTION.md) for the mathematics and the [structural API](docs/Structural-API.md) for inherited operations. The native profile can be installed separately using tools/native.sh.
-
-## How to use the library
-
-Start with `local W=require 'worlds'`. The API accepts ordinary acyclic Lua data without metatables and with scalar keys only. Treat constructed relations, plans, syntax and returned states as immutable. Sets map string names to true. Omit nonmembers. Arrays are dense and one-based. Lua code, input validation at the host boundary, memo objects and the authenticated initial state are trusted. The low-level native operations expect established data. The Relay client shows how to check proposals before use.
-
-### Signed judgements
-
-The receiver owns a fixed interpretation, binding and set of premise names. Use the smallest public relation that describes the undertaking. The [example](judgement.lua) and [hostile tests](tests/implementation.lua) show the calls. W denotes the library, R its relation module and Q its equation module.
-
-1. W.receiver(context,initial) returns an opaque receiver and a private writer function. Keep the writer with the trusted recipient. A new receiver always has a fresh scope, including when context data are equal. Changing the interpretation or the actual binding requires a new receiver.
-2. Each named import is an exact relation, or a table with domain and optional evidence. The domain is the complete legal finite relation. Each named evidence entry may contain yes and no subrelations. A missing sign contributes no evidence. Different sources within one import refine the same proposition. Use different imports for independent constraints. A verifier or host must justify every import, including any assertion of completeness. Unknown meanings can use an empty evidence table. Introduce an explicit coordinate for any alternative that is still live.
-3. W.form(receiver,term) snapshots a finite equation. It denotes a conditional subject under the receiver's current premises. A free variable names a premise. A relation literal in the term is a mathematical constant. Only apply a proof to the actual question the recipient meant to ask. The receiver owns the term and any translation. Forming a constant true term can prove only that term.
-4. W.establish(subject) requests an exact relation. With a second argument 'bounds' it asks for the lower and upper relations. With 'include', 'exclude' or 'equal', supply a third argument containing the target relation. These ask respectively whether the target is included in the answer, disjoint from it, or equal to it. Proving inclusion of an empty target says nothing about availability. To ask about existence, project to the empty heading and request inclusion of the singleton empty tuple.
-5. Success returns a private proof token. Otherwise the result is nil with 'refuted' and a counterexample, 'unresolved', or 'conflict' and the affected premise name. Conflict quarantines the whole consulted import. Invalid encodings, undeclared variables and inadmissible recursion raise errors. Bounds are conservative when occurrences share an unknown fact. Recursive domains must be exact. Difference reverses the required sign, including across local definitions.
-6. W.continue(proof,receiver) returns a copy of the promised result and its question kind. For a target question the copy is the target, including for exclusion. Respect the sign. A forged or foreign proof yields nil and 'binding'. A changed dependency yields nil, 'stale' and the name. A token retains no private term, premises or receiver. The recipient must still own the receiver. For independent service, derive a sufficient residual and separately authorise its use.
-7. Call the writer on a batch of replacement imports with unchanged headings. The whole batch validates before publication. Replacing any consulted import invalidates the token even when the new facts would justify an identical answer. Re-establish at the same subject. For finer reuse of exact relational derivations see W.track.
-
-These capabilities protect identity within a trusted Lua process. They do not sandbox Lua, authenticate arbitrary bytes or prove the soundness of a new discipline. The arithmetic and permission checkers in succession/establish and interval checker in tests/window.lua are separate recipient decisions. The shared evaluator takes data throughout.
-
-### Geometry
-
-`W.geometry` provides `M(parent)`, `P(home)`, `S(home,scope)` and `F(home,inputs,outputs)`. Rows are indexed by exact identity. Use M() for a root. A scope entry such as {'s','p'} supports Point p. {'r','p'} is passive. Any row can carry an additional list of passive names in refs. Face lists are bags, so repetition counts.
-
-- `G.interface(rows,names)` closes declarations under references. `G.bind(rows,at,rigid)` renames a complete template using a total map. Explicitly shared names must agree on the entire renamed declaration. To prevent any identification of existing identities, include all of them in rigid. Mark established names rigid. The host supplies fresh names avoiding the exterior.
-- G.identify(rows,equations,rigid) closes an array of two-name equations under ordered incidence and returns the renamed rows and total class map. Different rigid anchors, incompatible declarations and invalid ancestry are rejected. Instantiate private names apart first. Apply the map to the active set and reconcile readings before the reaction. Distinct Faces count separately until explicitly identified.
-- Each demanded root needs inheritance in its own reaction class. A child of an inherited root may be introduced. Merely declaring another root or knowing it elsewhere does not supply that root.
-- G.boundary(rows,after,keep) returns the retained rows, next antecedent and row count. Pass the authenticated reaction and every name which may be used again. The function closes over references and retains prior knownness and occupancy. Discarding an addressable retired name would be unsound. An open encounter with possible feedback requires N.publish.
-- W.describe(g) in the full distribution gives a native world and a local map from exact structural identities to names. Owned Points support, imported Points are passive. The map lasts only for this description. The constructed antecedent is hypothetical. It assumes live ingress. Check real authority separately.
-- `G.react(rows,before,active,declared,options)` checks one encounter. The default declares all rows. The before.old map gives existing Strand occupancies as 0 absent, 1 vacant, 2 live or 3 spent. An omitted Strand is new. before.known contains known support. Supply before.declared for a complete previous extent. When starting from partial readings, old and known identify mandatory declarations.
-- Success returns the next state and path statistics. The next state can be used directly as before. Its old field now contains the successor occupancies. It also carries known, declared, part, introduced and an intrinsic binding snapshot. Keep previous rows when extending the world. Impossibility returns nil and a reason. Invalid presentations raise an error.
-- The old flat option is retired. For tests on fully declared expanded fixtures use the function returned by require("tests.scalar"). Use {reference=true} for literal relational reachability on small inputs. W.form accepts {memo=cache} for exact reuse. Obtain cache and counters with `local cache,stats=W.memo()`. Limit its lifetime at the host.
-
-### Joint formation and publication
-
-`W.relation.new(types,rows)` builds a finite set of assignments. Types are boolean, string and integer. A shared coordinate name is an equality, including false and zero. Supply exact legal tuples for dependent finite domains. `R.cut(plan,names,memo)` joins the list of factors and drops witnesses after last use. `R.publish(plan,names,memo)` returns a list of smaller factors by eliminating private coordinates where used. This retains independence on wide surfaces. `R.install(plan,i,candidate)` checks exact equality of the open heading and rows before returning the updated plan.
-
-`W.form(world,observe,options)` returns an observed relation and intrinsic reference closure. A world has rows and before, and optionally these fields.
+**W.form(parts)** takes an array of contributions. Each may be a subject, a finite relation, an equation term, an established version 4 publication or a table containing the fields below. Raw contributions are snapshotted. Existing subjects are shared. `W.form{}` contributes nothing. Traversal uses an explicit stack. No closed reaction is required at assembly.
 
 | Field | Meaning |
 |---|---|
-| factors | Joint finite constraints, including closed equation terms |
-| guard | Identity to Boolean or Boolean coordinate, default true |
-| active | Face to Boolean or Boolean coordinate, default false |
-| children | Array of {surface=b,guard=v} entries with an optional Boolean or Boolean coordinate guard, default true |
-| read | Coordinate to {field,identity} in the resulting state |
+| rows | Carrier declarations keyed by their relative names |
+| active | Face name to true, false or Boolean coordinate. Omission leaves activity unspecified until closing, when it defaults to false. |
+| guard | Carrier name to declaration condition, true by default |
+| factors | Array of relation literals or equation terms. All must hold on one assignment. |
+| offers | Named alternatives. Terms contributed under a common name are united. Refer to the combined offer by Q.var(name). Offer definitions read receiver premises. |
+| read | Coordinate to a pair of field and carrier name. The fields are old for Strands, known or introduced for Points and Membranes, declared or part for any carrier. An absent old reading is zero. |
+| children | Array of records with surface and optional Boolean guard or driver. Public rows are shared with the assembly. Each use has a fresh interior. |
 
-Allowed read fields are declared, part, old, known and introduced. For an undeclared Strand the occupancy reading is zero. A read coordinate already present in a factor constrains the result. Include every reading needed by later uses before cutting. An unobserved contradiction still removes a witness. Use `R.edges(relation,from,to)` to turn two string coordinates into edges for the recursive calculus. Tests use this to admit only grounded returns.
+Terms are inert mathematical data. A receiver may import the locally checked conclusions of another mathematical discipline. It must account for its interpretation, correspondence, completeness assumptions and actual scope. A receiver cannot obtain authority by claiming a true proposition.
+
+Use a common name for a single shared occurrence or a single choice, with identical declarations on overlaps. Give independent occurrences distinct names. Reusing a named Face is idempotent when its specification agrees. Repetition within a Face input bag counts. Alternative implementations need a guard or an explicit relation. Two different definitions under the same carrier name are an error.
+
+**W.bind(part, map, rigid)** places carrier names by simultaneous substitution, including forward references. Unmentioned names stay fixed. Unknown map keys and capture of a rigid anchor are errors. The rigid set is optional. Use explicit names apart before sharing. Coordinates of mathematical terms are a separate sort. Use Q.rename for them. A version 4 publication can be renamed injectively. Carrier identifications requiring access to its hidden interior must precede publication.
+
+**W.receiver(context, premises)** returns a fresh receiver and a separate private revision function. Supply the actual antecedent in context.before for geometry. Other context fields describe the local interpretation. Distinct receivers always have disjoint scopes. Changing the interpretation or actual antecedent means making a new receiver. Premises default to an empty map.
+
+An import is an exact relation or a record with a complete domain and optional evidence. Evidence maps source names to records containing yes and/or no subrelations of the domain. Missing signs are unknown. For instance, `{domain=slots, evidence={clock={yes=early,no=late}}}` declares two signed parts. Different sources refine one premise. Use different premises for independent laws.
+
+The writer accepts a batch of replacements for existing premise names at unchanged headings. Validation precedes installation. A replaced premise invalidates every proof which read it, even if the answer would be unchanged. An unused premise need not invalidate a proof. This is conservative, and is independent of the exact tracker described below.
+
+**subject:at(receiver, question)** fixes an immutable request. Its opaque `ref` identifies this precise request at this receiver. Keep the reference if the description is to be discarded. Reuse the request when re-establishing after edits. A request with equal contents created independently has a different reference.
+
+| Question field | Meaning |
+|---|---|
+| kind | exact by default, or bounds, include, exclude, equal, exists, impossible |
+| term | Optional additional factor, often an equation over offers or imports |
+| observe | Array of retained coordinates. Omit to preserve the joint heading including declared reads. Use an empty array for a proposition. Existence and impossibility test the empty heading. |
+| target | Required precisely for include, exclude and equal. Must have the observed heading. |
+| exteriors | Optional non-empty map from distinct string names to contributions. Each completes the same subject separately under the same receiver. Omit to close as given. Required for impossible. |
+
+With exteriors, exact answers, bounds and target tests use an extra string column named `exterior`. All observed headings must agree. Use a common explicit observe list when private coordinates differ. The implementation visits each declared exterior. Use ordinary shared factors for a wide symbolic family. A finite list has no force outside that list. The client is responsible for its completeness. An unnamed unbounded future is never inferred from a failed closing.
+
+**W.establish(request)** returns a private proof token on success. Otherwise it returns nil, a reason, and sometimes a name or counterexample. The receiver checks both signs. Repeated use of one unknown may produce conservative bounds. Express correlated alternatives as joint coordinates.
+
+| Kind | Promise on success |
+|---|---|
+| exact | Lower and upper agree. The result may be an empty relation. |
+| bounds | A record containing lower and upper relations. |
+| include | Every target row is established. |
+| exclude | Every target row is excluded, with no overlap even in the upper relation. |
+| equal | Both bounds agree with the target. |
+| exists | At least one witness is established for the stated closing or some listed exterior. |
+| impossible | All listed exteriors exclude every witness. |
+
+**W.continue(ref, proof)** checks the exact scope and the stamps of the premises actually read. It returns a copy of the promised result and the kind. For target questions the result is the target, including for exclusion. For exists and impossible the result is true. A proof and reference need no copy of the original expression, producer or discarded rows. A receiver must still report every relevant change. A proof of possibility reserves no live occurrence.
+
+| Reason | Interpretation |
+|---|---|
+| open | A referenced carrier or premise is missing. A declaration may arrive later. |
+| unresolved | The signs do not settle the requested claim. |
+| conflict | Contradictory evidence in a consulted premise. |
+| refuted | The specified question is false within its scope. |
+| binding or stale | Wrong request or revised premise. |
+
+Malformed data, undeclared drivers, invalid incidence sorts and inadmissible recurrence raise errors. A well-formed encounter which cannot react contributes no answer. Adding a further piece forms a new subject. A proof about the earlier one does not silently transfer.
+
+## Two very different cuts
+
+**W.publish(subject, ports, options)** erases a fixed active geometry while retaining its open obligations. The public interface closes over intrinsic references. It cannot expose Faces. Every consumed private Strand requires an internal producer. Keep every exterior crossing and independently addressable name, including any identity with history. Each subsequent application has a fresh interior. An admissible publication need not admit a reaction on its own.
+
+The plain result is version 4 data. Reuse it inside W.form or bind it first. Its junction facts expose the conditions under which later feedback and inherited support can meet. Establish the full claim locally before accepting it from another party. The optional non-negative integer `limit` bounds the final count of arc, need and offer facts. Exceeding it gives nil and incomplete. This limit does not bound temporary work.
+
+For independent exact finite factors supply `options.observe` explicitly to project them alongside the geometric publication. This returns a reusable subject. Guarded activity, conditional children, reads, named offers and unevaluated terms are outside this erasure fragment. Publication returns nil and unsupported. They can still participate in open formation. A missing declaration gives open. An incompatible fixed incidence may return nil and its reason.
+
+**G.boundary(rows, after, keep)** takes a completed reaction and every name which may re-enter. It returns retained rows, the next antecedent and the number of retained rows. It closes references and preserves occupancy, knownness and intrinsic bindings. Discarding an addressable retired occurrence would permit invalid replay. Use open publication for prospective feedback.
+
+## Geometry
+
+Use `local G=W.geometry`.
+
+- `G.M(parent)`, `G.P(home)`, `G.S(home,scope)` and `G.F(home,inputs,outputs)` describe the four carriers. G.M() is a root. A scope entry {'s',p} supports a Point. {'r',x} is passive. An optional refs array carries further passive references.
+- `G.interface(rows,names)` returns the reference-closed set. `G.identify(rows,equations,rigid)` closes pairs under ordered incidence and returns the renamed rows and class map. Use that map consistently for observations and activity.
+- `G.react(rows,before,active,declared,options)` tests a fixed encounter, returning after and statistics, or nil and a reason. Omit declared for all rows. The antecedent old map uses 0 absent, 1 vacant, 2 live and 3 spent. An omitted Strand is new. Use known for existing support and declared for a complete preceding extent. Pass the whole returned state for a subsequent step, or take a boundary first. A new root cannot be introduced by a reaction.
+- `G.condition` takes the same arguments and produces a closed Boolean equation for the fixed encounter. Rebuild after changing it. Both operations accept bound publications in options.children. The receiving rows must include the complete public declarations. The reference option selects literal relational reachability for comparisons on small cases.
+
+
+## Relations and discovery
+
+Use `local R=W.relation`. A heading maps string coordinate names to 'boolean', 'integer' or 'string'. Use R.new(types,rows) to build an exact finite set of complete rows. Use R.rows(r) to iterate copies, R.empty(r) for emptiness and R.missing(a,b) for a witness in a outside b at the same heading.
+
+R.cut(plan,keep) joins an array of factors and projects the named columns. Shared coordinates agree including false and zero. R.project(plan,keep) returns a factored projection. Both preserve unobserved contradictions. R.subset(a,b) compares factored plans at a common heading. It returns true, false with a failed factor and projected witness, or nil with 'heading'. R.replace(plan,first,last,candidate) rechecks both directions before substituting an inclusive interval. Failure reports loss, gain or a heading mismatch.
+
+### Discovering a binding
+
+`R.extend(plan, partial, options)` takes a finite extension question. Give a dense array of valid, closed relations, a partial row and an optional table. Both trailing arguments default to empty tables. Relations carry scalar readings only. Evaluate any equations first. A missing row is a prohibition, so supply a complete account of the legal choices. Reuse a coordinate wherever decisions have to agree.
+
+~~~lua
+local W=require 'worlds'
+local alternatives=W.relation.new({a='boolean',b='boolean'},{
+  {a=true,b=false},{a=false,b=true},{a=true,b=true}})
+local row,cost,stats=W.relation.extend({alternatives},{},
+  {cost={a={[true]=4},b={[true]=1}}})
+assert(cost==1 and row.b and not row.a)
+local absent,why,details=W.relation.extend({alternatives},{a=false,b=false},{explain=true})
+assert(not absent and why=='excluded' and details.core.b==false)
+~~~
+
+On success the first result is a complete compatible assignment and the second is its minimum cost. A charge `options.cost[name][reading]` is a non-negative Lua integer. Omitted charges are zero. Each coordinate is charged once. Encode a joint charge with an extra coordinate constrained by a factor. Ties give one witness. The particular choice under ties is outside the contract.
+
+| First result | Second result | Meaning |
+|---|---|---|
+| nil | excluded | No extension in this exact plan. With `explain=true`, `stats.core` is one inclusion-minimal failing subassignment. An empty core means the plan itself is impossible. |
+| nil | incomplete | The join work limit interrupted discovery or explanation. No exclusion or partial answer is offered. |
+| nil | overflow | A solution exists but its least cost exceeds the Lua integer range. |
+
+The third result gives `work` in matched row pairs including joins with the unit relation and explanation rechecks, `width` in other coordinates at the widest elimination, and the optional `limit`. A non-negative integer `options.limit` allows that many matches. Validation, planning, indexing, preparation of inputs and memory use have no such bound. Invalid input raises an error. `R.project` and discovery both prefer the private coordinate with fewest remaining neighbours. Names break ties. This heuristic preserves the answer and can still be expensive.
 
 ### Relational equations
 
@@ -80,19 +133,9 @@ Use local names Q for W.equation, G for W.geometry and R for W.relation. All ope
 
 Q.solve(term,inputs) evaluates an expression. Supply a map from names to relations for free inputs. Iteration starts at the empty relation or the supplied domain. A recursion variable must be positive relative to its binder. The right side of difference reverses polarity. A domain cannot depend on an enclosing iteration variable. Normal lexical shadowing applies to equations. A body must stay in its domain at every legal assignment to its enclosing recursive variables. The checker evaluates its maximum using the polarity of each parameter. A dormant domain escape raises an error even when iteration would never visit it.
 
-R.multiplicity(r,key) gives a Lua map of values of one column to counts saturated at two. Missing entries have count zero. R.missing(a,b) returns one row in a outside b or no result, at equal headings. The equation and factor checkers share this test.
-
-The older W.logic syntax has stricter spelling rules and lowers to these equations.
-
-G.condition(rows,before,active,declared,options) produces a closed equation for the existence of this fixed encounter. Use options.children for bound native publications. The default specialises mutual reachability to a sparse class calculation. On small inputs options.reference=true emits the literal least fixed point as part of the term. Rebuild the condition on any change to the encounter. Use G.react to obtain actual successor readings.
-
-Q.establish(context,claim) compares Q.solve(context.term,context.inputs) with the given complete relation in both directions. Success returns a function of the same context. For a missing or spurious row it returns nil, 'loss' or 'gain', and a witness. Include the observation and any further premises needed for reuse in the context. Reconstruct the context from trusted local inputs. A proof over a closed instance has no force at another instance merely because the results happen to agree.
-
-The short program surface.lua is a complete usage example. Tests cover wider mixed judgements, binder scope, changed assumptions and the empty heading in tests/equations.lua.
-
 ### Factored proofs and revision
 
-Use `local C=W.cover`. All constructors below yield ordinary Q terms except `repair`, which solves several terms. Read [revision.lua](revision.lua) for a complete example.
+Use `local C=W.cover`. All constructors below yield ordinary Q terms except `repair`, which solves several terms. See [the retry test](speculations/retry.lua) for revision and [the viability calculation](speculations/viability.lua) for a cover equation.
 
 - `C.gap(need,offer,key)` returns the unmet obligations. The key lists **all** columns of need and is inferred for a concrete relation. The offer has at least these columns. Extra columns identify possible justifications and are projected away.
 - `C.all(scope,need,offer,keep,key)` returns the part of scope with no gap. The list keep gives the full heading of scope and is inferred for a concrete scope. All these columns must be in need. Supply explicit lists for symbolic operands whose headings cannot be inferred, including the empty list at the Boolean heading.
@@ -114,66 +157,14 @@ Premises within a reason are conjunctive. Different reasons are alternatives. A 
 
 - `t.read(name)` returns a copy of the current relation.
 - `t.revise(patch)` replaces the named input relations together, at unchanged headings. It returns `checked` (definitions solved), `links` (outgoing uses inspected) and `changed` (a set of changed inputs and results). An error leaves the previous state intact. Each reached definition is solved in full. Changing headings, constants or the plan requires a new tracker.
-- `local use=t.retain(name,context,claim)` establishes inclusion of the requested rows. Missing rows give `nil,'unproved',row`. Each `use(context)` checks the exact context and inclusion again, returning a copy of the requested relation, the same failure form, or `nil,'context'`. Recovery is possible after further changes. Empty claims are vacuous. Use Q.establish for exact equality against a specified instance.
+- `local use=t.retain(name,context,claim)` establishes inclusion of the requested rows. Missing rows give `nil,'unproved',row`. Each `use(context)` checks the exact context and inclusion again, returning a copy of the requested relation, the same failure form, or `nil,'context'`. Recovery is possible after further changes. Empty claims are vacuous. For exact equality use a scoped request with kind 'equal'.
 
 The host supplies the authoritative context and reports every relevant change before use. A tracker cannot detect an omitted edit or deactivate a different tracker. Use separate inputs for positive and negative evidence when absence is inconclusive. Carry selected identities, shared witnesses and authorised observations at the required headings. No proof here spends or restores a live right.
 
-### Native publication
-
-Use `local N=W.native`. `N.publish(rows,active,expose,children,limit)` takes a complete declaration table, a set of active Faces, an array of retained names, an optional array of already bound children and an optional non-negative integer limit on the total number of published arc, demand and offer facts. All hidden identities must be fresh, all private consumed Strands must have a joint producer and all external use must cross the retained interface. Reference closure is automatic. A Face cannot be exposed in this fragment. Hidden slots cannot carry history across calls.
-
-The result is a data table containing public declarations, Strand ports, contributions and three ordinary typed relations. The default has no fact limit. The limit is checked on the finished representation and does not bound temporary work. Exhaustion returns `nil,'incomplete'` without a partial result. Invalid declarations raise. Incompatible incidence returns nil and a reason. A successful publication can still exclude every final encounter. For a second cut, use `N.publish(parentRows,parentActive,names,{b})` with all of b's public rows in parentRows.
-
-`N.bind(b,at,rigid)` accepts a total injective correspondence over the reference-closed public rows. Mark each fixed identity with true in rigid. Rigid names cannot change. Establish any permissible coalescence on the original rows before publishing. Each application of a publication denotes a fresh interior. To share an occurrence across applications, retain it.
-
-Pass bound publications to `G.react` in `options.children`. Include the exact bound rows in the receiver. The receiver derives the partition. A published child has no inverse expansion. Compare against the original rows in a separate run. In `W.form` put entries in `world.children` so a shared factor can drive declaration, activation and child selection together. Declaration guards must cover the selected child's full interface.
-
-### Finite establishment
-
-`R.subset(a,b,memo)` checks inclusion between two lists of relations with the same joint heading. It returns true, false with the failed factor index and a projected counterexample, or nil with 'heading' for incomparable signatures. `R.replace(plan,first,last,candidate,memo)` compares an inclusive interval with a list of factors in both directions and returns a new parent containing the candidate. Loss and gain return nil, the direction, failed factor and counterexample. Cut private coordinates before comparison. Heading equality includes all open coordinates. Equality on an empty domain grants no positive witness.
-
-### Finite recursive questions
-
-`W.logic` works on complete sets of tagged positions U. The predicate constructors are atom(set), var(name), both(a,b), neg(a), either(a,b), pre(edges,a), mu(name,a) and nu(name,a). A predecessor is existential over the listed target set. An omitted row has no targets. Use complement for a universal condition and add coverage if nonemptiness is required. Nested scopes must have distinct binders. Bound and open recursion variables must be syntactically positive.
-
-- `L.solve(U,term)` solves a closed term. `L.invariant(U,good,edges)` returns the largest subset of good closed under every edge.
-- `L.evidence(U,term,refusalName)` returns established, refuted and unresolved sets. The named parameter supplies negative evidence. `L.exists(q,B,P,N)` transports the signs over a complete codomain.
-- `L.partition(U,observations,operations,param,budget)` computes the least distinguishing partition for the listed unary operations on public predicates. Supply fixed parameter instances as separate operations. Its labels carry no semantic identity.
-- `L.surface(U,q,term,param,promise,budget)` checks either 'selected' or 'possible' over all required subsets. On success it returns a callable public step over the checked snapshot. Failure returns nil and 'distinguished'. A budget such as {left=100} is consumed per checked step. Exhaustion returns nil and 'incomplete'. Ordinary solving of finite closed terms runs to convergence.
-
-### Portable services in the example client
-
-Load `local P=require "clients.process"` separately. `P.receive(text,sort)` admits a finite rule presentation with a shared tuple element sort of 'integer' or 'string'. Its first line declares entry followed by a control name. Each remaining line has five words giving the source control, case, visible label, update and target. Controls start with a letter and continue with letters or digits. Cases are zero, positive and any. Updates are keep and pred. Only the positive case permits pred. Multiple matching alternatives retain their order. A missing branch has no response.
-
-```text
-entry Ready
-Ready positive answer pred Ready
-```
-
-`P.publish(package)` emits normalised rule data. The receiver supplies the agreed element type separately. `P.prove(package,law,memo,hint)` checks 'rank' or 'productive' and returns the invariant, body, signature and entry, or nil and 'unproved'. An optional prior certificate supplies only a proposed invariant. The third return value then reports the repair regions. The current package supplies every obligation. `P.install(original,candidate)` checks a sufficient open equivalence and returns the accepted candidate for subsequent formation. Existing handles keep their original bindings.
-
-`P.session()` makes a sequential host. Its functions use dot notation. `s.form(package,width,rank)` takes a positive Lua integer and a canonical natural decimal string. It returns an opaque handle. A caller uses `s.shape(handle)`, `s.available(handle,question)` and `s.apply(handle,tuple,choice)`. A response has label, tuple and successor. Choice defaults to one. A valid response consumes the old handle. The questions 'immediate' and 'sustained' distinguish current ability from indefinitely many responses. An unavailable proof returns nil and 'unproved'. A consumed handle returns nil and 'spent'. Only an authorised host should use `s.retire(handle)`. The preference policy in tests/release.lua checks refusal first.
-
-See tests/client.lua for the caller, tests/publish.lua for the separate publisher and tests/release.lua for acceptance and revision. The host retains its history to expose the exact development during checking. This implementation favours inspectability over throughput.
-
-## Bound residuals and native version 4
-
-Use local names E for W.residual and N for W.native. This layer is for trusted adapters. Give their callers only the opaque handles and allowed operations.
-
-### Context and evidence
-
-- E.retain(context,conclusion,rights) snapshots an already trusted conclusion, its context and an array of Strand names. The resulting function accepts the context and a current old map. All named Strands must be live. This operation confers no proof of the conclusion.
-- E.establish(context,claim,derive) runs a receiver-owned derivation on a copy of the context. A missing result returns nil and the reason. Failure of exact comparison returns nil and 'evidence'. Success returns a function of the original context that provides a fresh copy of the conclusion. Changing any field returns nil and 'context'. A proved false reading remains distinct from nil.
-- N.compose(plan,expose,limit) takes an array of entries with surface, at and optional rigid. Each surface must be an established premise. It renames, checks shared declarations and publishes the composition.
-- N.establish(context,claim,limit) expects version=4, plan and expose in the receiver's context. It checks the claim against the composition. The plan determines the judgement. Obtain the proved surface with the returned function applied to that same context. A supplied alternative plan cannot establish the desired statement.
-- Version 4 carries nodes and bound, the numbers of local junction and support variables. In the three fact relations a colon prefixes a public carrier, an at sign prefixes a local number and the empty mark denotes grounding. Junctions and marks have separate scopes. Always compose via the native operations so that both sorts are freshened. Regenerate earlier publications from source for structural checks. Earlier native versions are rejected because a hidden root obligation may already have been discarded.
-
-### Selected occurrences
+## Trusted sequential host
 
 - H=W.host() creates a sequential host. H.step(build) calls build(t) with a tentative extent. Return the proposed result and optionally a zero-argument observation function returning true on success or nil and a reason on failure. Return nil and a reason from build to abandon a proposal. A reported failure must imply no relevant effect or that safe retry has been established. An exception, no reply or a reason of 'uncertain' holds the staged commit and blocks selection and further steps. The host alone calls H.reconcile(true) for confirmed completion or H.reconcile(false) for confirmed absence of effect. Committed steps keep live Strands, definition Points and their reference closure. The allocator never recycles a name. Nested steps return nil and 'busy'. External effects are outside this transaction.
 - t.wire(scope) allocates a fresh Strand at the common home. t.face(inputs,outputs) stages an active Face. t.child(bound) adds an established native child. These operations are only valid during build.
 - t.issue(definition,shape,value,roles,inputs) stages a fresh owner, exact token and one right per ordered role. Use 's' for support, 'r' for a passive reference and 'bare' for empty scope. The right at index 1 is the token. The remaining rights are in role order. Omitted inputs request an authorised factory ingress. A successor must supply its actual consuming inputs. Retain the opaque handle by returning it as part of the proposed result.
+- Values and shapes may contain opaque occurrences issued by this host, including earlier issues in the same proposal. Use them as values under scalar keys. Copying ordinary fields preserves those references. Two aliases compare by their target in shapes. A separately issued sibling differs. Foreign and abandoned handles raise an error. Definitions, ordinary relations and portable data cannot convey this authority. Select the captured target itself before use and include its actual rights in the consuming Face. Withdrawing it leaves the wrapper's own rights unchanged.
 - H.forward(k) gives a second handle to precisely the same occurrence. H.shape(k) reports its static shape even after withdrawal. H.select(k,shape,via) checks any supplied complete shape and alias, then the current liveness of every right. The trusted adapter obtains copies of owner, value, shape, roles and rights. H.withdraw(k,i) spends one right. Omit i to spend the whole bundle. A holder must not have unrestricted access to host methods.
-- P.check(package,law,certificate) in clients/process.lua checks an invariant supplied as data. Apply its result to P.context(package,law). The wire never supplies executable code.
-
-See tests/residual.lua for use after failed attempts, stale observations, scoped evidence and the difference between a fresh issue and a forwarded occurrence.

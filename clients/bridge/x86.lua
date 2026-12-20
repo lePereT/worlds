@@ -1,7 +1,7 @@
 -- Closed instruction vocabulary for one SysV AMD64 leaf.
 -- RDI is the supplied Int. RSI points to consecutive signed 64-bit captures.
 local W,D=require 'worlds',require 'worlds.data'
-local L,R=W.logic,W.relation
+local L,R=require 'clients.check',W.relation
 local X={}
 
 -- Generate candidates. The verifier below reads the actual byte string.
@@ -95,7 +95,11 @@ local function columns(source,machine,arity)
     end
   end
   local columns=R.new({src='string',bits='integer',dst='string'},rows)
-  local E=R.edges(columns,'src','dst')
+  local E={}
+  for row in R.rows(columns) do
+    E[row.src]=E[row.src] or {}
+    E[row.src][row.dst]=true
+  end
   local invariant=L.invariant(U,good,E)
   return invariant[initial],#states,#rows
 end

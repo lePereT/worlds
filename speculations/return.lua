@@ -35,10 +35,11 @@ local context,revise=W.receiver('return machine',{admitted=catalogue(0),correct=
 local body=Q.var('admitted')
 local offer=Q.cut({body,Q.var('correct')},{'body','layout','arg'})
 local need=Q.cut({body,cases},{'body','layout','arg'})
-local early=W.form(context,C.all(body,need,offer,{'body'},{'body','layout','arg'}))
-local late=W.form(context,C.all(R.new({},{{}}),cases,offer))
+local fixed=W.form{C.all(body,need,offer,{'body'},{'body','layout','arg'})}
+local early=fixed:at(context)
+local late=W.form{C.all(R.new({},{{}}),cases,offer)}:at(context)
 local function possible(s)
-  return next(W.continue(assert(W.establish(s)),context).rows)~=nil
+  return next(W.continue(s.ref,assert(W.establish(s))).rows)~=nil
 end
 local gap=0
 for mask=0,63 do
@@ -51,8 +52,9 @@ for mask=0,63 do
   if flexible and not fixed then gap=gap+1 end
 end
 assert(gap==8)
-local selected=assert(W.establish(early,'include',catalogue(4)))
+local req=fixed:at(context,{kind='include',target=catalogue(4)})
+local selected=assert(W.establish(req))
 revise{admitted=catalogue(3)}
-local ok,why=W.continue(selected,context)
+local ok,why=W.continue(req.ref,selected)
 assert(not ok and why=='stale' and possible(late) and not possible(early))
 print('Return passed',64,'catalogues',gap,'require deferred selection')

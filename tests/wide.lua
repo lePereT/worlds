@@ -1,7 +1,7 @@
 local scalar=require 'tests.scalar'
 local W,D,T=require 'worlds',require 'worlds.data',require 'tests.check'
-local G,N,R,Q,J=W.geometry,W.native,W.relation,W.equation,require 'worlds.junction'
-local I=require 'worlds.incidence'
+local G,N,R,Q,J=W.geometry,require('worlds.geometry').surface,W.relation,W.equation,require 'worlds.support'
+local I=require('worlds.support').incidence
 local C=require 'clients.relay.canonical'
 local function project(y,rows)
   if not y then return false end
@@ -139,9 +139,9 @@ local function layers(n,dense)
     local part=assert(N.publish(rows,act,expose))
     local at={}
     for name in pairs(part.rows) do at[name]=name end
-    parts[#parts+1]={surface=part,at=at}
+    parts[#parts+1]=W.bind(part,at)
   end
-  local c=assert(N.compose(parts,ports))
+  local c=assert(W.publish(W.form(parts),ports))
   T.eq(c,b)
   for _,v in ipairs{{0,false,false},{n-1,true,false},{n,false,false},{n,true,true}} do
     encounter(r,on,c,n,v[1],v[2],v[3],n<=4)

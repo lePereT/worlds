@@ -1,6 +1,6 @@
 -- Finite predicates over one tagged position space. All syntax is data.
 local D=require 'worlds.data'
-local Q,R=require 'worlds.equation',require 'worlds.relation'
+local Q,R=require('worlds').equation,require 'worlds.relation'
 local L = {}
 local function selectSet(U, test)
   local out = {}

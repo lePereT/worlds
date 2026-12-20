@@ -1,6 +1,6 @@
 -- A region exports only directed port reachability. Class equivalence
 -- flows back down. Vertex names are exact, globally bound occurrences.
-local graph=require 'worlds.graph'
+local graph=require('worlds.support').graph
 local edge,components=graph.edge,graph.components
 local function paths(G,ports)
   local out={}

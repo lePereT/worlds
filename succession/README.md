@@ -2,7 +2,7 @@
 
 20 December 2026
 
-Read [the proposed design](Worlds-design.md) and [the experiment](EXPERIMENT.md). The [earlier mathematical enquiry](Worlds-forgetting.md) gives the original challenge. The earlier write-ups describe the original experiment. This version uses the parent library for establishment and the retained boundary.
+Two independent contributors supply arithmetic and permission evidence. The receiver retains only a small binding after the contributors and joint checker disappear. The full service is compared with a separate detailed model.
 
 ## Run
 
@@ -26,26 +26,26 @@ The benchmark of interest is agreement, erasure and distinguishability. The row 
 - contributors/ holds two isolated investigators. Each receives only its own problem and returns inert proof data.
 - establish/ holds the corresponding local checkers and the joint formation. The checkers are trusted interpretations of the two kinds of evidence.
 - receiver/ holds the continuing service and its restricted native boundary. Neither establishment module is used here.
-- ../src/worlds/ contains the shared library. These are the only library sources needed for the experiment. The harness explicitly selects the modules available to each process.
+- ../src/ contains the shared library. These are the only library sources needed for the experiment. The harness explicitly selects the modules available to each process.
 - tests/lab.py stages and removes the disposable copies, checks module inventories and verifies each runtime import. tests/run.lua supplies the closed Lua environment.
 - tests/detailed.py retains a separate full model. tests/traces.py checks the live service. tests/erase.py tests harmful mergers. tests/history.lua is an independent comparison run of the same encounters retaining every native row.
-- ../results/check53.log and ../results/check54.log contain the transcripts for both receiving runtimes. The historical comparison and Relay build from the earlier RC are outside this experiment.
+- ../results/check53.log and ../results/check54.log contain the transcripts for both receiving runtimes. The historical comparison and Relay build run separately.
 
 ## Try the receiver alone
 
-From a fresh unpacking, copy only the receiver and the seven listed library modules to a new empty directory. The commands below do so without deleting anything in the original.
+From a fresh unpacking, copy only the receiver and the four listed library modules to a new empty directory. The commands below do so without deleting anything in the original.
 
 ~~~sh
 d=$(mktemp -d ./standalone.XXXXXXXX)
 mkdir "$d/worlds"
 cp receiver/*.lua tests/run.lua "$d/"
-for m in data relation equation graph geometry incidence junction; do
+for m in data relation geometry support; do
     cp "../src/worlds/$m.lua" "$d/worlds/"
 done
 (
   cd "$d"
-  texlua run.lua service service extent worlds.data worlds.relation worlds.equation \
-    worlds.graph worlds.geometry worlds.incidence worlds.junction <<'INPUT'
+  texlua run.lua service service extent worlds.data worlds.relation \
+    worlds.geometry worlds.support <<'INPUT'
 NEW L*0 L00
 CALL A A L1 closed
 RET A L1 ok 1

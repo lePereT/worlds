@@ -1,8 +1,8 @@
--- Independent source-side control. Uses the structural interface of this distribution.
+-- Independent source-side control. Uses the external producer’s pinned Worlds.
 local base,path=arg[1],arg[2]
-local v='../src/'
+local v=base..'/vendor/worlds-0.6.6/src/'
 package.path=base..'/?.lua;'..base..'/?/init.lua;'..v..'?.lua;'..v..'?/init.lua;'..package.path
-assert(require("worlds").version=="0.7.0")
+assert(require('worlds').development_builder)
 local P,M,F=require 'relay.package',require 'relay.meaning',require 'relay.form_value'
 local Prelude,I=require 'relay.prelude',require 'relay.domains.integer'
 local function read(name)

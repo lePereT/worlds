@@ -1,7 +1,7 @@
 -- One term includes guarded factors, two independently published wide
 -- reactions, recursive continuation and an exact replacement claim.
 local T,W,D=require 'tests.check',require 'worlds',require 'worlds.data'
-local Q,R,N,G=W.equation,W.relation,W.native,W.geometry
+local Q,R,N,G=W.equation,W.relation,require('worlds.geometry').surface,W.geometry
 local yes,no=R.new({},{{}}),R.new({},{})
 local function guarded(n,ground,reference,spent)
   local input,output={},{}
@@ -52,19 +52,20 @@ local function programme(n,ground,reference,spent)
 end
 for _,n in ipairs{4,64,256} do
   local good=programme(n,true,false,false)
-  local use=assert(Q.establish(good,expected))
+  local use=assert(require("tests.equality")(good,expected))
   T.eq(use(good),expected)
   local altered=D.copy(good); altered.observer='immediate'
   T.ok(not use(altered))
   for _,revision in ipairs{programme(n,false,false,false),programme(n,true,false,true)} do
     T.ok(not use(revision))
     T.eq(Q.solve(revision.term),R.new(sig,{}))
-    local result,why,bad=Q.establish(revision,expected)
+    local result,why,bad=require("tests.equality")(revision,expected)
     T.eq(result,nil); T.eq(why,'gain'); T.ok(bad.mode)
   end
-  local result,why,bad=Q.establish(good,R.new(sig,{}))
+  local result,why,bad=require("tests.equality")(good,R.new(sig,{}))
   T.eq(result,nil); T.eq(why,'loss'); T.ok(bad.mode)
-  T.eq(W.form({rows={},before={},factors={good.term}},{'mode','x'}),expected)
+  local q=W.form{good.term}:at(W.receiver{}, {observe={'mode','x'}})
+  T.eq(W.continue(q.ref,assert(W.establish(q))),expected)
 end
 for _,g in ipairs{true,false} do
   local small=programme(4,g,true,false)

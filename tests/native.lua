@@ -1,6 +1,6 @@
 local scalar=require 'tests.scalar'
 local W,D,T=require 'worlds',require 'worlds.data',require 'tests.check'
-local G,N=W.geometry,W.native
+local G,N=W.geometry,require('worlds.geometry').surface
 local M,P,S,F=G.M,G.P,G.S,G.F
 local function restricted(y,public)
   if not y then return false end
@@ -217,10 +217,10 @@ local world={rows={r=M(),input=S('r'),x=S('r'),y=S('r')},
 local observe={'width','x','y'}
 local expected=R.new({width='integer',x='integer',y='integer'},{
   {width=1,x=2,y=0},{width=2,x=0,y=2}})
-local cache=W.memo()
+local cache=require('worlds.data').memo()
 local function check()
-  local ans=W.form(world,observe,{memo=cache})
-  T.eq(ans,(W.form(world,observe)))
+  local ans=require('worlds.geometry').observe(world,observe,{memo=cache})
+  T.eq(ans,(require('worlds.geometry').observe(world,observe)))
   return ans
 end
 T.eq(check(),expected)
@@ -231,5 +231,5 @@ T.eq(check(),R.new(expected.types,{{width=2,x=0,y=0}}))
 world.children[2].guard='right'; world.guard.y=false
 T.eq(check(),R.new(expected.types,{}))
 world.children[1].guard='other'
-T.rejects(function() W.form(world,observe) end)
+T.rejects(function() require('worlds.geometry').observe(world,observe) end)
 T.group('One shape witness for native choice, declaration and receiver')

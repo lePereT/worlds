@@ -1,6 +1,0 @@
-0.6.6 structural	Lua 5.3	1000	0.162891 s, 30.63 KiB/step without collection, 155.08 KiB retained change
-0.7.0 structural	Lua 5.3	1000	0.174571 s, 30.63 KiB/step without collection, 155.08 KiB retained change
-0.7.0 bound native	Lua 5.3	1000	0.573304 s, 66.76 KiB/step without collection, 64.06 KiB retained change
-0.6.6 structural	Lua 5.4	1000	0.164815 s, 28.70 KiB/step without collection, 119.19 KiB retained change
-0.7.0 structural	Lua 5.4	1000	0.085269 s, 28.70 KiB/step without collection, 116.38 KiB retained change
-0.7.0 bound native	Lua 5.4	1000	0.365050 s, 60.04 KiB/step without collection, 111.88 KiB retained change

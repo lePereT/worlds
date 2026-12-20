@@ -1,8 +1,107 @@
+local function edge(G,u,v)
+  G[u]=G[u] or {}; G[v]=G[v] or {}
+  G[u][v]=true
+end
+
+-- Iterative Kosaraju, so a long chain does not require a long Lua stack.
+local function components(G)
+  local back,order,seen={},{},{}
+  for v in pairs(G) do back[v]={} end
+  for v in pairs(G) do if not seen[v] then
+    local stack={{v}}
+    seen[v]=true
+    while #stack>0 do
+      local top=stack[#stack]
+      local x=top[1]
+      local y=next(G[x],top[2])
+      top[2]=y
+      if y then
+        back[y][x]=true
+        if not seen[y] then seen[y]=true; stack[#stack+1]={y} end
+      else
+        order[#order+1]=x; table.remove(stack)
+      end
+    end
+  end end
+  local ids={}
+  for i=#order,1,-1 do
+    local v=order[i]
+    if not ids[v] then
+      local work,group,id={v},{},v
+      ids[v]=true
+      while #work>0 do
+        local x=table.remove(work)
+        group[#group+1]=x
+        if x<id then id=x end
+        for y in pairs(back[x]) do
+          if not ids[y] then ids[y]=true; work[#work+1]=y end
+        end
+      end
+      for _,x in ipairs(group) do ids[x]=id end
+    end
+  end
+  return ids
+end
+
+local A={edge=edge,components=components}
+
+-- Scalar contributions shared by direct reaction and open publication.
+local D=require 'worlds.data'
+local I={}
+local function add(A,B) for k in pairs(B) do A[k]=true end end
+local function ancestry(rows,x,set)
+  while x and not set[x] do set[x]=true; x=rows[x].home end
+end
+local function once(A,B)
+  for k in pairs(B) do if A[k] then return false end; A[k]=true end
+  return true
+end
+
+function I.plan(rows,active,decl,children)
+  local P={prod={},cons={},part={},support={}}
+  for s in pairs(decl) do
+    local r=rows[s]
+    if r.kind=='S' then
+      local S={}
+      ancestry(rows,r.home,S)
+      for _,p in ipairs(r.scope) do if p[1]=='s' then ancestry(rows,p[2],S) end end
+      P.support[s]=S
+    end
+  end
+  for f in pairs(active) do
+    local r=assert(rows[f])
+    assert(r.kind=='F' and active[f]==true,'invalid active Face')
+    P.part[f]=true; ancestry(rows,r.home,P.part)
+    for _,s in ipairs(r.inputs) do
+      if P.cons[s] then return nil,'double consumption' end
+      P.cons[s]=true
+    end
+    for _,s in ipairs(r.outputs) do
+      if P.prod[s] then return nil,'double production' end
+      P.prod[s]=true
+    end
+  end
+  for _,b in ipairs(D.array(children)) do
+    assert(b.version==4,'native version')
+    for k,r in pairs(b.rows) do
+      assert(rows[k] and D.key(rows[k])==D.key(r),'port mismatch')
+      if not decl[k] then return nil,'missing port' end
+    end
+    if not once(P.prod,b.prod) then return nil,'double production' end
+    if not once(P.cons,b.cons) then return nil,'double consumption' end
+    add(P.part,b.part)
+  end
+  for s,S in pairs(P.support) do
+    if P.prod[s] or P.cons[s] then P.part[s]=true; add(P.part,S) end
+  end
+  return P
+end
+
 -- A presentation consists of three finite relations. Strings prefixed
 -- ':' are free names, '@' denotes a local binder in its own sort.
-local D,R,Q,A=require 'worlds.data',require 'worlds.relation',require 'worlds.equation',require 'worlds.graph'
+local R=require 'worlds.relation'
+local Q=R.equation
 local J={}
-local function add(a,b) for k in pairs(b) do a[k]=true end end
 local function free(x) return x:sub(1,1)==':' end
 local function link(g,u,v,marks)
   g[u]=g[u] or {}
@@ -163,8 +262,8 @@ end
 -- The reference term defines the observation entirely by equations.
 -- The specialised implementation need never form a square relation.
 local function vertices(facts)
-  local graph=R.edges(facts.arc,'u','v')
-  for _,r in pairs(facts.arc.rows) do graph[r.v]=graph[r.v] or {} end
+  local graph={}
+  for _,r in pairs(facts.arc.rows) do A.edge(graph,r.u,r.v) end
   for _,r in pairs(facts.need.rows) do graph[r.v]=graph[r.v] or {} end
   return graph
 end
@@ -270,4 +369,5 @@ function J.close(facts,known,reference)
   for _,r in pairs(intro.rows) do if free(r.m) then new[r.m:sub(2)]=true end end
   return new
 end
+J.graph,J.incidence=A,I
 return J

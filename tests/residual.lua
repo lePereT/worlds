@@ -1,5 +1,5 @@
 local T,W,D=require 'tests.check',require 'worlds',require 'worlds.data'
-local E,N,G=W.residual,W.native,W.geometry
+local E,N,G=require 'clients.check',require('worlds.geometry').surface,W.geometry
 local at={definition='x',observer='result',assumptions={absent=true}}
 local claim={value=1}
 local use=assert(E.establish(at,claim,function() return {value=1} end))
@@ -18,7 +18,7 @@ local missing,reason=E.establish(at,false,function() return nil,'incomplete' end
 T.eq(missing,nil); T.eq(reason,'incomplete')
 T.group('Evidence, mutation, absent assumptions and incomplete derivation')
 
-local H=require('worlds.host')()
+local H=require('worlds').host()
 local function issue(t,inputs)
   return t.issue('body',{width=3},{private=42},{'s','bare'},inputs)
 end
@@ -30,7 +30,7 @@ T.eq(H.select(alias),h)
 T.ok(h.owner~=H.select(sibling).owner)
 T.ok(not H.select(alias,{width=2}))
 T.ok(not H.select(original,nil,sibling))
-T.rejects(function() return require('worlds.host')().select(original) end)
+T.rejects(function() return require('worlds').host().select(original) end)
 h.value.private=9
 T.eq(H.select(original).value.private,42)
 local abandoned,late
@@ -59,14 +59,14 @@ local rows={r=G.M(),x=G.S('r'),y=G.S('r'),f=G.F('r',{'x'},{'y'})}
 local leaf=assert(N.publish(rows,{f=true},{'x','y'}))
 local plan={{surface=leaf,at={r='r',x='x',y='z'}},{surface=leaf,at={r='r',x='z',y='y'}}}
 local context={version=4,plan=plan,expose={'x','y'}}
-local checked=assert(N.establish(context,leaf,6))
+local checked=assert(require('clients.check').surface(context,leaf,6))
 T.eq(checked(context),leaf)
-local _,code=N.establish(context,leaf,1)
+local _,code=require('clients.check').surface(context,leaf,1)
 T.eq(code,'incomplete')
 context.plan[2].at.x='w'
 T.ok(not checked(context))
-T.ok(not N.establish(context,leaf,6))
+T.ok(not require('clients.check').surface(context,leaf,6))
 context.plan[2].at.x='z'; context.expose[3]='z'
 T.ok(not checked(context))
-T.ok(not N.establish(context,leaf,5))
+T.ok(not require('clients.check').surface(context,leaf,5))
 T.group('Open composition, dependencies, observation and budget')

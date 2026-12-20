@@ -9,7 +9,7 @@ from contextlib import contextmanager
 
 ROOT = Path(__file__).resolve().parent.parent
 LUA = os.getenv('LUA', 'texlua')
-GEOMETRY = 'geometry incidence data relation equation graph junction'.split()
+GEOMETRY = 'geometry data relation support'.split()
 
 
 @contextmanager
@@ -40,7 +40,7 @@ def contribute(name, lines):
 
 def isolated(phase, lines):
     if phase == 'establish':
-        app, deps = ['form', 'number', 'permission'], ['data', 'relation', 'equation', 'cover', 'judgement']
+        app, deps = ['form', 'number', 'permission'], ['data','relation']
     else:
         assert phase in ('receiver','history')
         app, deps = ['service' if phase=='receiver' else 'history', 'extent'], GEOMETRY
@@ -53,6 +53,9 @@ def isolated(phase, lines):
         for name in deps:
             shutil.copy(ROOT.parent/'src'/'worlds'/(name+'.lua'), path/'worlds')
         allowed = app + ['worlds.' + x for x in deps]
+        if phase=='establish':
+            shutil.copy(ROOT.parent/'src/worlds.lua',path)
+            allowed.append('worlds')
         files = {x.replace('.', '/')+'.lua' for x in allowed} | {'run.lua'}
         assert {str(x.relative_to(path)) for x in path.rglob('*') if x.is_file()} == files
         values, log = invoke(path, [LUA, 'run.lua', app[0], *allowed], lines)

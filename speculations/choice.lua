@@ -6,8 +6,8 @@ local yes,no=R.new({},{{}}),R.new({},{})
 local right=Q.var('busy')
 local either=Q.union(right,Q.minus(yes,right))
 local context,revise=W.receiver('pending occupancy',{busy={domain=yes}})
-local available=W.form(context,either)
-local proof,reason=W.establish(available,'include',yes)
+local available=W.form{either}:at(context,{kind='include',target=yes})
+local proof,reason=W.establish(available)
 if not proof then
   assert(reason=='unresolved')
   print('BOUND  Opposite signs of one unknown do not establish occupancy coverage')
@@ -27,10 +27,10 @@ local old
 for _,occupancy in ipairs{yes,no} do
   revise{busy=occupancy}
   if old then
-    local valid,why=W.continue(old,context)
+    local valid,why=W.continue(available.ref,old)
     assert(not valid and why=='stale')
   end
-  old=assert(W.establish(available,'include',yes))
-  assert(W.continue(old,context))
+  old=assert(W.establish(available))
+  assert(W.continue(available.ref,old))
 end
 print('Choice passed. Both completions covered, no uniform lane')

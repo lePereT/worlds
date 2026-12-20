@@ -1,9 +1,9 @@
 -- A separate publisher using Relay's native Meaning and FormValue APIs.
 -- It contributes a real authority output paired with a child authority input.
 local base,out=assert(arg[1]),assert(arg[2])
-local v='../src/'
+local v=base..'/vendor/worlds-0.6.6/src/'
 package.path=base..'/?.lua;'..base..'/?/init.lua;'..v..'?.lua;'..v..'?/init.lua;'..package.path
-assert(require("worlds").version=="0.7.0")
+assert(require('worlds').development_builder)
 local W,M,I=require 'worlds',require 'relay.meaning',require 'relay.domains.integer'
 local F,P=require 'relay.form_value',require 'relay.package'
 local a=W.development_builder()

@@ -5,6 +5,8 @@ lua=${LUA:-texlua}
 export LUA_PATH="./src/?.lua;./?.lua;;"
 tmp=$(mktemp -d ./worlds-test.XXXXXXXX)
 trap 'rm -rf "$tmp"' EXIT
+"$lua" tests/open.lua
+"$lua" tests/discovery.lua
 "$lua" tests/implementation.lua
 "$lua" tests/bounds.lua
 "$lua" tests/logic.lua

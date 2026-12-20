@@ -1,7 +1,7 @@
 local scalar=require 'tests.scalar'
 local W,T,D=require 'worlds',require 'tests.check',require 'worlds.data'
-local J,A=require 'worlds.junction',require 'worlds.graph'
-local G,N=W.geometry,W.native
+local J,A=require 'worlds.support',require('worlds.support').graph
+local G,N=W.geometry,require('worlds.geometry').surface
 local function build(n)
   local r,on,ports={r=G.M(),k=G.P('r')},{},{}
   for i=1,n do
@@ -27,7 +27,10 @@ for i=1,4 do
 end
 local labels={}
 local function response(expanded)
-  local graph=expanded and D.copy(g) or W.relation.edges(b.facts.arc,'u','v')
+  local graph=expanded and D.copy(g) or {}
+  if not expanded then
+    for arc in W.relation.rows(b.facts.arc) do A.edge(graph,arc.u,arc.v) end
+  end
   local prefix=expanded and '' or ':'
   for i,x in ipairs(b.ports) do
     local y=b.ports[labels[i]]

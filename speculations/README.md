@@ -1,6 +1,6 @@
 # Worlds 0.7.0 speculations
 
-These are seven small clients of the public native API. Each asks where an apparently reasonable simplification changes an answer, loses an ability or costs too much. Each fits in a single file. The production clients, compatibility layer and release tests remain separate.
+These are twelve small clients of the public native API. Each asks where an apparently reasonable simplification changes an answer, loses an ability or costs too much. The continuing example has a separate small oracle. The production clients, compatibility layer and release tests remain separate.
 
 ## Run from the project root
 
@@ -10,7 +10,7 @@ LUA=lua5.4 ./speculations/run.sh
 ./speculations/run.sh --strict
 ~~~
 
-The runner installs the native library in a temporary directory and starts a fresh Lua process for each case. The ordinary run requires every control to pass. It reports open observations even on success. The strict run additionally demands direct higher-order capture with exact binding. It **currently exits unsuccessfully** in capture.lua. This is deliberate. The candidate's release checks remain unchanged.
+The runner installs the native library in a temporary directory and starts a fresh Lua process for each case. Exact nested capture and substitution checks are mandatory. The runner accepts --strict for an explicit regression run. Both recorded strict runs passed. The BOUND line describes the intentional distinction between an open judgement and a promised total completion.
 
 For an individual case, use for example `LUA_PATH='./src/?.lua' texlua speculations/feedback.lua`. The two recorded runs used texlua and the supplied Lua 5.4 launcher. They produced identical observations.
 
@@ -23,30 +23,19 @@ For an individual case, use for example `LUA_PATH='./src/?.lua' texlua speculati
 | choice.lua | Does a guaranteed future resolution supply an immediate choice? | Both total completions have a free lane. Neither lane works before disclosure. The signed reading of a proposition or its complement remains unresolved. Explicitly representing the alternatives establishes conditional coverage. |
 | retry.lua | Can the environment indefinitely postpone the next response? | Compare nested greatest and least equations, incrementally revised and freshly solved, with a direct search for a dead end or silent cycle. Of 1,536 starting cases, 87 guarantee repeated response. In 948 failures every vertex still has an outgoing edge. |
 | return.lua | Can a closure factory choose a single return implementation before it knows the caller's layout? | A small abstract machine checks captured values, destination, register preservation and completion. Of 64 catalogues, eight cover every call only with deferred selection. Removing the universal implementation makes its earlier proof stale. |
-| elimination.lua | Does the spelling of a private coordinate alter the cost of publication? | Every answer is the singleton out=true. With twelve leaves the largest intermediate relation built has 4,097 rows or three rows, depending on the centre's name. Explicitly staged cuts leave factors of at most 4,097 or two rows. |
-| capture.lua | Can a closure capture another live closure through a copied field? | The copied handle becomes foreign. Comparing shapes also accepts a different opaque handle in the same field. Keeping the exact forwarded handle in the trusted host preserves the selection, rejects substitution and spends only the chosen occurrence. |
+| elimination.lua | Does changing a private name make the star expand? | Peak intermediate size was three rows for both names with 4, 8 and 12 leaves. Forcing the centre first still produces 4,097 rows with 12 leaves. Forcing the leaves first leaves two. |
+| capture.lua | Can a wrapper carry an exact live occurrence? | Direct capture and trusted external correspondence both preserve the alias. A shape rejects its identical sibling. |
+| discovery.lua | Can local requirements force a distant exclusion? | Check every four-site design. The two ends cannot both be omitted. Minimum cost is five. An odd cycle has no solution. Check an edit that invalidates just the intermediate field choice, eight-port parity and two families with exponentially many alternatives. |
+| wrapper.lua | What must survive a call and an optional edit? | Test all eight field sets for each target under each undertaking. Run 80 live calls, checking the lane, both consumed tokens and the surviving sibling. Three distinctions suffice with an ordinary call or toggle. Reset requires five. |
+| progress.lua | Can the cheapest common action postpone the response forever? | Require a decreasing rank on every silent edge. Vary the available actions, testing a fixed witness, a retained field choice and its minimum price separately. |
+| continuing.lua | Does memory have to be a partition of current states? | Compare reachable pairs, forced mergers and a separate greatest fixed point in viability.lua. The observed level examples need two slots. Hiding direction can make every size impossible. The maximal-only example needs three slots where two suffice. |
+| ring.lua | Can the final piece be the first one which permits a reaction? | Check six orders and both groupings at size three. At size 64 compare flat, left, reverse and balanced assembly, missing seed, missing ingress, and erasure to one public Strand. |
 
-The small return machine is an abstract semantic test. The separate physical x86 trial remains the evidence for actual machine execution. The retry graph deliberately assumes no fairness. Calendars are complete in the rendezvous test. Partial information is considered separately in choice.lua.
+The return machine here is abstract. The separate machine trial runs actual x86 code. The retry graph assumes no fairness. Calendars are complete in the rendezvous test. Partial evidence is treated separately in choice.lua.
 
-## How these findings should guide the API
+The elimination measurement counts rows of the largest single relation observed through the memo argument. It does not measure heap or total work. The two forced cuts deliberately keep different coordinates public. The dense control keeps the full parity factor.
 
-### 1. Resolve the meaning of nested identity first
-
-The public host can forward an exact occurrence. Its value and shape paths copy or compare ordinary Lua data. Two distinct handles can both look like empty tables on this path. No sibling right was spent in the experiment. The failed guarantee concerns the ability to carry and recognise the intended binding.
-
-The first design decision is whether ordinary stored values may contain live references. A minimal safe contract could reject opaque handles at that boundary and keep exact bindings in a separately checked correspondence. If the public host is to support higher-order capture directly, it must preserve alias identity, reject a foreign host and observe revocation through every alias. Neither a copied serial number nor the shape of an empty table supplies authority.
-
-Use the strict pressure to assess a direct solution. If explicit rejection is adopted instead, record that decision and make the replacement operation pass the same substitution, alias and single-use checks before changing the strict criterion.
-
-### 2. Make forgetting sensitive to dependencies
-
-The star has a private centre, twelve private leaves and a single public Boolean. Each leaf is enabled and requires the centre. Eliminating the centre first joins every spoke while the leaf choices remain visible. Eliminating the leaves first reduces each spoke to a constraint on the centre. Both derive the same public truth.
-
-The automatic measurement uses the optional memo argument as a transparent observer. It always runs the library's own computation and counts result rows. This measures the largest single intermediate relation, not total work or peak heap. The staged cuts provide an independent way to exhibit the two orders. A small experiment with an elimination order based on remaining neighbours is justified before adding a public planning API. Retain examples with truly dense dependence as controls.
-
-### 3. Keep the two claims about uncertainty distinct
-
-A signed gap need not mean a hidden Boolean with a promised resolution. An additional promise of totality licences the two explicit cases in choice.lua. Even under that promise, coverage after disclosure cannot choose a lane before disclosure. A general rewrite of every unresolved proposition or its complement to true would erase this distinction.
+The viability oracle enumerates all non-empty subsets of a small state space. It supplies independent evidence for the hidden-direction case. The controller in controller.lua only decides a specified finite bound.
 
 ## Admission to the permanent tests
 

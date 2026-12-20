@@ -1,22 +1,35 @@
-local D,G,E=require 'worlds.data',require 'worlds.geometry',require 'worlds.residual'
+local D,G=require 'worlds.data',require 'worlds.geometry'
+local function retain(context,conclusion,rights,anchors)
+  rights=D.copy(D.array(rights))
+  local key,value=D.key(context,anchors),D.copy(conclusion,anchors)
+  return function(at,old)
+    if D.key(at,anchors)~=key then return nil,'context' end
+    for _,s in ipairs(rights) do if old[s]~=2 then return nil,'spent' end end
+    return D.copy(value,anchors)
+  end
+end
+
 -- Sequential interpretation of selected subjects. A definition has one
 -- rigid reference. Each issue has a distinct owner and a tuple of rights.
 return function()
   local H,entries,roots={},setmetatable({},{__mode='k'}),{}
+  local anchors=setmetatable({},{__mode='k'})
+  local tag={__metatable='Worlds occurrence',__newindex=function() error('opaque binding') end}
+  local function handle() return setmetatable({},tag) end
   local rows,state={home=G.M()},{old={},known={home=true}}
   local serial,busy,held=0,false,nil
   local function get(k) return assert(entries[k],'foreign binding') end
-  function H.shape(k) return D.copy(get(k).context.shape) end
+  function H.shape(k) return D.copy(get(k).context.shape,anchors) end
   function H.forward(k)
-    local alias={}
-    entries[alias]=get(k)
+    local alias=handle()
+    entries[alias],anchors[alias]=get(k),anchors[k]
     return alias
   end
   function H.select(k,shape,via)
     if held then return nil,"uncertain" end
     local h=get(k)
     if via~=nil and get(via)~=h then return nil,'binding' end
-    local at=D.copy(h.context)
+    local at=D.copy(h.context,anchors)
     if shape~=nil then at.shape=shape end
     return h.use(at,state.old)
   end
@@ -24,6 +37,9 @@ return function()
   local function propose(build)
     local nextRows,before,nextRoots=D.copy(rows),D.copy(state),D.copy(roots)
     local t,active,children,pending={},{},{},{}
+    -- Earlier issues may be captured in this encounter. Discarded keys
+    -- never enter the host correspondence, even after a failed observation.
+    local scope=setmetatable({},{__mode='k',__index=anchors})
     local building=true
     local function fresh()
       assert(building,"closed encounter")
@@ -59,10 +75,12 @@ return function()
         inputs={ingress}
       end
       t.face(inputs,rights)
-      local key={}
-      local at={definition=D.copy(definition),owner=owner,shape=D.copy(shape),roles=D.copy(roles)}
+      local key=handle()
+      if value~=nil then D.key(value,scope) end
+      local at={definition=D.copy(definition),owner=owner,shape=D.copy(shape,scope),roles=D.copy(roles)}
       local result={value=value,rights=rights,owner=owner,roles=roles,shape=shape}
-      pending[key]={context=at,rights=rights,use=E.retain(at,result,rights)}
+      pending[key]={context=at,rights=rights,use=retain(at,result,rights,scope)}
+      scope[key]=owner
       return key
     end
     local ok,result,observe=pcall(build,t)
@@ -82,7 +100,7 @@ return function()
     local reduced,boundary=G.boundary(nextRows,after,keep)
     local function commit()
       rows,state,roots=reduced,boundary,nextRoots
-      for k,h in pairs(pending) do entries[k]=h end
+      for k,h in pairs(pending) do entries[k],anchors[k]=h,h.context.owner end
       return result
     end
     if observe then

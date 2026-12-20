@@ -33,8 +33,9 @@ local function form(windows,early)
     local f=R.new({tick='integer',[e]='boolean'},offers)
     factors[#factors+1]=early and R.cut({f},{e}) or f
   end
-  return W.form({rows=rows,before=before,active=active,factors=factors},
-    early and {'mask'} or {'mask','tick'})
+  local subject=W.form{{rows=rows,active=active},W.form(factors)}
+  local req=subject:at(W.receiver{before=before},{observe=early and {'mask'} or {'mask','tick'}})
+  return W.continue(req.ref,assert(W.establish(req)))
 end
 
 local unsafe=0
