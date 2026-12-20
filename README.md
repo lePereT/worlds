@@ -147,6 +147,7 @@ make relay-check
 ## Validation
 
 `make full-check` is the release semantic/differential/work gate.
+`make matrix` (or `tools/matrix.sh --full`) runs the suite across all installed Lua flavours (`luajit`, `lua5.1`–`lua5.5`, `texlua`).
 `make speculation-check` runs the historical/general speculation corpus.
 `make relay-check` runs the promoted Relay Theory and computation research.
 `CHECKS.md` records the release verification shape.

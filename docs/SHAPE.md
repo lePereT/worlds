@@ -66,9 +66,10 @@ judgement, while every constructive Question witness is guaranteed join-lawful.
 `src/worlds/construction.lua` and `src/worlds/presentation.lua` sit outside the
 verified centre and outside the replaceable query engine.
 
-`worlds.construction` calls the ordinary public `join` exactly once and retains
-its ordered parts, normalised equations, result and exact image in private
-weak-key state. Borrowed array views are immutable by the trusted-client contract. It owns no quotient or matching algorithm.
+`worlds.construction` calls the verified centre's strict `join` exactly once and retains
+its ordered parts, normalised equations, result, exact image and optional quotient
+correspondence in private weak-key state. Borrowed array views are immutable by the trusted-client
+contract. It owns no quotient or matching algorithm.
 
 `worlds.presentation` stores only an exact ambient Geometry plus borrowed read-only arrays of
 selected open Strand references. Its sole derived operation is residual transport

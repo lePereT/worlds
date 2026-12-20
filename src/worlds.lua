@@ -8,6 +8,7 @@ local Core=Kernel.public
 local Compiled=require('worlds._compiled')(Kernel.private)
 local Boundary=require('worlds._boundary')(Kernel.private)
 local Fast=require('worlds._fast')(Kernel.private)
+local Persistent=require('worlds._persistent')
 local DENSE=require('worlds._array')
 local EMPTY={}
 local W={}
@@ -78,7 +79,8 @@ function W.advance(world,development,equations)
     -- Broad exact actions therefore skip the local probe rather than paying a
     -- second target scan before the generic strict join.  Duplicate equations
     -- may forgo an optimisation, never semantics.
-    if equation_count<=64 and equation_count*4<=#bw:egress() then
+    local egress_count=Persistent.length(Kernel.private.geometry(bw).egress)
+    if equation_count<=64 and equation_count*4<=egress_count then
       local function source_position(from) return Boundary.position(bw,'strand',from) end
       local local_result,local_image=Fast.try_frame_join(bw,development,es,source_position)
       if local_result then return Boundary.after(bw,local_result),local_image end

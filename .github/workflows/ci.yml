@@ -1,0 +1,61 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  lua-matrix:
+    name: ${{ matrix.label }}
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - label: LuaJIT 2.1
+            lua: luajit
+            apt: luajit
+          - label: Lua 5.1
+            lua: lua5.1
+            apt: lua5.1
+          - label: Lua 5.2
+            lua: lua5.2
+            apt: lua5.2
+          - label: Lua 5.3
+            lua: lua5.3
+            apt: lua5.3
+          - label: Lua 5.4
+            lua: lua5.4
+            apt: lua5.4
+          - label: Lua 5.5
+            lua: lua5.5
+            source: lua-5.5.1
+          - label: TeXLua
+            lua: texlua
+            apt: texlive-binaries
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install ${{ matrix.label }} (apt)
+        if: matrix.apt
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq --no-install-recommends ${{ matrix.apt }}
+
+      - name: Build ${{ matrix.label }} (source)
+        if: matrix.source
+        run: |
+          curl -fsSLO "https://www.lua.org/ftp/${{ matrix.source }}.tar.gz"
+          tar -xzf "${{ matrix.source }}.tar.gz"
+          make -C "${{ matrix.source }}" -j"$(nproc)" posix
+          sudo install -m 0755 "${{ matrix.source }}/src/lua" "/usr/local/bin/${{ matrix.lua }}"
+          rm -rf "${{ matrix.source }}" "${{ matrix.source }}.tar.gz"
+
+      - name: Run full-check and relay-check
+        run: |
+          sh tools/matrix.sh --strict --full --lua "${{ matrix.lua }}"

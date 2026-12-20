@@ -204,6 +204,23 @@ do
       to=input}}) end)
   assert(nextw and image[output] and #nextw:egress()==10000)
   le(second,lw*2+1024,'successor boundary lost transferred multi-Face acceleration')
+
+  -- Consecutive multi-Face advances without observing :egress() between steps
+  -- must never materialise the persistent egress rope merely to check its length.
+  local function step2_unobserved(count)
+    local w0,sources=imported_world(count,p)
+    local d1,i1,o1=chain_development(p,4)
+    local w1,img1=W.advance(w0,d1,{{from=sources[math.floor(count/2)],to=i1}})
+    local d2,i2,o2=chain_development(p,4)
+    local q2,w2,img2=instructions(function() return W.advance(w1,d2,{{from=img1[o1],
+        to=i2}}) end)
+    assert(w2 and img2[o2])
+    return q2
+  end
+  local us=step2_unobserved(100)
+  local ul=step2_unobserved(10000)
+  le(ul,us*2+2048,
+      'consecutive unobserved multi-Face advance materialised persistent egress')
 end
 
 print('PASS mechanical work ratchets',n,'assertions')
