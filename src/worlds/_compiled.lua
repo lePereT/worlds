@@ -5,10 +5,13 @@
 -- may be discarded without changing Geometry or matching semantics.
 
 local INSTANCES=setmetatable({}, {__mode='k'})
+local Persistent=require('worlds._persistent')
 
 return function(K)
-local existing=INSTANCES[K]; if existing then return existing end
-assert(type(K)=='table' and type(K.geometry)=='function','compiled Worlds acceleration requires kernel observation capability')
+local existing=INSTANCES[K]
+if existing then return existing end
+assert(type(K)=='table' and type(K.geometry)=='function',
+    'compiled Worlds acceleration requires kernel observation capability')
 local M={}
 local VIEW=setmetatable({}, {__mode='k'})
 -- Key complete outgoing sections by their exact egress array.  boundary()
@@ -18,52 +21,65 @@ local SURFACE=setmetatable({}, {__mode='k'})
 
 local function push(map,key,value)
   local xs=map[key]
-  if not xs then xs={}; map[key]=xs end
+  if not xs then xs={}
+  map[key]=xs end
   xs[#xs+1]=value
 end
 
 local function counted_surface(strands)
   local relations,groups,of={},{},{}
   for _,s in ipairs(strands) do
-    local ps=K.points(s); local ar=#ps; local rel=relations[ar]
+    local ps=K.points(s)
+    local ar=#ps
+    local rel=relations[ar]
     if not rel then
       rel={rows={},by={}}
       for i=2,ar+1 do rel.by[i]={} end
-      relations[ar]=rel; groups[ar]={}
+      relations[ar]=rel
+      groups[ar]={}
     end
     local coords={K.place(s)}
     for i,p in ipairs(ps) do coords[i+1]=p end
     local n=groups[ar]
     for i=1,#coords do
-      local v=coords[i]; local q=n[v]
-      if not q then q={}; n[v]=q end
+      local v=coords[i]
+      local q=n[v]
+      if not q then q={}
+      n[v]=q end
       n=q
     end
     local g=n.group
     if not g then
-      g={coords=coords,occurrences={}}; n.group=g; rel.rows[#rel.rows+1]=g
+      g={coords=coords,occurrences={}}
+      n.group=g
+      rel.rows[#rel.rows+1]=g
       for i=2,#coords do push(rel.by[i],coords[i],g) end
     end
-    g.occurrences[#g.occurrences+1]=s; of[s]=g
+    g.occurrences[#g.occurrences+1]=s
+    of[s]=g
   end
-  return {relations=relations,of=of}
+  return {relations=relations,groups=groups,of=of}
 end
 
 local function positions(xs)
-  local p={}; for i,x in ipairs(xs) do p[x]=i end; return p
+  local p={}
+  for i,x in ipairs(xs) do p[x]=i end
+  return p
 end
 
 -- Read exact kernel state only on demand.  The returned view contains direct
--- references to immutable kernel arrays/maps for speed; it has no authority to
+-- references to immutable kernel arrays/maps for speed, it has no authority to
 -- mutate Geometry and is itself disposable.
 function M.view(g)
-  local v=VIEW[g]; if v then return v end
+  local v=VIEW[g]
+  if v then return v end
   local s=K.geometry(g)
   v={
-    membranes=s.membranes,points=s.points,strands=s.strands,faces=s.faces,
+    membranes=Persistent.array(s.membranes),points=Persistent.array(s.points),
+    strands=Persistent.array(s.strands),faces=Persistent.array(s.faces),
     mset=s.mset,pset=s.pset,sset=s.sset,fset=s.fset,
     producer=s.producer,consumer=s.consumer,
-    ingress=s.ingress,egress=s.egress,
+    ingress=Persistent.array(s.ingress),egress=Persistent.array(s.egress),
     developable=s.developable,
   }
   VIEW[g]=v
@@ -71,9 +87,13 @@ function M.view(g)
 end
 
 function M.surface(g)
-  local v=M.view(g); local key=v.egress
-  local x=SURFACE[key]; if x then return x end
-  x=counted_surface(key); SURFACE[key]=x; return x
+  local v=M.view(g)
+  local key=v.egress
+  local x=SURFACE[key]
+  if x then return x end
+  x=counted_surface(key)
+  SURFACE[key]=x
+  return x
 end
 
 function M.prepare(g)

@@ -1,0 +1,15 @@
+#!/usr/bin/env python3
+import ctypes as ct,sys
+z=ct.CDLL('liblua5.4.so.0',mode=ct.RTLD_GLOBAL)
+p,i,s=ct.c_void_p,ct.c_int,ct.c_char_p
+def f(name,ret,*args):
+ a=getattr(z,'lua'+name);a.restype=ret;a.argtypes=args;return a
+l=f('L_newstate',p)()
+f('L_openlibs',None,p)(l)
+f('_createtable',None,p,i,i)(l,len(sys.argv),0)
+for j,v in enumerate(sys.argv[1:]):
+ f('_pushstring',s,p,s)(l,v.encode()); f('_rawseti',None,p,i,ct.c_longlong)(l,-2,j)
+f('_setglobal',None,p,s)(l,b'arg')
+if f('L_loadfilex',i,p,s,s)(l,sys.argv[1].encode(),None) or f('_pcallk',i,p,i,i,i,p,p)(l,0,-1,0,None,None):
+ print(f('_tolstring',s,p,i,p)(l,-1,None).decode(),file=sys.stderr);sys.exit(1)
+f('_close',None,p)(l)

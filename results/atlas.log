@@ -1,0 +1,70 @@
+x86 atlas lift 1. bare higher Geometry does not determine its graded lift
+x86 atlas lift 2. one-to-many and many-to-one are ordinary exact relations
+x86 atlas lift 3. relation composition uses exact intermediate identity
+x86 atlas lift 4. Construction quotient transports the upper relation
+x86 atlas lift 5. SCC annihilation removes active authority; lift history remains
+x86 atlas lift 6. lift evidence cannot manufacture authority or quotient Geometry
+x86 atlas lift 7. staged transport agrees with composed Construction correspondence
+x86 atlas lift 8. independent upper/lower quotients transport coherently in either order
+PASS x86 atlas exact lift: 64 assertions
+x86 atlas slice 1. exact access facts describe overlapping architectural extents
+x86 atlas slice 2. hostile encoding legality stays structural/epistemic, not causal
+x86 atlas slice 3. formed code is inert while architectural performance is causal
+x86 atlas slice 4. one formed instruction has several exact performance occurrences
+x86 atlas slice 5. whole execution histories can live one incidence rank up
+x86 atlas slice 6. routing is a separate causal interpretation over shared exact identities
+x86 atlas slice 7. architectural sequence and x86-TSO memory order are not the same World
+x86 atlas slice 8. no shadow location map is required to recover physical resource use
+x86 atlas slice 9. selected code bytes remain presentation evidence over exact forms
+PASS x86 interacting-Worlds slice: 53 assertions
+x86 atlas bold 1. rigid exact Points are hinges, not duplicated side-World carriers
+x86 atlas bold 2. branch relaxation is a real physical rewrite, not execution causality
+x86 atlas bold 3. macro-fusion is a lower physical World with genuine many-to-one change
+x86 atlas bold 4. recurrent register assignment may close only after a permutation orbit
+x86 atlas bold 5. alternative branch continuations need not normalise one register map
+PASS x86 atlas bold pressures: 47 assertions
+x86 atlas next 1. all 16 condition classes are positive knowledge over exact flag occurrences
+x86 atlas next 2. preserved flags remain exact while changed flags advance
+x86 atlas next 3. existing flag knowledge can remove a redundant CMP candidate
+x86 atlas next 4. SIB arithmetic is ordinary Integer Theory and selects exact byte extents
+x86 atlas next 5. a store advances only the exact bytes it actually edits
+x86 atlas next 6. ABI preservation participates in register choice before selection
+PASS x86 atlas next pressures: 672 assertions
+x86 atlas vector 1. one Relay Meaning admits scalar/SSE/AVX2/AVX-512 physical families
+x86 atlas vector 2. overlapping XMM/YMM/ZMM state is exact extent Geometry
+x86 atlas vector 3. microarchitecture is another face-free interpretation of exact forms
+x86 atlas vector 4. same candidates choose different code on two physical targets
+x86 atlas vector 5. a surrounding call changes the global optimum without changing Meaning
+x86 atlas vector 6. exact upper-state preservation filters feasibility before cost
+x86 atlas vector 7. cost is factorised policy and Presentation cannot change the optimum
+x86 atlas vector 8. factor incidence is explicit but numerical policy has no machine authority
+PASS x86 atlas vector/cost pressures: 120 assertions
+x86 atlas bridge 1. generated family rows are evidence, not semantic authority
+x86 atlas bridge 2. generated catalogue and Zen4 resource incidence are face-free
+x86 atlas bridge 3. generated scalar forms choose the same compact sum3 shape as GCC
+x86 atlas bridge 4. published Zen4 numbers replace synthetic width policy
+x86 atlas bridge 5. ABI spill traffic can invert the published-data optimum
+x86 atlas bridge 6. Presentation changes search work but not published-data optimum
+PASS x86 generated-catalogue/performance bridge: 47 assertions
+x86 atlas measured 1. an environment calibration may revise policy but not law
+x86 atlas measured 2. a call and hard preservation remain separate pressures
+x86 atlas measured 3. Presentation still cannot change the optimum
+PASS x86 measured-target choice: 16 assertions
+x86 atlas territory 1. seven physical choices form one face-free policy territory
+x86 atlas territory 2. generated scalar forms remain reviewed evidence inside the territory
+x86 atlas territory 3. FLAGS reuse and ABI preservation stay exact law, not cost hints
+x86 atlas territory 4. frozen measured seams choose one global physicalisation exactly
+x86 atlas territory 5. Presentation changes compile work but not the optimum
+x86 atlas territory 6. repeated real motif scales by interaction width, not Cartesian size
+x86 atlas territory 7. the selected width still denotes an exact architectural candidate
+PASS x86 atlas optimisation-territory pressures: 49 assertions
+x86 atlas canonicalisation 1. one semantic recurrence admits exact-distinct physical loop forms
+x86 atlas canonicalisation 2. polyvariant recurrence follows MUL/MULX product locations without reconciliation
+x86 atlas canonicalisation 3. period-one interfaces pay explicit reconciliation exactly where natural result disagrees
+x86 atlas canonicalisation 4. reconciliation is policy/cost, never semantic necessity
+x86 atlas canonicalisation 5. Boolean state may live in control location instead of a GPR
+x86 atlas canonicalisation 6. cost may choose control polyvariance or materialisation by profile
+PASS x86 atlas canonicalisation: 27 assertions
+PASS x86 optimisation corpus: 39 assertions, 52 variants, 38 target facts
+PASS x86 atlas lab: 1134 assertions
+PASS atlas with Worlds 0.7.0

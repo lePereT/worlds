@@ -1,0 +1,4 @@
+fn and_then(form first: Int, form follow: Int) -> Int
+  let result = perform(first)
+  return perform(follow(result))
+end

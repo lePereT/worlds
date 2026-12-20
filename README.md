@@ -1,159 +1,55 @@
-# Worlds 0.6.0 — geometry kernel and finite matching judgements
+# Worlds 0.7.0
 
-Worlds is a small operational geometry in which exact identity, scarce authority,
-causal transformation and locality arise from incidence and open boundary.
+Implementation candidate, 20 December 2026
 
-The release is deliberately split around a small verified centre:
+A World describes occurrences that can participate together. A Membrane situates the mathematics, a Point identifies a position, a Strand carries availability and a Face consumes and produces Strands. To discard a part, specify the remaining use and retain the distinctions that use can still observe.
 
-```text
-verified centre (`worlds._kernel`)
-    exact carriers / Geometry / boundary / join / advance
-             |
-             | read-only observation
-             v
-public edge (`worlds`) + disposable acceleration
-    outgoing structural index / complete solve convenience
-             |
-             v
-finite matching judgement and replaceable query engine
-    Question Q = (A,B,S,T,R,C,E0)
-```
+Read [the release assessment](REVIEW.md), [the implementation contract](docs/Worlds-implementation-contract.md), [the constitution](CONSTITUTION.md) and [the API](API.md). Earlier reviews in docs record the development history. The current implementation and version 4 publication rules take precedence.
 
-Only the verified Geometry centre is operational ontology. The compiled sidecar
-is disposable acceleration derived from already-verified Geometry; a Question
-carries no authority and is not programme state. The centre neither imports nor
-registers acceleration.
+## Speculations
 
-The ordinary convenience surface remains small:
+Seven [small client experiments](speculations/README.md) exercise the native API without migrating a client. Run them separately with `./speculations/run.sh`. The optional strict run currently fails the nested live capture pressure. The release assessment describes the baseline candidate.
 
-```text
-solve(world, development)  -> complete matching question
-join(parts, equations)     -> Geometry
-boundary(Geometry)         -> future-relevant Geometry
-advance(...)               = boundary(join(...))
-```
+## Use
 
-`solve` is definitionally the complete-coverage special case of `worlds.query`.
-It accepts only optional seed equations; specialised finite questions do not add
-flags to the complete matching operation.
+The library requires Lua 5.3 or 5.4 with 64-bit integers. Put the contents of src together on the Lua search path. The full installation includes the 0.6.6 structural operations. To install only the native implementation, run `sh tools/native.sh /path/to/new-directory` and place that directory on the search path instead.
 
-## Geometry kernel
+~~~sh
+export LUA_PATH='./src/?.lua;./?.lua;;'
+texlua judgement.lua
+texlua example.lua
+texlua surface.lua
+texlua revision.lua
+~~~
 
-A Geometry contains exact Membranes, Points, scarce Strand occurrences and causal
-Faces. Ingress and egress are derived from incidence. `boundary(G)` keeps exactly
-the future-relevant open authority and the owned structure required to interpret
-it. Surviving carriers are preserved literally.
+The [judgement example](judgement.lua) shows how a missed rendezvous differs from an unproved one. The [succession experiment](succession/README.md) removes the original mathematics before service begins. The [Relay experiment](clients/README.md) takes a selected occurrence through a physical return.
 
-```text
-boundary(boundary(G)) = boundary(G)
-```
+## Check
 
-`join(parts,equations)` is the sole geometry-changing operation:
+~~~sh
+LUA=texlua ./run.sh
+LUA=texlua ./check.sh
+~~~
 
-```text
-disjoint union
-+ directed open-boundary equations
-+ typed equality closure
-+ causal SCC quotient
-+ locality support
-= Geometry
-```
+The first command runs the library tests. The second includes the isolated services and Linux System V x86-64 machine tests. It needs Python 3.10 or later, a POSIX shell, GCC and a writable extraction. Precompiled Relay packages are included. Set LUA to a command on PATH or an absolute path. On Linux with liblua5.4.so.0, the included launcher can be used with `LUA="$PWD/succession/tests/lua54" ./check.sh`.
 
-The first part is the frame. Unaffected frame carriers survive literally; later
-parts are instantiated fresh where they are not glued. Same-Geometry feedback is
-ordinary boundary equality.
+The optional full comparison needs the historical oracle with its Z3 dependency, and the attached Relay source with LPeg available to the publisher. The publisher defaults to texlua. Supply absolute paths.
 
-## Finite Questions
+~~~sh
+ORACLE=/path/to/worlds-library RELAY=/path/to/relay ./check.sh
+sh tools/integration.sh legacy /path/to/worlds-0.6.6
+sh tools/integration.sh fibers /path/to/fibers
+sh tools/integration.sh relay /path/to/relay
+sh tools/integration.sh atlas /path/to/atlas
+~~~
 
-`worlds.query` asks a finite question about two exact ambient Geometries:
+The external tests run in temporary copies. Use the directory containing each client's source and tests. The most complete external run here uses texlua, including FFI for the Fibers Linux tests. See [the recorded results](results/) for runtime differences.
 
-```text
-Q = (A, B, S, T, R, C, E0)
-```
+## Moving from 0.6.6
 
-where:
+1. Start with the full installation. Check `W.version` and `W.profiles`. Existing builders, constructions, queries, history and advance retain their [structural interface](docs/Structural-API.md). The implementation is loaded on demand. Lua 5.1 and LuaJIT are outside this distribution's runtime profile.
+2. Use `W.describe(g)` on a strict structural result for the first comparison. It supplies a fresh local naming and assumes each ingress is live. Authenticate the actual inputs before use. Keep the returned map for any required correspondence. Independently described templates need fresh names or explicit equations. A source-only structural description needs separate host authority to run.
+3. Move live encounters to `W.geometry.react`. Use `W.geometry.boundary` for a closed temporal step and `W.native.publish` for an open encounter which can receive feedback. Regenerate all earlier native publications. Choose which identities can return before discarding anything.
+4. Give a receiver its local interpretations. Form a subject, establish the specific claim and continue only at its exact binding. A proof never supplies a live Strand. Use the sequential host for commitment where its assumptions apply.
 
-- `A` is the source/world Geometry;
-- `B` is the target/development Geometry;
-- `S` is an exact subset of `egress(A)`;
-- `T` is an exact subset of `ingress(B)`;
-- `R ⊆ T` are targets which must be matched;
-- `C ⊆ S × T` is an optional exact admissibility relation;
-- `E0 ⊆ C` are seeded equations.
-
-A solution is an exact scarce equation set satisfying the Worlds matching
-judgement plus those finite question parameters. The source and target roles are
-kept distinct even when `A == B`.
-
-The complete `W.solve(A,B,seeds)` case is simply:
-
-```text
-S = egress(A)
-T = ingress(B)
-R = T
-C = S × T
-E0 = seeds
-```
-
-Partial application, public views, local execution domains and open internal
-closure therefore become different Questions rather than different kernel
-operations.
-
-See `docs/QUERY.md` for the maintained normal form.
-
-## Matching judgement and engine
-
-Matching is a real judgement and is not reducible to "`join` accepts these
-equations". A target development contributes locality/equality constraints from
-its internal open causal geometry. The query engine implements that judgement by:
-
-1. compiling the source egress into structural rows with exact occurrence fibres;
-2. quotienting target ingress by endpoint-thread locality equalities;
-3. factorising only the irreducible boundary variables;
-4. proving exact scarcity with Hall-style matching; and
-5. enumerating exact Strand allocations only after structural feasibility.
-
-These are algorithms, not semantic carriers. They live outside the verified
-centre in `src/worlds/_kernel.lua` and may be replaced without changing the
-Geometry or Question relations.
-
-The engine retains only the source outgoing section, not closed source history.
-Its ancestry caches, factors, support DAG and Hall structures are disposable.
-
-## `yes`, `no`, `more`, `done`
-
-A retained query distinguishes semantic result from incomplete work:
-
-- `yes` — one constructive exact solution;
-- `no` — the exact finite Question has no solution;
-- `more` — the current work budget has not decided the Question;
-- `done` — at least one solution was emitted and enumeration is exhausted.
-
-`more` is never negative evidence. `no` is always relative to one exact finite
-Question.
-
-## Live computation
-
-Runtime evolution can remain permanently at the boundary fixed point:
-
-```lua
-local q = W.solve(world, development)
-local tag, equations = q:step(1000)
--- when tag == 'yes':
-world, image = W.advance(world, development, equations)
-```
-
-`advance` is definitionally
-`boundary(join({boundary(world), development}, equations))`. Optional
-`worlds.history` may observe transitions but is never consulted by the kernel.
-
-## Checks
-
-`make full-check` runs the Geometry laws, finite-Question tests, optional-History
-checks, adversarial cases, 10,000 ordinary differential cases, 5,000 selected-
-section differential cases, more than 100,000 optional/admissibility assertions,
-3,000 nested cases, 3,000 branching-locality cases, the historical algebra suite
-and an architectural shape guard.
-
-The shape guard explicitly rejects finite-question/search machinery from the
-Geometry kernel.
+The client adapters, proof investigators, sample protocols, machine decoder and comparison oracles are outside the library. This package does not install or replace any external dependency.

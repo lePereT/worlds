@@ -1,0 +1,442 @@
+PASS pure core (90 assertions)
+PASS pure architecture (109 cumulative assertions)
+PASS proof evidence architecture (143 cumulative assertions)
+Running tests/front
+PASS front 01: syntax folds directly to Meaning and Package (6 assertions)
+PASS front 02: let substitution preserves semantics while Package roots retain presentation (7 assertions)
+PASS front 03: contraction makes repeated pure use one public input (4 assertions)
+PASS front 04: dead let is weakening rather than a semantic binding node (2 assertions)
+PASS front 05: lexical shadowing does not leak names into meaning (3 assertions)
+PASS front 06: alpha-renaming preserves Meaning and portable definition root (2 assertions)
+PASS front 07: if is specialise plus choice with no control-flow object (8 assertions)
+PASS front 08: branch alignment supplies contraction weakening and exchange (7 assertions)
+PASS front 09: branch-local shadowing remains lexical under choice (6 assertions)
+PASS front 10: constant condition removes the unreachable alternative semantically (3 assertions)
+PASS front 11: elseif is accumulated positive guards, not ordered CFG edges (9 assertions)
+PASS front 12: Boolean relations compose before branch refinement (9 assertions)
+PASS front 13: finite match is the same Meaning as Boolean if (2 assertions)
+PASS front 14: wildcard is finite residual coverage, not a control-flow default (2 assertions)
+PASS front 15: pattern binder is ordinary value substitution (6 assertions)
+PASS front 16: non-exhaustive match remains honestly partial (1 assertions)
+PASS front 17: unused source parameter is explicit semantic weakening (4 assertions)
+PASS front 18: authority syntax is rejected rather than smuggled into the pure toy (2 assertions)
+PASS Front basic: 18 pressures / 83 assertions
+  syntax -> private Worlds coordinate fold -> Meaning/Knowledge -> Package
+  value context structural rules: contraction + weakening + exchange
+PASS Front rich 01: record is a product of open positions, not a semantic Record
+PASS Front rich 02: enum pattern coverage is finite Knowledge refinement + choice
+PASS Front rich 03: lexical closure beta-folds with capture discovered by open boundary
+PASS Front rich 04: result contract is Meaning and erases from programme denotation
+PASS Front rich 05: incompatible result is rejected by Meaning contract refinement
+PASS Front rich 06: Prelude operator admission uses Meaning contracts
+PASS Front rich 07: closed Package closure checks arguments by Meaning contract
+PASS Front rich pressures: 7 / 15 assertions
+PASS Front frontier 01: exact-name generic is Package exact context, not a type-system object (6 assertions)
+PASS Front frontier 02: generative instantiation shares definition root but not exact identity (6 assertions)
+PASS Front frontier 03: recursive algebraic shape is finite Meaning plus Package topology (6 assertions)
+PASS Front frontier 04: local var/edit/view collapses after governed authority is hidden (6 assertions)
+PASS Front frontier 05: captured mutable closure body needs only exact name + scarce authority (7 assertions)
+PASS Front frontier 06: source-level root generic becomes a Package hole, not a call IR (6 assertions)
+PASS Front frontier 07: recursive Package roots are least positive equations, not recursive IR (2 assertions)
+PASS Front frontier 08: Hadean channel composition survives source-shaped Package topology (4 assertions)
+PASS Front frontier pressures: 8 / 43 assertions
+Running speculation/value_boundary
+PASS carried-boundary / recursive Form laws: 99 assertions
+PASS ordinary source Form values: 56 assertions
+PASS finite existential Form boundaries: 50 assertions
+Running speculation/concurrency
+PASS pure cc 01: each stays open; together rendezvous
+PASS pure cc 02: exact endpoint mismatch refutes
+PASS pure cc 03: payload crosses only as positive Knowledge
+PASS pure cc 04: same rendezvous transfers scarce authority
+PASS pure cc 05: dependent cut is causality after rendezvous
+PASS pure cc 06: choice preserves concurrent uncertainty
+PASS pure cc 07: more exact knowledge removes residual choice
+PASS pure cc 08: preference waits for semantic refutation
+PASS pure cc 09: formed root client code feeds rendezvous with no residue
+PASS pure cc 10: sibling lanes acquire no accidental causal order
+PASS pure cc 11: cooperative discovery history erases
+PASS pure cc 12: known network has no scheduler residue
+PASS pure cc 13: rendezvous facility owns no composition vocabulary
+PASS pure cc 14: open occurrence closure is library-neutral
+PASS pure cc 15: protocol roles are positive fields on open interfaces
+PASS pure cc 16: exact channel knowledge resolves partner choice
+PASS pure cc 17: open boundary positions survive Package transport
+PASS pure cc 18: triple swap is pairwise three-party rendezvous
+PASS pure cc 19: malformed triple participant counts refute
+PASS pure cc 20: triple swap remains ordinary Meaning choice
+PASS pure cc 21: triple preference uses the same refutation law
+PASS pure cc 22: multiway open event survives transport
+PASS pure cc 23: tentative positive result selects a portable RHS root
+PASS pure cc 24: dynamic root selection remains transactional under preference
+PASS pure cc 25: mutable cell is only an ordinary open state protocol
+PASS pure cc 26: cell identity and typestate refute through positive meaning
+PASS pure cc 27: cell exclusivity is exact Strand scarcity
+PASS pure cc 28: stable value knowledge fans out without capturing state authority
+PASS pure cc 29: linear read remains stronger than stable value observation
+PASS pure cc 30: channels and cells share the same generic closure discovery
+PASS pure cc 31: different protocols with one full boundary are ordinary Meaning choice
+PASS pure cc 32: equal-boundary protocols use the same Judge preference law
+PASS pure cc 33: direct cell seams deliberately expose persistent-state self-grounding
+PASS pure cc 34: positive support is not permission to close
+PASS pure cc 35: grounded IVar is one-shot authority plus stable positive observation
+PASS pure cc 36: MVar reuses one grounded Empty/Full protocol
+PASS pure cc 37: one-place buffer is exactly the MVar protocol
+PASS pure cc 38: different equal-boundary operations share ordinary Meaning choice
+PASS pure cc 39: channel identity is fresh rigid imported Point geometry
+PASS pure cc 40: persistent ownership is productive cyclic Package topology
+PASS pure cc 41: portable Point parameter instantiates to rigid exact endpoint identity
+PASS pure cc 42: semaphore capacity is scarce token topology, not a counter
+PASS pure cc 43: CAS is positive equality plus ordinary Judge preference
+PASS pure cc 44: latch completion is positive ownership of all arrival tokens
+PASS pure cc 45: barrier is directed multiway open composition, not rendezvous SCC state
+PASS pure cc 46: actor turn is mailbox + grounded state + dependent ordinary cuts
+PASS pure cc 47: cancellation is exclusive consumption of residual authority
+PASS pure cc 48: external uncertainty residualises as open environment boundary
+PASS pure cc 49: fair turn-taking may be cyclic topology; eventuality remains liveness
+PASS pure cc 50: memory order is explicit causal geometry, not global SC
+PASS pure concurrency arena: 50 pressures, 469 assertions
+Running speculation/supervision
+PASS supervision 01: monitoring observes identity without owning liveness
+PASS supervision 02: restart is fresh exact authority under the same semantic root
+PASS supervision 03: failure is ordinary meaning that consumes liveness
+PASS supervision 04: a leaf failure gives one-for-one without a one-for-one primitive
+PASS supervision 05: dependency closure replaces positional restart strategies
+PASS supervision 06: two instances of one form remain independently supervisable
+PASS supervision 07: supervision topology may be cyclic rather than a tree
+PASS supervision 08: plan source order is not restart order
+PASS supervision 09: no Supervisor semantic noun was introduced
+PASS supervision experiment: 9 pressures, 67 assertions
+PASS supervision-flow 01: and_then is the recovery declaration rather than a second graph
+PASS supervision-flow 02: transitive dependency is retained as positive Knowledge
+PASS supervision-flow 03: each adds coexistence without recovery dependence
+PASS supervision-flow 04: together becomes one strongly connected recovery unit
+PASS supervision-flow 05: mutual establishment and later dependency derive restart stages
+PASS supervision-flow 06: dependency Faces replace custom closure and SCC machinery
+PASS supervision-flow 07: shared dependency restarts only its causal region
+PASS supervision-flow 08: same Package root does not conflate exact live instances
+PASS supervision-flow 09: topology is value-only observation over exact live identities
+PASS supervision-flow 10: hiding a private helper preserves transitive recovery consequence
+PASS supervision-flow 11: restart rebinds dependency Knowledge to fresh exact identities
+PASS supervision-flow 12: composition order does not create positional supervision policy
+PASS supervision-flow 13: the enriched experiment still introduces no Supervisor core noun
+PASS supervision flow experiment: 13 pressures, 229 assertions
+Running speculation/looping
+PASS looping 01: recurrence is ordinary Package topology rather than a Loop noun
+PASS looping 02: finite recurrence closes to the reachable positive fixed point
+PASS looping 03: fixed-point work exhaustion remains Deferred rather than failure
+PASS looping 04: observable exits grow while each projected frontier stays constant
+PASS looping 05: loop-carried authority stabilises without retaining private history
+PASS looping 06: recurrence cannot duplicate one scarce carried authority
+PASS looping 07: independent recurrent computations keep independent causal lanes
+PASS looping 08: ordinary dependent composition orders recurrent computations
+PASS looping 09: while-shaped relational feedback is representable as Package topology
+PASS looping 10: least-positive recurrence agrees with explicit finite operational unrolling
+PASS looping 11: progress and exit evidence can remain ordinary positive Knowledge
+PASS looping 12: continue is recurrence while break and return are routed boundaries
+PASS looping 13: minimal open while relation resolves as ordinary recursive composition
+PASS looping 14: long operational recurrence retains a constant live authority frontier
+PASS looping 15: recurrent rendezvous threads scarce resource and erases private endpoint
+PASS looping 16: cancelling recurrent work is exclusive consumption of its residual authority
+PASS looping 17: supervision treats a recurrent definition as an ordinary service identity
+PASS looping 18: larger open relational recurrence remains an explicit evaluator-work frontier
+PASS looping 19: open service recurrence admits environment participation turn by turn
+PASS looping 20: one recurrent handoff may change scarce exact identity every turn
+PASS looping 21: well-founded progress certificates compose as ordinary Knowledge
+PASS looping 22: nested recurrent scopes route local break while return crosses both
+PASS looping 23: failure and cancellation consume distinct recurrent body authorities lawfully
+PASS looping 24: public recurrent causality exposes maximal independent scheduling lanes
+PASS looping laboratory: 24 pressures, 540 assertions
+Running tests/kernel
+PASS kernel knowledge 01: logical form is one face-free Worlds membrane with atom-only Strands
+PASS kernel knowledge 02: meet glues only public logical Points and retains atom occurrences
+PASS kernel knowledge 03: non-injective reindex is Point aliasing rather than adapter geometry
+PASS kernel knowledge 04: public equality survives later reindex as structural aliasing
+PASS kernel knowledge 05: exists hides coordinates but retains witnesses used by atoms
+PASS kernel knowledge 06: exists immediately discards inert hidden coordinate scaffold
+PASS kernel knowledge 07: large ambient context adds no coordinate Strands
+PASS kernel knowledge 08: sparse chain topology is variables plus atoms, with no coordinate scaffold
+PASS kernel knowledge 09: factor elimination work follows support graph rather than ambient assignments
+PASS kernel knowledge 10: arbitrary-precision Integer Theory uses the same Form
+PASS kernel knowledge 11: integer magnitude never becomes Worlds topology
+PASS kernel knowledge 12: finite and integer predicates coexist without generic product expansion
+PASS kernel knowledge 13: complete finite judgement gives definite entailment and refutation
+PASS kernel knowledge 14: all structural operations preserve the Form invariant
+PASS kernel knowledge 15: Theory family registry is the single authority for codecs and completeness
+PASS kernel knowledge 16: a fourth Theory family is self-contained and inherits Form transport
+PASS kernel knowledge 17: heterogeneous consistency and unknown families stay explicitly Unknown
+PASS kernel knowledge 18: portable presentation identity stays separate from extensional equality
+PASS kernel knowledge 19: meet is extensionally commutative while Form occurrence order stays intensional
+PASS kernel knowledge 20: reindex composition agrees with composed substitution
+PASS kernel knowledge 21: existential projection composes by selecting the surviving public coordinates
+PASS kernel knowledge 22: reindex distributes over meet extensionally
+PASS kernel knowledge 23: opaque Relay coordinates stay outside the logical Worlds geometry
+PASS kernel knowledge 24: Knowledge facade reindex exists and equality are Form operations
+PASS kernel knowledge 25: Knowledge product glues shared opaque coordinates without ambient cartesian expansion
+PASS kernel knowledge 26: batch Form construction is linear incidence without immutable rebuilds
+PASS kernel knowledge 27: field equality uses hidden witnesses without public scaffold
+PASS kernel knowledge 28: Knowledge equality observes public field consequences not witness shape
+PASS kernel knowledge 29: Theory contract derives only from authoritative family specifications
+PASS kernel knowledge 30: unsupported cross-Theory entailment remains Unknown rather than authority
+PASS kernel knowledge 31: Form algebra is executable as extensional laws
+PASS kernel knowledge 32: portable Form transport commutes with finite reindex and hiding
+PASS kernel knowledge 33: portable Form transport preserves Integer and field public consequences
+PASS kernel knowledge 34: Form incidence has a deterministic linear work shape
+PASS kernel Knowledge: 34 pressures, 159 assertions
+PASS kernel Float 01: exact data preserve signed zero infinities and distinct NaN encodings
+PASS kernel Float 02: binary32 and binary64 grounded arithmetic is exact and portable
+PASS kernel Float 03: rounding direction is explicit rather than ambient machine state
+PASS kernel Float 04: FMA is one rounding and is not reconstructed as multiply then add
+PASS kernel Float 05: grounded Float Theory derives exact results and rejects contradictions
+PASS kernel Float 06: symbolic Float arithmetic stays Unknown rather than becoming false
+PASS kernel Float 07: NaN comparison and invalid arithmetic preserve class without fake payload
+PASS kernel Float 08: existential hiding retains Float intermediate witnesses and relations
+PASS kernel Float 09: Float extensional equality sees consequences not redundant presentation
+PASS kernel Float 10: registered Float codec makes Package transport automatic
+PASS kernel Float 11: Float participates in recursive semi-naive Judge without special support
+PASS kernel Float: 11 pressures, 59 assertions
+PASS kernel integration 01: native finite Package freeze decode and thaw never crosses legacy Knowledge
+PASS kernel integration 02: native Integer Package roundtrip preserves arbitrary precision predicates
+PASS kernel integration 03: native field Package roundtrip preserves facts on scarce Strands
+PASS kernel integration 04: registered fourth family roundtrips and participates in recursive Judge
+PASS kernel integration 05: native mutual recursion survives Package bytes and semi-naive resolution
+PASS kernel integration 06: native multi-hole Package evaluates each decoded child combination once
+PASS kernel integration 07: native Package exact names mint fresh bindings without changing root
+PASS kernel integration 08: native separately compiled Package roots link through semantic identity
+PASS kernel integration 09: coverage-aware Meaning equality accepts one broad clause versus a split cover
+PASS kernel integration 10: heterogeneous extensional Meaning comparison preserves Unknown
+PASS kernel integration: 10 pressures, 67 assertions
+Running speculation/packages
+PASS package 01: contract input assumptions are contravariant
+PASS package 02: stronger implementation precondition is rejected
+PASS package 03: output guarantees are covariant
+PASS package 04: coverage-equivalent contracts are the same interface
+PASS package 05: wrong exact sharing is an interface mismatch
+PASS package 06: wrong public causality is an interface mismatch
+PASS package 07: wrong scarce topology is an interface mismatch
+PASS package 08: state-dependent geometry is one covered contract
+PASS package 09: no Interface semantic object returned
+PASS package 10: CubeHash16/32-512 matches independent vectors
+PASS package 11: finite Meaning is the zero-hole Package equation
+PASS package 12: presentation roots are CubeHash512 identities
+PASS package 13: source root naming is erased from Package meaning
+PASS package 14: adding an unrelated definition does not rename an existing root
+PASS package 15: Package.link is root union without semantic renaming
+PASS package 16: recursive SCC identity is alpha-invariant
+PASS package 17: recursive source order is nonsemantic
+PASS package 18: SCC canonicalisation retains an honest work bound
+PASS package 19: decode rederives presentation roots rather than trusting bytes
+PASS package 20: root parameters are not recurrence dependencies before binding
+PASS package 21: missing root knowledge is Deferred, not impossibility
+PASS package 22: a satisfying root binds through Meaning refinement
+PASS package 23: a root that violates its contract is rejected
+PASS package 24: consumer Package bytes do not depend on provider implementation
+PASS package 25: root parameter source spelling is nonsemantic
+PASS package 26: late binding and jointly known dependency resolve to the same Meaning
+PASS package 27: two separately compiled clients may bind one provider independently
+PASS package 28: binding a root parameter adds epistemic dependency without changing its root
+PASS package 29: bundle grouping is nonsemantic while bundle digest is mechanical
+PASS package 30: decoded Packages retain presentation roots but not source aliases
+PASS package 31: contract refinement preserves ambient exact-name identity
+PASS package 32: a different ambient exact name cannot satisfy the same contract
+PASS package 33: finite and recursive roots use the same Package codec and decoder
+PASS package 34: result roots publish output shape without claiming a Meaning signature
+PASS package 35: result-root thaw defers instead of erasing heterogeneous support
+PASS package 36: result-root thaw collapses when instantiated alternatives are homogeneous
+PASS package 37: Package roots cannot claim both finished signature and unresolved result
+PASS package 38: result-root identity is invariant to alternative order and source name
+PASS package 39: separately compiled templates reconstruct the same result root
+PASS package 40: result-root preference survives canonical alternative sorting
+PASS package 41: result roots retain branch-local value dependencies
+PASS package 42: result roots abstract fresh exact identity and rebind it on instantiation
+PASS package 43: compose before and after result-root roundtrip agrees after support closes
+PASS package 44: and_then composition commutes with result-root separate compilation
+PASS package 45: result roots and formed parameters carry published semantic contracts
+PASS package 46: result-parameter forwarding is checked without homogenising support
+PASS package 47: published result contracts are derived rather than trusted
+PASS package 48: direct result-root arguments are checked against formed parameters
+PASS package 49: finished signature roots derive valid formed-result contracts
+PASS package 50: published result proof follows performed child values into continuations
+PASS package 51: published result proof admits value capture into a formed child
+PASS package 52: affine Package handoff replays exact native causal composition
+PASS package 53: Package cut never fabricates a value input or scarce occurrence
+PASS package 54: one scarce output cannot feed two Package child authority inputs
+PASS package 55: Package v8 is a deliberate transport-format boundary
+PASS Hadean Package experiment: 55 pressures, 153 assertions
+Running speculation/abstraction
+PASS abstraction 01: closed function annotation is checked then erased
+PASS abstraction 02: function contract is Meaning; no Type semantic object exists
+PASS abstraction 03: function input assumptions remain contravariant
+PASS abstraction 04: function output guarantees remain covariant
+PASS abstraction 05: function contract retains public causality
+PASS abstraction 06: function contract retains exact boundary topology
+PASS abstraction 07: callable root parameter invokes through an ordinary Package hole
+PASS abstraction 08: two callable parameters compose with ordinary cuts
+PASS abstraction 09: one semantic root may be invoked twice with fresh owned occurrence
+PASS abstraction 10: duplicating a root reference does not duplicate linear authority
+PASS abstraction 11: one scarce output cannot feed two callable occurrences in parallel
+PASS abstraction 12: covered callable contracts use the same Meaning equality
+PASS abstraction 13: module signature is a collection of Meaning contracts
+PASS abstraction 14: module export source names are manifest data, not Package identity
+PASS abstraction 15: private helper roots do not alter an unrelated export root
+PASS abstraction 16: module signature ignores unmentioned private exports
+PASS abstraction 17: missing module export is a tooling failure, not a new denotation
+PASS abstraction 18: module export contract violation is ordinary refinement failure
+PASS abstraction 19: two module imports may share one abstract exact-name index
+PASS abstraction 20: module imports cannot fake a shared abstract name with two live names
+PASS abstraction 21: one generic root can instantiate twice at distinct exact names
+PASS abstraction 22: non-injective exact-name substitution intentionally preserves aliasing
+PASS abstraction 23: generative instances are live-distinct but package-alpha-equivalent
+PASS abstraction 24: generative exact identity remains imported rather than owned
+PASS abstraction 25: module Package grouping and link order remain nonsemantic
+PASS abstraction 26: module recursion is ordinary Package SCC topology
+PASS abstraction 27: root parameter names remain alpha-irrelevant under forwarding
+PASS abstraction 28: exported root forwards one import through a private helper
+PASS abstraction 29: private helper does not require a second linker binding
+PASS abstraction 30: missing forwarded root remains Deferred
+PASS abstraction 31: forwarding contracts are checked before any provider exists
+PASS abstraction 32: insufficient forwarding contract is rejected before linking a provider
+PASS abstraction 33: forwarded implementation still satisfies every downstream contract
+PASS abstraction 34: root substitution is non-injective and freely copyable
+PASS abstraction 35: root substitution does not become recursion before binding
+PASS abstraction 36: forwarding and direct higher-order linking have the same Meaning
+PASS abstraction 37: higher-order link order is nonsemantic
+PASS abstraction 38: static forwarding validation follows exact-name substitution
+PASS abstraction 39: exact-name and root substitutions commute through a private helper
+PASS abstraction 40: forwarded root cannot smuggle a different ambient exact name
+PASS abstraction 41: same generic root can be used twice in one resolved graph
+PASS abstraction 42: recursive SCCs reuse root-parameter substitution unchanged
+PASS abstraction 43: an unbound root parameter stays Deferred through recursive forwarding
+PASS abstraction 44: callable contracts and module import contracts use one Package encoding
+PASS abstraction 45: no FunctionType Module or Interface semantic files were introduced
+PASS abstraction 46: public Relay semantic surface reduces to Meaning and Package
+PASS Hadean abstraction experiment: 46 pressures, 97 assertions
+Running speculation/constitution_front
+PASS constitution 01: private causal depth is erased immediately (1 assertions)
+PASS constitution 02: private split and merge history is erased (1 assertions)
+PASS constitution 03: unrelated private locality is erased (1 assertions)
+PASS constitution 04: compose then project equals project then cut (1 assertions)
+PASS constitution 05: quotient replacement remains equal in a future context (1 assertions)
+PASS constitution 06: nested cuts preserve the same boundary quotient (3 assertions)
+PASS constitution 07: covered private implementations remain equal after composition (1 assertions)
+PASS constitution 08: recursive packages forget private causal implementation depth (1 assertions)
+PASS constitution 09: an inert stable read has no hidden participation bit (2 assertions)
+PASS constitution 10: an MMIO-style acknowledged read must expose public advance (2 assertions)
+PASS constitution 11: coverage-equal Meanings may retain distinct definition roots (2 assertions)
+PASS constitution 12: definition-root identity is not exposed as Judge equality (2 assertions)
+PASS constitution 13: unresolved preferred choice survives packaging as Deferred (2 assertions)
+PASS constitution 14: late provider knowledge chooses the preferred branch (2 assertions)
+PASS constitution 15: semantic refutation chooses the portable fallback branch (2 assertions)
+PASS constitution 16: preferred choice survives Package encode and decode (1 assertions)
+PASS constitution 17: explicit preference is invariant under alternative enumeration (1 assertions)
+PASS constitution 18: late preferred linking equals jointly known preferred linking (4 assertions)
+PASS constitution 19: stable preference may be stratified over recursive fallback (2 assertions)
+PASS constitution 20: preference inside a recursive SCC remains explicitly Deferred (2 assertions)
+PASS constitution 21: integer literals are arbitrary-precision positive Knowledge (1 assertions)
+PASS constitution 22: integer addition is derived inside the Integer domain (2 assertions)
+PASS constitution 23: integer contradiction is semantic Retry (2 assertions)
+PASS constitution 24: existential hiding retains integer consequences of hidden coordinates (2 assertions)
+PASS constitution 25: integer Knowledge survives Package roundtrip (2 assertions)
+PASS constitution 26: independent value domains product without cross-domain Deferred (2 assertions)
+PASS constitution 27: missing cross-domain reduction remains Unknown rather than invented (1 assertions)
+PASS constitution 28: Boolean pattern cover is ordinary Meaning descent (1 assertions)
+PASS constitution 29: three-way enum patterns use the same finite coverage machinery (1 assertions)
+PASS constitution 30: product values are boundary grouping rather than a Product object (3 assertions)
+PASS constitution 31: source field names do not enter product Package identity (1 assertions)
+PASS constitution 32: a type-like annotation is a Meaning contract and erases (3 assertions)
+PASS constitution 33: pure value output may feed two consumers without authority duplication (1 assertions)
+PASS constitution 34: scarce authority still cannot be copied by a grade or type claim (1 assertions)
+PASS constitution 35: heterogeneous values may share one result boundary without a sum type (2 assertions)
+PASS constitution 36: pattern specialisation preserves heterogeneous branch correlation (3 assertions)
+PASS constitution 37: Option-like data is local Knowledge on one result coordinate (3 assertions)
+PASS constitution 38: let is lexical naming and introduces no semantic node (2 assertions)
+PASS constitution 39: if is positive local selection and introduces no control node (3 assertions)
+PASS constitution 40: whole-program entry is just a Package root resolved to Meaning (2 assertions)
+PASS constitution 41: live preparation commits one exact authority transition (2 assertions)
+PASS constitution 42: two preparations from one authority make the second stale after commit (3 assertions)
+PASS constitution 43: independent prepared authority may replay against the new frame (3 assertions)
+PASS constitution 44: prepared evidence cannot be committed by another live evaluator (1 assertions)
+PASS constitution 45: live evaluation does not mutate portable programme identity (2 assertions)
+PASS constitution 46: imported exact identity survives live authority advance (2 assertions)
+PASS constitution 47: stale exact evidence is Retry, not semantic Unknown or Deferred (2 assertions)
+PASS constitution 48: Live remains evaluator support rather than a fifth public semantic noun (3 assertions)
+PASS constitution 49: realisation roundtrips one-to-many public causality (2 assertions)
+PASS constitution 50: realisation roundtrips many-to-one public causality (2 assertions)
+PASS constitution 51: realisation preserves sparse independent causal lanes (2 assertions)
+PASS constitution 52: realisation preserves exact public Point incidence (3 assertions)
+PASS constitution 53: integer negative arithmetic remains exact decimal-byte meaning (1 assertions)
+PASS constitution 54: integer reindexing detects contradictory aliasing (1 assertions)
+PASS constitution 55: integer existential projection commutes with positive strengthening (1 assertions)
+PASS constitution 56: preferred package linking is independent of bundle order (3 assertions)
+PASS constitution 57: derived value substitution quotients Point and support locality (2 assertions)
+PASS constitution 58: derived value substitution preserves unmatched nested locality (4 assertions)
+PASS constitution 59: derived value substitution supports non-injective Point fanout (4 assertions)
+PASS constitution 60: derived value substitution rejects incompatible target locality (2 assertions)
+PASS constitution 61: substitution collar projects away but its quotient survives Meaning (5 assertions)
+PASS constitution 62: Meaning value cut is geometric substitution, not Theory equality (3 assertions)
+PASS constitution 63: Meaning value cut rejects unsatisfied dependent locality (2 assertions)
+PASS constitution 64: Front sealing reaches the natural operation locality independently (4 assertions)
+PASS constitution 65: authority-supported value identity stays extensional rather than geometric (3 assertions)
+PASS constitution 66: unrelated authority does not block local geometric value substitution (4 assertions)
+PASS constitution 67: authority-visible support keeps colocated value flow extensional (2 assertions)
+PASS Constitution + Whole-Front arena: 67 pressures, 140 assertions
+Running speculation/types
+PASS types 01: Type is not a fifth public semantic noun (5 assertions)
+PASS types 02: a leaf type is a Meaning contract over domain-owned Knowledge (2 assertions)
+PASS types 03: an accepted type annotation erases from programme Meaning (3 assertions)
+PASS types 04: aliases are source names for the same Knowledge convention (2 assertions)
+PASS types 05: Float32 is a format fact rather than a core Type object (3 assertions)
+PASS types 06: records are boundary grouping and field names do not survive (3 assertions)
+PASS types 07: an enum is a reusable Finite domain, not an Enum semantic object (3 assertions)
+PASS types 08: a refinement may retain a hidden logical witness (3 assertions)
+PASS types 09: unestablished family membership and stronger refinements are Unknown (4 assertions)
+PASS types 10: generic substitution leaves no Type parameter in Meaning (4 assertions)
+PASS types 11: source type vocabulary does not survive the semantic waist (3 assertions)
+PASS types 12: copyability is a value property, not a type constructor (1 assertions)
+PASS types 13: linear is orthogonal authority and cannot be faked by a type claim (1 assertions)
+PASS types 14: type contracts remain ordinary portable Meanings (2 assertions)
+types lab: 14 pressures / 39 assertions
+Running tests/proof
+PASS proofs 01: proof evidence uses derivation Faces outside programme causality (5 assertions)
+PASS proofs 02: stronger proof search establishes a currently Unknown consequence (5 assertions)
+PASS proofs 03: hidden existential bound witnesses remain available to a certified proof (4 assertions)
+PASS proofs 04: the tiny checker rejects a mathematically false bound (2 assertions)
+PASS proofs 05: exact premise identity prevents a proposition-shaped fake leaf (3 assertions)
+PASS proofs 06: proof derivation order is native Face causality rather than Presentation (7 assertions)
+PASS proofs 07: derived lemmas may be shared by exact proof Point identity without copying (3 assertions)
+PASS proofs 08: proof reuse after reindex requires correspondence (3 assertions)
+PASS proofs 09: negative entailment can carry a checked positive not-value certificate (1 assertions)
+PASS proofs 10: explicit exact correspondence transports a proof through reindexing (3 assertions)
+PASS proofs 11: existential hiding transports proofs while hidden witnesses remain exact (3 assertions)
+PASS proofs 12: Form correspondences compose and proof transport is path-independent (3 assertions)
+PASS proofs 13: many-to-one dedupe correspondence preserves exact proof leaves (4 assertions)
+PASS proofs 14: semantic normalisation may delete a premise and needs family proof adaptation (4 assertions)
+PASS proofs 15: Retry can carry a checked contradiction certificate (3 assertions)
+PASS proofs 16: proofs are deliberately noncanonical while conclusions remain exact (4 assertions)
+PASS proofs 17: Integer ge closure is one derived causal-order proof step (4 assertions)
+PASS proofs 18: search budget exhaustion is Deferred, not semantic Unknown or Retry (12 assertions)
+PASS proofs 19: reindex correspondence may quotient public coordinates exactly (2 assertions)
+PASS proofs 20: proofs from independent Knowledge parts embed into an exact meet (3 assertions)
+PASS proofs 21: production Knowledge reindex carries exact proof correspondence (6 assertions)
+PASS proofs 22: production Knowledge exists transports proofs through hidden witnesses (3 assertions)
+PASS proofs 23: production Knowledge meet dedupes duplicate proof premises exactly (4 assertions)
+PASS proofs 24: production Integer normalisation repairs only an eliminated proof leaf (5 assertions)
+PASS proofs 25: production Knowledge equate transports proof through coordinate quotienting (2 assertions)
+PASS proofs 26: Finite family produces checked value evidence from a singleton relation (2 assertions)
+PASS proofs 27: production Finite normalisation uses family proof adaptation (4 assertions)
+PASS proofs 28: Finite Retry can carry a checked contradiction certificate (3 assertions)
+PASS proofs 29: Integer and Finite cached proofs coexist in heterogeneous Knowledge (2 assertions)
+PASS proofs 30: production correspondences compose across a multi-stage Knowledge pipeline (3 assertions)
+PASS proofs 31: Finite proof evidence transports through production reindex and hiding (2 assertions)
+PASS proofs 32: family repair is local and does not re-prove surviving cached structure (5 assertions)
+PASS proofs 33: proof transport evidence stays behind the public Knowledge waist (5 assertions)
+PASS proofs 34: Theory family identity is stable and independent of display names (2 assertions)
+PASS proofs 35: a family-owned rule may consume premises from different Theory families (1 assertions)
+PASS proofs 36: generic checker rejects a rule owned by the wrong conclusion family (2 assertions)
+PASS proofs 37: proof builder refuses future parents and non-Strand premises (2 assertions)
+PASS production proofs: 37 pressures, 131 assertions
+Running tests/back
+PASS production Back constitutional core (74 cumulative assertions)
+Running tests/targets
+PASS maintained C11/RV64 target pressure (24 cumulative assertions)
+PASS relay with Worlds 0.7.0

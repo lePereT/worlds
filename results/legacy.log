@@ -1,0 +1,39 @@
+Historical tests/lua51-compat
+PASS Lua 5.1 persistent/public sequence shape	105	assertions
+Historical tests/run
+PASS 0.6.6	5129	assertions
+Historical tests/query
+PASS query	83	assertions
+Historical tests/closure-query
+PASS closure query	51	assertions
+Historical tests/construction
+PASS construction	104	assertions
+Historical tests/presentation
+PASS presentation	49	assertions
+Historical tests/history
+PASS optional history	165	assertions
+Historical tests/trust
+PASS trust model	26	assertions
+Historical tests/adversarial
+PASS 0.6.6 adversarial	36	assertions
+Historical tests/work
+PASS work constitution	57	assertions
+Historical tests/mechanical-work
+PASS mechanical work ratchets	14	assertions
+Historical tests/centre
+PASS verified centre without acceleration
+Historical tests/differential
+PASS differential10k	10000	assertions
+Historical tests/restricted-differential
+PASS restricted differential	5000	cases
+Historical tests/partial-differential
+PASS partial differential	104510	assertions
+Historical tests/nested-differential
+PASS nested differential	3000	cases
+Historical tests/branching-differential
+PASS branching differential	3000	cases
+Historical tests/closure-differential
+PASS closure differential	2000	cases
+Historical tests/advance-differential
+PASS advance partial differential	2000	cases	440334	assertions
+PASS legacy with Worlds 0.7.0

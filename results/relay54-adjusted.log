@@ -1,0 +1,23 @@
+Lua 5.4 fixture adjustment in disposable Relay copy. Take first result of require in builtins.
+PASS pure core (90 assertions)
+PASS pure architecture (109 cumulative assertions)
+PASS proof evidence architecture (143 cumulative assertions)
+Running tests/front
+./relay/parse.lua:2: module 'lpeg' not found:
+	no field package.preload['lpeg']
+	no file './lpeg.lua'
+	no file './lpeg/init.lua'
+	no file '<distribution>/src/lpeg.lua'
+	no file '/usr/local/share/lua/5.4/lpeg.lua'
+	no file '/usr/local/share/lua/5.4/lpeg/init.lua'
+	no file '/usr/local/lib/lua/5.4/lpeg.lua'
+	no file '/usr/local/lib/lua/5.4/lpeg/init.lua'
+	no file '/usr/share/lua/5.4/lpeg.lua'
+	no file '/usr/share/lua/5.4/lpeg/init.lua'
+	no file './lpeg.lua'
+	no file './lpeg/init.lua'
+	no file '/usr/local/lib/lua/5.4/lpeg.so'
+	no file '/usr/lib/x86_64-linux-gnu/lua/5.4/lpeg.so'
+	no file '/usr/lib/lua/5.4/lpeg.so'
+	no file '/usr/local/lib/lua/5.4/loadall.so'
+	no file './lpeg.so'

@@ -1,0 +1,3 @@
+fn make_forty_two()
+  return form(42)
+end

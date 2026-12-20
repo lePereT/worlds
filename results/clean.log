@@ -1,0 +1,174 @@
+Lua 5.3
+Locality, structural sources, induction and temporal cuts     22 assertions
+Signed premises, scope, atomic revision and rendezvous     33 assertions
+Uncertain completion, both resolutions and alias exclusion     16 assertions
+PASS signed bounds	6561	pairs	65536	completions	1232	false possibilities avoided	4160	conflicts
+Lua 5.3
+Fixed points, partial refusal and visible progress        29 assertions
+Substitution and least partitions                        116 assertions
+Witness sharing, replacement, machine return and control     15 assertions
+Factored publication, local reuse and stable proof scope      8 assertions
+Lua 5.3
+Exact inclusion, counterexamples, empty and false headings    260 assertions
+Changed factorisation, installation, loss and gain         8 assertions
+Lua 5.3
+Evidence, mutation, absent assumptions and incomplete derivation     10 assertions
+Forwarding, staged issue, re-entry, failed observation and revocation     20 assertions
+Open composition, dependencies, observation and budget      6 assertions
+Lua 5.3
+Guard, edit, scope, validation and exact correspondence     36 assertions
+Long chains, return paths, private support and feedback     77 assertions
+Independent incidence guards and exact scarce subsets   3085 assertions
+Cross-branch rendezvous and preference                    12 assertions
+Rigid history and joint native transitions                 5 assertions
+Nested port equivalence against dense reachability       128 assertions
+Lua 5.3
+chain	1	bytes	781
+chain	2	bytes	1046
+chain	3	bytes	1046
+chain	65	bytes	1046
+chain	257	bytes	1046
+chain	1024	bytes	1046
+chain	4096	bytes	1046
+Native publication, republishing and return paths         40 assertions
+Exact correspondence, double consumption and bounded establishment      8 assertions
+Pooling demands from independent publications              3 assertions
+generated outcomes	38	730
+Projected native results over 192 interiors and four exteriors    768 assertions
+independent channels, arcs, key bytes	16	32	5882
+independent channels, arcs, key bytes	64	128	23575
+independent channels, arcs, key bytes	128	256	48068
+Factored width, hidden sharing and honest budget exhaustion     25 assertions
+One shape witness for native choice, declaration and receiver      9 assertions
+Lua 5.3
+coupled channels, arcs, key bytes	4	8	1746
+feedback inconsistent, excluded, open	884	3255	1
+All boundary partitions against the expanded law        4144 assertions
+Every partial return matching, with and without grounding    419 assertions
+coupled channels, arcs, key bytes	4	8	1746
+coupled channels, arcs, key bytes	16	32	6456
+coupled channels, arcs, key bytes	64	128	25925
+coupled channels, arcs, key bytes	128	256	52844
+Fresh interior per application and freshening at a later cut     24 assertions
+Lua 5.3
+Grounded cooperation, joint witness, recursion, proof and revision     72 assertions
+Empty headings, exact domain and polarity checks          17 assertions
+Lua 5.3
+Dormant domain escapes, shadowing and abandoned encounters     15 assertions
+Repeated keys against exhaustive truth tables             17 assertions
+parallel interior, expanded and retained junctions	1026	2
+one, two, three junctions	190	165	30
+admitted, excluded	670	1640
+Heterogeneous cuts, returns, extra introducers and cycles   3471 assertions
+Private demands and the single observable return obligation     18 assertions
+Lua 5.3
+Open validity, alternative reasons, fibres and exact claims      8 assertions
+pairs, definitions, checks on alternative and last loss	64	127	1	7
+pairs, definitions, checks on alternative and last loss	1024	2047	1	11
+pairs, definitions, checks on alternative and last loss	4096	8191	1	13
+Factored refusal, last witness, combined edit and new obligations     60 assertions
+Shared binding, lexical scope, snapshots and atomic rollback     19 assertions
+Batched changes, fan-out and reconvergence against fresh equations     80 assertions
+Live one-sided establishment, scoped change, recovery and wrong owner     10 assertions
+Three witnesses down to zero on a shared false coordinate      6 assertions
+Continuing validity, maximality and an already selected witness      8 assertions
+An edit reaching all 256 uses of one common premise        2 assertions
+Lua 5.3
+All 36 monotone maps, both extrema and all four proposed answers   1224 assertions
+Lost inductive base, retained coinduction, moved base and retraction     12 assertions
+Indexed validity, including opposite outcomes under the same local names      3 assertions
+Control proofs with altered laws, scope, extra branches and fabricated hints     18 assertions
+Lua 5.3
+Retained path and closed-set guards on opposite edits      8 assertions
+Anchored introductions against fresh sparse class pooling    384 assertions
+Private support and grounding discover a new public exclusion     47 assertions
+eight ports, returns, admitted, individually distinguished	128	29	35
+Eight ports with identical paths and independent return obligations    398 assertions
+Lua 5.3
+measure kind width ports nodes arcs facts structural_key_bytes wire_bytes
+measure	star	4	8	1	8	18	1408	1724
+measure	star	8	16	1	16	34	2503	3056
+measure	star	16	32	1	32	66	4807	5826
+measure	star	64	128	1	128	258	18756	22564
+measure	star	128	256	1	256	514	37908	45430
+measure	star	512	1024	1	1024	2050	156205	186004
+measure	star	1024	2048	1	2048	4098	315325	374822
+One Face with full fan-in, fan-out, returns and grounded feedback    129 assertions
+measure	butterfly	4	8	12	24	100	4679	5636
+measure	butterfly	16	32	80	160	688	31262	37151
+measure	butterfly	64	128	448	896	3904	185042	217448
+measure	butterfly	128	256	1024	2048	8960	427689	501506
+measure	dense	4	8	8	24	88	4214	5087
+measure	dense	16	32	32	288	928	43418	51498
+measure	dense	32	64	64	1088	3392	159034	187917
+measure	dense	64	128	128	4224	12928	618240	727126
+Wide connected interiors, private dependencies and independent layer cuts    136 assertions
+arbitrary directed outcomes	143	241
+Cycles, parallel offers, hidden scopes and republication    576 assertions
+Multiple binders, empty and prefixed public names          2 assertions
+Lua 5.3
+Symbolic induction and coinduction on received rules       9 assertions
+Rival, mutual veto, dependent tuples and spent captures     51 assertions
+Concrete execution across decimal and width boundaries   1740 assertions
+Open replacement and private and shared revisions        217 assertions
+Observable choice order and round trip                     2 assertions
+A spent binding cannot authorise fallback                  2 assertions
+PASS
+SKIP historical oracle (set ORACLE)
+PASS native publication, equivalent open geometry and no-feedback controls
+make_biased_add	leaf6	4889f8480306c3	3 carry states	12 columns
+make_biased_add	leaf7	534889fb48031e4889d85bc3	3 carry states	12 columns
+make_offsets	leaf8	4889f848030648034608c3	5 carry states	40 columns
+make_offsets	leaf9	534889fb48035e0848031e4889d85bc3	5 carry states	40 columns
+make_revised	leaf10	4889f848030648030648034608c3	9 carry states	72 columns
+make_revised	leaf11	534889fb48035e0848031e48031e4889d85bc3	9 carry states	72 columns
+PASS completed-return counterexamples and checked choice
+PASS open return coverage under a new choice, damaged preservation and removal
+PASS two independent native publications required
+PASS original Relay lexical capture and affine authority in both directions
+PASS one Root, two values and grants, another cut, revocation and both installed choices
+PASS selected runtime environments, non-commit, scope and replay
+PASS private arithmetic revision, changed scope, stale proofs and machine boundaries
+PASS missing body, modified package and independent receiver
+PASS three repaired publications, duplicate, missing and altered receipts
+PASS independent checker rejected altered paths, marks, feedback, rule scope and missing premises
+PASS recursive native family, new grants, private rank, revision, split ring, failed fourth return and retry
+Combined native returns	375
+Native returns checked	428
+PASS
+SKIP Relay recompilation and original evaluator (set RELAY)
+Receiver texlua
+establish imports verified: form, number, permission, worlds.cover, worlds.data, worlds.equation, worlds.judgement, worlds.relation
+Private formations 1452 admitted 445 incomplete coverage 1007 corruptions rejected 11
+Distinct successful publications 12 maximum bytes 3
+Contributors and checker exited. All three temporary directories removed.
+receiver imports verified: extent, service, worlds.data, worlds.equation, worlds.geometry, worlds.graph, worlds.incidence, worlds.junction, worlds.relation
+Exact agreement on 10438 receiver events
+0=4 10=1024 absent=1039 binding=72 commit=2444 failed=72 installed=2011 refused=98 send=2516 spent=490 stale=457 unresolved=97 withdrawn=114
+One-shot final rows 0. Renewing live rows 10 after each of 1024 calls.
+receiver imports verified: extent, service, worlds.data, worlds.equation, worlds.geometry, worlds.graph, worlds.incidence, worlds.junction, worlds.relation
+Pair collapses exposed 66 of 66. First call 54 second call 12
+Merge rejected L00 ('L0', 'R0') R00 ('R0', 'L0')
+Merge rejected L00 ('L0', 'R0') L10 ('L1', 'R0')
+Merge rejected L00 ('L0', 'R0') L01 ('L0', 'R1')
+Merge rejected L00 ('L0', 'R0') L0 ('L0', 'spent')
+One-class strategy impossible. Incomparable two-class choices [(0, 0, 1), (0, 1, 1)]
+Wider contract fails as expected. Substitute after withdrawal: [False, True]
+Reopening private choice until an offer is known
+establish imports verified: form, number, permission, worlds.cover, worlds.data, worlds.equation, worlds.judgement, worlds.relation
+Private formations 1452 admitted 445 incomplete coverage 1007 corruptions rejected 11
+Distinct successful publications 24 maximum bytes 3
+Contributors and checker exited. All three temporary directories removed.
+receiver imports verified: extent, service, worlds.data, worlds.equation, worlds.geometry, worlds.graph, worlds.incidence, worlds.junction, worlds.relation
+Exact agreement on 13884 receiver events
+0=6 10=1024 absent=1055 binding=144 commit=3316 failed=144 installed=2565 refused=162 send=3460 spent=692 stale=913 unresolved=161 withdrawn=242
+One-shot final rows 0. Renewing live rows 10 after each of 1024 calls.
+receiver imports verified: extent, service, worlds.data, worlds.equation, worlds.geometry, worlds.graph, worlds.incidence, worlds.junction, worlds.relation
+Delayed pair collapses exposed 276 of 276. First call 240 second call 36
+receiver imports verified: extent, service, worlds.data, worlds.equation, worlds.geometry, worlds.graph, worlds.incidence, worlds.junction, worlds.relation
+Partner now offers L1 only. Delayed selection False outcomes ['refused', 'refused']
+receiver imports verified: extent, service, worlds.data, worlds.equation, worlds.geometry, worlds.graph, worlds.incidence, worlds.junction, worlds.relation
+Partner now offers L1 only. Delayed selection True outcomes ['refused', 'send A L1 2']
+history imports verified: extent, history, worlds.data, worlds.equation, worlds.geometry, worlds.graph, worlds.incidence, worlds.junction, worlds.relation
+Native replay matched 282 reactions. Largest retained history 113 rows vs 10 live. Erasing prior support changed admission.
+PASS

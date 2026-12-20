@@ -1,0 +1,3 @@
+fn make_input(x: Int)
+  return form(x)
+end

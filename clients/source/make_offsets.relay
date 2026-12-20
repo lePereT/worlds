@@ -1,0 +1,5 @@
+fn make_offsets(a: Int, b: Int)
+  return form(fn(x: Int) -> Int
+    return x + a + b
+  end)
+end

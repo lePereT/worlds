@@ -1,0 +1,82 @@
+PASS execution	9	assertions
+PASS runtime	21	assertions
+PASS action algebra	19	assertions
+PASS action products	26	assertions
+PASS protocol semantics	50	assertions
+PASS exact protocols	20	assertions
+PASS instrumentation	9	assertions
+PASS causal sections	10	assertions
+PASS section completion	11	assertions
+PASS support	7	assertions
+PASS preference	7	assertions
+PASS recruitment	13	assertions
+PASS resumability	19	assertions
+PASS normalisation	16	assertions
+PASS dependencies	12	assertions
+PASS coalition 7 assertions
+PASS work model 5 assertions
+PASS algebra	123	assertions
+PASS dynamic algebra	48	assertions
+PASS channel	75	assertions
+PASS channel frontier	76	assertions
+PASS mailbox	130	assertions
+PASS cell	60	assertions
+PASS counter	63	assertions
+PASS pulse	61	assertions
+PASS semaphore	16	assertions
+PASS public centre	86	assertions
+PASS hostile	48	assertions
+PASS custody	114	assertions
+PASS task	75	assertions
+./src/fibers/host/ffi_linux.lua:1: module 'ffi' not found:
+	no field package.preload['ffi']
+	no file './src/ffi.lua'
+	no file './src/ffi/init.lua'
+	no file './src/ffi.lua'
+	no file './src/ffi/init.lua'
+	no file './src/ffi.lua'
+	no file './src/ffi/init.lua'
+	no file './src/ffi.lua'
+	no file './src/ffi/init.lua'
+	no file './src/ffi.lua'
+	no file './src/ffi/init.lua'
+	no file './src/ffi.lua'
+	no file './src/ffi/init.lua'
+	no file './src/ffi.lua'
+	no file './src/ffi/init.lua'
+	no file './src/ffi.lua'
+	no file './src/ffi/init.lua'
+	no file './src/ffi.lua'
+	no file './src/ffi/init.lua'
+	no file './src/ffi.lua'
+	no file './src/ffi/init.lua'
+	no file './src/ffi.lua'
+	no file './src/ffi/init.lua'
+	no file './src/ffi.lua'
+	no file './src/ffi/init.lua'
+	no file './src/ffi.lua'
+	no file './src/ffi/init.lua'
+	no file './src/ffi.lua'
+	no file './src/ffi/init.lua'
+	no file './src/ffi.lua'
+	no file './src/ffi/init.lua'
+	no file './src/ffi.lua'
+	no file './src/ffi/init.lua'
+	no file './src/ffi.lua'
+	no file './src/ffi/init.lua'
+	no file './src/ffi.lua'
+	no file './src/ffi/init.lua'
+	no file '<distribution>/src/ffi.lua'
+	no file '/usr/local/share/lua/5.4/ffi.lua'
+	no file '/usr/local/share/lua/5.4/ffi/init.lua'
+	no file '/usr/local/lib/lua/5.4/ffi.lua'
+	no file '/usr/local/lib/lua/5.4/ffi/init.lua'
+	no file '/usr/share/lua/5.4/ffi.lua'
+	no file '/usr/share/lua/5.4/ffi/init.lua'
+	no file './ffi.lua'
+	no file './ffi/init.lua'
+	no file '/usr/local/lib/lua/5.4/ffi.so'
+	no file '/usr/lib/x86_64-linux-gnu/lua/5.4/ffi.so'
+	no file '/usr/lib/lua/5.4/ffi.so'
+	no file '/usr/local/lib/lua/5.4/loadall.so'
+	no file './ffi.so'

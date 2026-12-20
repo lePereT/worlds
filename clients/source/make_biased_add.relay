@@ -1,0 +1,6 @@
+fn make_biased_add()
+  let bias = 3
+  return form(fn(x: Int) -> Int
+    return x + bias
+  end)
+end
